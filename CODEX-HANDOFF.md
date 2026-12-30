@@ -52,3 +52,7 @@ The Wonder Bazzar case and recruiter brief link to a sixth decision lab: synthet
 
 ## Recruiter-first entry
 The top-level introduction identifies practical frontend, bilingual design and QA capabilities. Three proof links and featured cards take readers to the attributed visual comparison, ahead of the detailed workbenches. The selected hiring lens follows those links, the email subject and printable brief; Copy portfolio link excludes the current case and tracking parameters. Test link focus, role persistence, reload, clipboard fallback and the existing six-width suite. Attribution and existing production evidence remain unchanged.
+
+## Homepage redesign — round 7
+
+index.html is the new editorial entry. landing.css and landing.js provide its independent styling and role filters. work.html preserves the previous interactive portfolio and supports case deep links. Recruiter briefs now link directly to the workbench. The original asset paths and six labs remain intact. scripts/landing-test.cjs checks the new entry at six widths alongside the existing workbench suite. The public site is light by design, with the original dark mode and RTL previews available in the workbench.
