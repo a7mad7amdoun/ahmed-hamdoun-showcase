@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC = ("index.html", "styles.css", "app.js", "pitch-deck.html", "Ahmed-Hamdoun-Futuristic-Showcase.pdf")
+PUBLIC = ("index.html", "styles.css", "app.js", "pitch-deck.html", "recruiter-brief.html", "Ahmed-Hamdoun-Futuristic-Showcase.pdf")
 ASSET_PATTERN = re.compile(r"\./(assets/[\w./-]+\.(?:png|jpg|jpeg|webp|gif|svg))", re.I)
 
 def main():
