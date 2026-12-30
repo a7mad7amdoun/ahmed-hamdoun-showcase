@@ -59,3 +59,7 @@ Select a project in [What I contributed](./index.html#process) and choose **Pres
 ## Role-specific recruiter brief
 
 The homepage role selector updates the recruiter brief URL. Open `recruiter-brief.html?track=design`, `?track=ecom` or `?track=ops` to prioritize relevant evidence without removing the rest of the experience. The brief supports printing and saving as PDF. The current HTML slide deck includes a print control; the existing exported PDF is an earlier edition. Do not represent either export as source evidence. Browser regression tests cover the role links, brief controls and one-page A4 print output.
+
+## Evidence annotations
+
+The project gallery and interview walkthrough now identify the relationship between paired artifacts, with attached image captions and a concise design decision. Related studies and theme variants are not chronological handoffs. Camp ISMAH remains a concept; the packing and tuition flow were checked in its prototype scripts. Wonder Bazzar uses a local catalogue and eligible Etsy links, not implemented native checkout. TetouTalk offline and teacher workflows were checked against its project documentation. Keep private evidence and archive locations out of public pages.
