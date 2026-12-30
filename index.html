@@ -44,8 +44,8 @@
         <button id="cmd-trigger" class="pill-btn hide-on-mobile" type="button" aria-label="Open command palette">
           <span class="mono">⌘K</span>
         </button>
-        <button id="site-theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch portfolio between Daylight and Nocturne">
-          <span id="site-theme-label">Nocturne Dark</span>
+        <button id="site-theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Toggle dark portfolio theme">
+          <span id="site-theme-label">Dark mode</span>
         </button>
         <a class="pill-btn accent-cta hide-on-mobile" href="./Ahmed-Hamdoun-Futuristic-Showcase.pdf" target="_blank" rel="noopener">PDF Deck ↗</a>
         <button id="menu-btn" class="menu-trigger" type="button" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
@@ -70,7 +70,8 @@
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
+    <noscript><p class="container">Enable JavaScript to use project workbenches and labs, or <a href="./pitch-deck.html">view the executive deck</a>.</p></noscript>
     <!-- Hero Section -->
     <section id="top" class="hero-section">
       <div class="container hero-grid">
@@ -104,10 +105,10 @@
               <button class="seg-btn" type="button" data-hero-proj="lit">Life Is Temporary</button>
               <button class="seg-btn" type="button" data-hero-proj="firstadhan">First Adhān</button>
             </div>
-            <div class="segmented-control" role="group" aria-label="Select hero appearance">
+            <div class="segmented-control" role="group" aria-label="Select hero appearance (Arabic where captured)">
               <button class="seg-btn is-active" type="button" data-hero-mode="light">Light</button>
               <button class="seg-btn" type="button" data-hero-mode="dark">Dark</button>
-              <button class="seg-btn" id="hero-ar-btn" type="button" data-hero-mode="ar">العربية</button>
+              <button class="seg-btn" id="hero-ar-btn" type="button" data-hero-mode="ar" lang="ar" dir="rtl">العربية</button>
             </div>
           </div>
 
@@ -130,7 +131,7 @@
           </div>
 
           <div class="stage-caption">
-            <span id="hero-stage-note">Approved y + terracotta shadda mark · Bilingual EN/AR Light &amp; Dark system</span>
+            <span id="hero-stage-note" aria-live="polite">Approved y + terracotta shadda mark · Bilingual EN/AR Light &amp; Dark system</span>
             <button id="hero-zoom-btn" class="pill-btn" type="button">Inspect Fullscreen ↗</button>
           </div>
         </aside>
@@ -146,7 +147,7 @@
         </div>
         <div class="ledger-item">
           <div class="ledger-val">1440 × 390</div>
-          <div class="ledger-label">Every flagship preview verified across Desktop, Mobile, Light &amp; Dark states</div>
+          <div class="ledger-label">Captured desktop (1440×900) and mobile (390×844) states; themes and Arabic RTL where available</div>
         </div>
         <div class="ledger-item">
           <div class="ledger-val">320 Rows</div>
@@ -179,7 +180,7 @@
             <button class="lens-pill" type="button" data-track-btn="ecom">Brand, Next.js &amp; E-Com</button>
             <button class="lens-pill" type="button" data-track-btn="ops">QA, Data &amp; Bilingual Ops</button>
           </div>
-          <span class="brief-pill">Tip: Use <code>?track=design</code>, <code>?track=ecom</code>, or <code>?track=ops</code> in shared links.</span>
+          <span class="brief-pill">Matching work moves first. Share <code>?track=design</code>, <code>?track=ecom</code>, or <code>?track=ops</code> in shared links.</span>
         </div>
 
         <div id="projects-mount" class="projects-stack">
@@ -240,9 +241,9 @@
               <div class="compare-divider" aria-hidden="true"></div>
             </div>
             <div class="range-row">
-              <span>Daylight</span>
-              <input id="room-split-range" type="range" min="10" max="90" value="52" aria-label="Blend daylight and night sanctuary lighting comparison" />
-              <span>Night Cove</span>
+              <span id="room-left-label">Daylight</span>
+              <input id="room-split-range" type="range" min="10" max="90" value="52" aria-label="Adjust visible share of the left comparison image" />
+              <span id="room-right-label">Night Cove</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;justify-content:space-between;">
               <div class="segmented-control" role="group" aria-label="Compare presets">
@@ -400,7 +401,7 @@
                 <span class="timeline-period">ES / AR / EN · IELTS Speaking 7.0</span>
               </div>
               <p class="timeline-body">
-                Delivered live bilingual Spanish &amp; Arabic billing resolution and Tier-1 customer troubleshooting under high-queue pressure, building calm written/verbal triage across timezones (English B2+ IELTS Speaking 7.0, Native Arabic, Working Spanish).
+                Delivered 14 months of live Spanish and Arabic support at HMN Call Center Tangier, including billing and Tier-1 troubleshooting. Arabic native; English IELTS Speaking 7.0 (~B2+); French ~B1; Spanish ~A2+. Moroccan Baccalaureate (13.84/20); no completed university degree.
               </p>
             </article>
           </div>
@@ -411,7 +412,7 @@
             <div class="section-kicker" style="margin-bottom:0.35rem;">Async Collaboration Window</div>
             <h3 style="font-family:var(--font-display);font-size:1.7rem;margin:0 0 0.4rem;">Tetouan, Morocco (<code>UTC+1</code>)</h3>
             <p style="font-size:0.87rem;color:var(--ink-soft);margin:0;">
-              Full synchronous overlap with European / UK hours plus 4–6 hours daily overlap with US East (<code>EST</code>), leaving uninterrupted morning focus blocks for async PRs and Figma/code handoffs.
+              Full synchronous overlap with European / UK hours plus 4–6 hours daily overlap with US East (US Eastern time; seasonal offset), leaving uninterrupted morning focus blocks for async PRs and Figma/code handoffs.
             </p>
           </div>
 
@@ -425,11 +426,11 @@
               <span class="tz-time" id="tz-uk">--:--</span>
             </div>
             <div class="tz-row">
-              <span><strong>New York / US East</strong> (EST)</span>
+              <span><strong>New York / US East</strong> (ET)</span>
               <span class="tz-time" id="tz-ny">--:--</span>
             </div>
             <div class="tz-row">
-              <span><strong>San Francisco / US West</strong> (PST)</span>
+              <span><strong>San Francisco / US West</strong> (PT)</span>
               <span class="tz-time" id="tz-sf">--:--</span>
             </div>
           </div>
@@ -457,42 +458,42 @@
         <div class="closing-grid">
           <div class="faq-list" id="faq-list">
             <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="true">
+              <button class="faq-trigger" type="button" aria-expanded="true" aria-controls="faq-answer-1">
                 <span>Which parts of Musayyir, A Room to Pray, and Life Is Temporary are Ahmed's vs. collaborators?</span>
                 <span aria-hidden="true">−</span>
               </button>
-              <div class="faq-answer">
+              <div class="faq-answer" id="faq-answer-1">
                 Ahmed owns the approved <code>y + terracotta shadda</code> Musayyir logo mark, originated the prayer-room sanctuary concept (<code>A Room to Pray</code>), designed core light/dark/RTL interfaces (<code>Musayyir v1</code>, <code>Care Courtyard</code>, <code>4 Remembrance Cards</code>), directed UI/map extensions, and ran deterministic ScholarComp audits. Collaborator <strong>Hamza Abdul-Tawwaab</strong> authored the <code>Life Is Temporary</code> oak tree artwork, built the production Astro/Next engineering architecture, and indexed the <code>ScholarComp</code> catalog. Both contributions are credited transparently across every panel.
               </div>
             </div>
 
             <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="false">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-2">
                 <span>How does Ahmed operate across US, UK, and European remote teams from Morocco?</span>
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="faq-answer" hidden>
-                Living in Tetouan (<code>UTC+1</code>) gives live overlap with all UK/EU hours and <code>09:00–13:30 EST</code> US East mornings. Ahmed is experienced in asynchronous written specs, recorded Loom bug isolations, clean pull-request handoffs, and trilingual English (<code>IELTS Speaking 7.0</code>), Arabic, and Spanish communication.
+              <div class="faq-answer" id="faq-answer-2" hidden>
+                Living in Tetouan (<code>UTC+1</code>) gives live overlap with all UK/EU hours and <code>09:00–13:30 EST</code> US East mornings. Ahmed is experienced in asynchronous written specs, recorded Loom bug isolations, clean pull-request handoffs, and multilingual communication: native Arabic, English IELTS Speaking 7.0 (~B2+), French ~B1 and Spanish ~A2+.
               </div>
             </div>
 
             <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="false">
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-3">
                 <span>What roles create immediate leverage from Ahmed's background?</span>
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="faq-answer" hidden>
+              <div class="faq-answer" id="faq-answer-3" hidden>
                 (1) <strong>Design Engineer / UI Systems Developer</strong> (CSS light/dark/RTL tokens, Astro/Next.js frontend, responsive QA); (2) <strong>Brand &amp; Shopify/Next.js Storefront Builder</strong> (merchandising UX, honest product storytelling, catalog filtering); (3) <strong>Product QA, Data Verification &amp; Multilingual Ops Lead</strong> (Python citation checks, UI truncation audits, ES/AR/EN support workflows).
               </div>
             </div>
 
             <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="false">
-                <span>How can I explore the full design brief or export this showcase?</span>
+              <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-answer-4">
+                <span>How can I view or export the executive deck?</span>
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="faq-answer" hidden>
-                Download the landscape <a href="./Ahmed-Hamdoun-Futuristic-Showcase.pdf" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent);">8-Slide Executive PDF Deck</a> or inspect <a href="./MASTER-SHOWCASE-PROMPT.md" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent);">MASTER-SHOWCASE-PROMPT.md</a> covering every project forensics note and verification checklist.
+              <div class="faq-answer" id="faq-answer-4" hidden>
+                Download the landscape <a href="./Ahmed-Hamdoun-Futuristic-Showcase.pdf" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent);">8-Slide Executive PDF Deck</a> or view the <a href="./pitch-deck.html" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent);">HTML executive deck</a>.
               </div>
             </div>
           </div>
@@ -536,7 +537,6 @@
         <a href="https://scholarcomp.com" target="_blank" rel="noopener">scholarcomp.com</a>
         <a href="https://a7mad7amdoun.github.io/the-wonder-bazzar/" target="_blank" rel="noopener">The Wonder Bazzar</a>
         <a href="https://a7mad7amdoun.github.io/darija-tetouan/" target="_blank" rel="noopener">TetouTalk</a>
-        <a href="./REALISTIC-ELIGIBILITY-AND-90DAY-PLAN.md" target="_blank" rel="noopener">90-Day Plan &amp; Codex Prompt</a>
       </div>
     </div>
   </footer>
