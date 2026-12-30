@@ -1,11 +1,9 @@
 # Ahmed Hamdoun — Interactive Multi-State Portfolio & Executive Dossier
 
-Live public site: `https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/`  
-GitHub repository: `https://github.com/a7mad7amdoun/ahmed-hamdoun-showcase`  
-Live local showcase server: `http://127.0.0.1:4173/`
+Local showcase: `http://127.0.0.1:4173/`. 
 
 ## What This Showcase Demonstrates
-Built from scratch to inspect Ahmed Hamdoun's work across **all 8 shipped products, prototypes, storefronts, and QA tooling projects**, using real captured screenshots across:
+Built from scratch to inspect Ahmed Hamdoun's work across **8 project domains, spanning shipped products, prototypes, storefronts, and QA tooling**, using real captured screenshots across:
 - **Viewports:** Desktop (`1440×900`) macOS Chrome frame & Mobile (`390×844`) Titanium iPhone frame
 - **Themes & Locales:** Light Mode, Dark Mode (`Night Sanctuary`, `Lamplight`, `Indigo Night`, `Sepia`), and Native Arabic RTL (`مسيّر`, `الدليل بالعربية`)
 - **Codex & Claude Proof Archive:** Care courtyards (`care-dark`, `care-light`, `care-mobile`), 4 Remembrance card identities (`remembrance-dark`, `remembrance-light`), Musayyir *Friday Groceries* & *Operating Core v15*, Camp ISMAH illustrated Care cards, and Open Qur'an navigation plates
@@ -17,3 +15,39 @@ Built from scratch to inspect Ahmed Hamdoun's work across **all 8 shipped produc
 - `pitch-deck.html` & `Ahmed-Hamdoun-Futuristic-Showcase.pdf` — Synchronized 8-slide landscape dossier
 - `assets/verified-captures/` — Verified Desktop (`1440×900`) + Mobile (`390×844`) × Light + Dark (+ Arabic RTL) captures
 - `assets/codex-proof/` — High-resolution design direction plates from Codex & workspace histories
+
+## Run & validate
+
+```sh
+python3 -m http.server 4173
+# open http://127.0.0.1:4173/
+node --check app.js
+python3 scripts/prepare-pages.py --check
+```
+
+Optional browser regression run (requires Node.js, Playwright, Chromium and a running server):
+
+```sh
+npm install --no-save playwright
+npx playwright install chromium
+node scripts/smoke-test.cjs
+```
+
+The smoke test covers 1440, 1280, 1024, 768, 390 and 320px widths, theme persistence, drawer and dialog interactions, route/viewport/mode switching, hiring lenses, decision labs and FAQ. It is a regression test, not a substitute for visual review or manual accessibility checks. Use `SHOWCASE_URL` to test an alternate HTTP(S) deployment.
+
+## Release polish (Dec 30, 2026)
+
+- Adaptive floating header with measured anchor offset, collapsed mobile/tablet navigation and scroll compacting; reduced-motion-safe, one-time section reveals.
+- Theme preference remembered locally, higher-contrast semantic tokens, visible keyboard focus and accessible state labels.
+- Scope-aware workbench switches reset to an available mode on route changes; lens ordering matches keyboard order. Mixed companion studies are identified rather than presented as matching captures.
+- Keyboard-accessible fullscreen previews, modal focus restoration, command palette search/arrow keys, and pointer- or keyboard-controlled comparison slider.
+- Outreach Studio shows the current public URL with the chosen hiring lens on HTTPS; localhost uses a placeholder until publication.
+
+
+## Contribution gallery and release
+
+The project address is https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/ . Open #process for the seven illustrated comparisons, including Camp ISMAH’s existing site and Ahmed’s prototype. The other pairs show related project evidence. No handoff dates are inferred. Use the recruiter brief for a printable summary and the role filters for applications.
+
+Run python3 scripts/prepare-pages.py --check from a full checkout. To stage public files, use python3 scripts/prepare-pages.py --output /tmp/showcase-review with a fresh output directory. Serve the staged files on port 4173 and run node scripts/smoke-test.cjs with Playwright and Chromium installed. The workflow runs these checks on pull requests.
+
+Keep local archives and job-search notes private. The staging script excludes them, but files already tracked in a public repository remain publicly accessible. Check the published site separately after merging.

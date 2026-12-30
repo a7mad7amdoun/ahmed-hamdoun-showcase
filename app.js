@@ -61,7 +61,7 @@
         ar: {
           desktop: "./assets/codex-proof/lit-about-light.jpg",
           mobile: "./assets/codex-proof/lit-arabic-mobile.jpg",
-          note: "Life Is Temporary الدليل بالعربية · Bilingual bereavement triage & about studies"
+          note: "Life Is Temporary · English desktop About study + Arabic RTL mobile capture"
         }
       }
     },
@@ -85,24 +85,24 @@
 
   const TRACK_COPY = {
     all: {
-      badge: "Showing: Full Portfolio (8 Domains)",
-      title: 'Interfaces shaped by <span class="accent-word">judgement</span>, shipped across light, dark &amp; RTL.',
-      lead: "I work alongside engineering leads and founders to turn rough ideas into calm, bilingual web products—originating signature brand marks, spatial search rooms, multi-theme storefronts, and automated citation verification scripts."
+      badge: "Full portfolio · 8 project domains",
+      title: 'I build websites in <span class="accent-word">English and Arabic.</span>',
+      lead: "I’m Ahmed Hamdoun, an associate developer in Morocco. I designed the Musayyir mark and built its first bilingual site. I also build Next.js storefronts and write Python tools to check citations."
     },
     design: {
       badge: "Lens: Product & Design Engineering",
-      title: 'Calm <span class="accent-word">design systems</span> built for light, dark &amp; Arabic RTL.',
-      lead: "Focusing on bilingual EN/AR token parity, spatial UI metaphors (aroomtopray.com), sensitive triage flows (lifeistemporary.com), and multi-viewport CSS architecture across desktop and 390px mobile."
+      title: 'Responsive <span class="accent-word">frontend &amp; design systems</span> for multilingual products.',
+      lead: "I build and review bilingual EN/AR interfaces, responsive layouts and light/dark design tokens. See my brand and UI contributions to Musayyir, A Room to Pray and Life Is Temporary."
     },
     ecom: {
       badge: "Lens: Brand, Next.js & E-Commerce",
-      title: 'Editorial <span class="accent-word">merchandising</span> without fake scarcity or template bloat.',
-      lead: "Highlighting Next.js 16 App Router + Tailwind v4 storefronts (The Wonder Bazzar), Shopify provider abstractions, Etsy product SEO with real SKU launches, and the 11-page Camp ISMAH Astra redesign."
+      title: 'Thoughtful <span class="accent-word">e-commerce frontend</span> &amp; brand systems.',
+      lead: "Explore The Wonder Bazzar, a co-founded Next.js storefront with an Etsy checkout handoff and Shopify-ready provider architecture, plus my WordPress Astra redesign work."
     },
     ops: {
       badge: "Lens: QA, Data Verification & Bilingual Ops",
-      title: 'Deterministic <span class="accent-word">verification</span> &amp; calm trilingual operations.',
-      lead: "Featuring ScholarComp's 320-row citation audit & Python contiguous-quote tooling (evidence-checker-fetch.py), DATE-EVIDENCE-RULING.md, TetouTalk's offline-first SPA, and ES/AR/EN support ops."
+      title: 'Reliable <span class="accent-word">product QA</span> &amp; multilingual operations.',
+      lead: "I verify data and UI behavior, document reproducible defects, and communicate across languages. Evidence includes the ScholarComp 320-row citation audit, Python verifier and 14 months of Spanish/Arabic support."
     }
   };
 
@@ -174,7 +174,7 @@
       scopeClass: "is-live",
       tracks: ["design"],
       summary: "Conceived the foundational spatial prayer-room concept ('The room was my idea'), placing search directly onto a calm sunlit airport sanctuary wall, later scaled across Universities (77 places) and Hospitals (32 places).",
-      attribution: "<strong>Attribution:</strong> Core sanctuary room concept, wall search placement &amp; lighting direction by Ahmed; Astro architecture, interactive dotted maps &amp; multilingual indexing built with Hamza.",
+      attribution: "<strong>Attribution:</strong> Core sanctuary room concept, wall search placement &amp; lighting direction by Ahmed; Astro architecture, interactive dotted maps &amp; multilingual indexing built with <strong>Hamza Abdul-Tawwaab</strong>.",
       bullets: [
         "<strong>Spatial Search Over Sterile Forms:</strong> Replaced bare search boxes with an architectural sanctuary window overlooking terminal concourses (<code>Supanut Arunoprayote, CC BY 4.0</code>).",
         "<strong>Daylight (<code>rgb(247,245,240)</code>) ↔ Night Sanctuary (<code>rgb(12,21,35)</code>):</strong> Toggling <code>:root[data-theme='dark']</code> illuminates the ceiling cove and softly backlights the recessed <code>الله</code> calligraphy.",
@@ -306,7 +306,7 @@
       scopeClass: "is-live",
       tracks: ["design"],
       summary: "Designed the founding Cormorant Garamond visual language, open Qur'an navigation drawer, scroll-driven parchment depth, distinct Podcast vs. Study atmospheres, and unified Light Paper ↔ Lamplight / Indigo Night systems.",
-      attribution: "<strong>Attribution:</strong> Early visual direction, scroll motion studies, Qur'an navigation bar &amp; tool atmosphere separation by Ahmed; production refinements across live domains by Hamza.",
+      attribution: "<strong>Attribution:</strong> Early visual direction, scroll motion studies, Qur'an navigation bar &amp; tool atmosphere separation by Ahmed; production refinements across Inheriting Islam and First Adhān by <strong>Hamza Abdul-Tawwaab</strong>.",
       bullets: [
         "<strong>Paper Cream (<code>rgb(247,243,234)</code>) ↔ Lamplight Dark (<code>rgb(12,19,16)</code>):</strong> Preserves print-grade serif legibility across <code>inheritingislam.com</code>, <code>/apps/</code>, <code>/podcast/</code>, and <code>inheritingquran.com</code>.",
         "<strong>First Adhān Daylight ↔ Indigo Night (<code>rgb(21,26,51)</code>):</strong> Built-in 7th-day <code>'aqīqah</code> date calculator paired with vocalized <code>رَهَفْ / Rahaf</code> Name of the Day cards.",
@@ -454,12 +454,12 @@
     {
       id: "scholarcomp",
       num: "07",
-      title: "ScholarComp — 1,311-Item QA Audit & Deterministic Python Verifier",
+      title: "ScholarComp — Citation QA & Deterministic Python Verifier",
       scopeLabel: "QA & Tooling Audit",
       scopeClass: "is-live",
       tracks: ["ops"],
-      summary: "Audited live ScholarComp competition records (<code>1,311 competitions · 806 with results</code>), caught narrow-window subtitle truncation, authored <code>evidence-checker-fetch.py</code>, and issued the 3-rule <code>DATE-EVIDENCE-RULING.md</code> policy.",
-      attribution: "<strong>Attribution:</strong> Live platform &amp; catalog built by Hamza; 320-row DMV verification, 305 contiguous quote checks, <code>evidence-checker-fetch.py</code> &amp; <code>DATE-EVIDENCE-RULING.md</code> authored by Ahmed.",
+      summary: "Audited 320 claim-bearing rows in the live ScholarComp catalog (<code>1,311 competitions · 806 with results</code>), caught narrow-window subtitle truncation, authored <code>evidence-checker-fetch.py</code>, and issued the 3-rule <code>DATE-EVIDENCE-RULING.md</code> policy.",
+      attribution: "<strong>Attribution:</strong> Live platform &amp; catalog built by <strong>Hamza Abdul-Tawwaab</strong>; 320-row DMV verification, 305 contiguous quote checks, <code>evidence-checker-fetch.py</code> &amp; <code>DATE-EVIDENCE-RULING.md</code> authored by Ahmed.",
       bullets: [
         "<strong>Deterministic Contiguous Verifier (<code>evidence-checker-fetch.py</code>):</strong> Strips HTML comments <em>before</em> tags, injects <code>\\x00</code> block boundaries so adjacent tags cannot fake quotes, splits PDF pages, and caps cache at 120MB with <code>%EOF</code> checks.",
         "<strong>Policy &amp; Data Rulings (<code>DATE-EVIDENCE-RULING.md</code>):</strong> Audited 50 context-dated DMV rows (<code>12</code> re-quoted verbatim, <code>34</code> flagged, <code>4</code> cleared), overriding two Black Nurses Association projected dates using primary cycle tables.",
@@ -645,21 +645,17 @@ assert quote.lower() in normalized_contiguous_block  # no cross-node false pass`
   };
 
   const OUTREACH_TEMPLATES = {
-    email: `Subject: Product Design Engineer & Bilingual Systems (Light / Dark / RTL + Next.js) — Ahmed Hamdoun
+    email: `Subject: [Role] — Ahmed Hamdoun | [Relevant project]
 
 Hi [Name],
 
-I'm a Product Design Engineer based in Tetouan, Morocco (UTC+1 — full UK/EU overlap and 4-6h daily US East overlap).
+I’m Ahmed, an associate developer and bilingual design practitioner based in Tetouan, Morocco. I’m interested in [specific role or team] because [one genuine reason].
 
-Rather than sending a generic CV, I built an interactive multi-state workbench documenting every live domain I helped shape across Desktop (1440px), Mobile (390px), Light Mode, Dark Mode, and Arabic RTL:
-• musayyir.com — Brand mark owner (y + terracotta shadda) & initial bilingual EN/AR implementation.
-• aroomtopray.com — Conceived the spatial wall search room & daylight/night sanctuary concept.
-• The Wonder Bazzar — Co-founded Next.js 16 + Tailwind v4 storefront with Shopify provider abstraction.
-• ScholarComp QA — Audited 320 claim rows, wrote evidence-checker-fetch.py & DATE-EVIDENCE-RULING.md.
+[Replace this line with a specific example from the relevant case study and explain how it relates to the job.]
 
-Would love to walk through any single system or send a 75-second Loom tailored to your open frontend/design-engineering role.
+Could we arrange a brief conversation about the role? I’d be glad to walk through the evidence and distinguish my contribution from the shared production work.
 
-Best regards,
+Best,
 Ahmed Hamdoun`,
     loom: `[0:00–0:12] HOOK — "Hi [Name], I'm Ahmed from Tetouan (UTC+1). Instead of reading a resume, let me toggle two live systems I worked on."
 [0:12–0:32] VISUAL PROOF — Open Musayyir EN -> Dark -> Arabic RTL switch, then A Room to Pray Light -> Dark sanctuary cove glow on both 1440px desktop and 390px mobile.
@@ -672,7 +668,7 @@ Ahmed Hamdoun`,
    • What already works well (zero ego, specific praise)
    • One concrete viewport/theme/copy defect with DevTools repro
    • One minimal CSS/React patch snippet ready to paste
-4. Attach your tailored portfolio link: ?track=design | ?track=ecom | ?track=ops`
+4. Attach your tailored portfolio link after verifying the public deployment: ?track=design | ?track=ecom | ?track=ops`
   };
 
   /* ---------- Utilities ---------- */
@@ -697,13 +693,31 @@ Ahmed Hamdoun`,
   /* ---------- 1. Global Site Theme & Brief Toggle ---------- */
   const themeBtn = $("#site-theme-toggle");
   const themeLabel = $("#site-theme-label");
-  themeBtn?.addEventListener("click", () => {
-    const html = document.documentElement;
-    const next = html.getAttribute("data-site-theme") === "dark" ? "light" : "dark";
-    html.setAttribute("data-site-theme", next);
-    themeBtn.setAttribute("aria-pressed", String(next === "dark"));
-    if (themeLabel) themeLabel.textContent = next === "dark" ? "Daylight Paper" : "Nocturne Dark";
-  });
+  function setTheme(next, persist = true) {
+    document.documentElement.dataset.siteTheme = next;
+    themeBtn?.setAttribute("aria-pressed", String(next === "dark"));
+    if (themeLabel) themeLabel.textContent = next === "dark" ? "Daylight" : "Dark mode";
+    if (persist) { try { localStorage.setItem("ahmed-showcase-theme", next); } catch {} }
+  }
+  try {
+    const saved = localStorage.getItem("ahmed-showcase-theme");
+    if (saved === "light" || saved === "dark") setTheme(saved, false);
+  } catch {}
+  setTheme(document.documentElement.dataset.siteTheme === "dark" ? "dark" : "light", false);
+  themeBtn?.addEventListener("click", () => setTheme(document.documentElement.dataset.siteTheme === "dark" ? "light" : "dark"));
+
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const header = $(".site-header");
+  function updateHeader() {
+    header?.classList.toggle("is-scrolled", scrollY > 48);
+    const inner = $(".header-inner");
+    if (inner) document.documentElement.style.setProperty("--header-offset",
+      Math.ceil(inner.getBoundingClientRect().bottom + 24) + "px");
+  }
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("resize", updateHeader);
+  if ("ResizeObserver" in window && header) new ResizeObserver(updateHeader).observe($(".header-inner"));
+  updateHeader();
 
   function toggleBriefMode(forceState) {
     const html = document.documentElement;
@@ -718,17 +732,19 @@ Ahmed Hamdoun`,
   /* ---------- 2. Mobile Navigation Drawer ---------- */
   const menuBtn = $("#menu-btn");
   const mobileDrawer = $("#mobile-drawer");
-  menuBtn?.addEventListener("click", () => {
-    const open = !mobileDrawer.classList.contains("is-open");
+  function setMenu(open, restore = false) {
     mobileDrawer.classList.toggle("is-open", open);
     mobileDrawer.hidden = !open;
-    menuBtn.setAttribute("aria-expanded", String(open));
+    header?.classList.toggle("is-menu-open", open);
+    menuBtn?.setAttribute("aria-expanded", String(open));
+    if (restore) menuBtn?.focus();
+  }
+  menuBtn?.addEventListener("click", () => setMenu(mobileDrawer.hidden));
+  $$("#mobile-drawer a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  window.addEventListener("resize", () => { if (innerWidth >= 1200) setMenu(false); });
+  document.addEventListener("click", e => {
+    if (!mobileDrawer.hidden && !header?.contains(e.target)) setMenu(false);
   });
-  $$("#mobile-drawer a").forEach(a => a.addEventListener("click", () => {
-    mobileDrawer.classList.remove("is-open");
-    mobileDrawer.hidden = true;
-    menuBtn?.setAttribute("aria-expanded", "false");
-  }));
 
   /* ---------- 3. Hero Interactive Stage ---------- */
   const heroState = { proj: "musayyir", mode: "light" };
@@ -745,7 +761,10 @@ Ahmed Hamdoun`,
     const modeObj = cfg.modes[heroState.mode] || cfg.modes.light;
     $("#hero-desktop-img").src = modeObj.desktop;
     $("#hero-mobile-img").src = modeObj.mobile;
-    $("#hero-url").textContent = `${cfg.url} · ${heroState.mode.toUpperCase()} (1440px + 390px)`;
+    const mixed = heroState.proj === "lit" && heroState.mode === "ar";
+    $("#hero-desktop-img").alt = `${cfg.url} desktop ${mixed ? "English About study" : heroState.mode} capture`;
+    $("#hero-mobile-img").alt = `${cfg.url} mobile ${heroState.mode === "ar" ? "Arabic RTL" : heroState.mode} capture`;
+    $("#hero-url").textContent = `${cfg.url} · ${mixed ? "EN desktop / AR mobile" : heroState.mode.toUpperCase()} (1440px + 390px)`;
     $("#hero-stage-note").textContent = modeObj.note;
 
     $$("[data-hero-proj]").forEach(b => b.classList.toggle("is-active", b.dataset.heroProj === heroState.proj));
@@ -761,13 +780,24 @@ Ahmed Hamdoun`,
   /* ---------- 4. Track Role Filtering (?track=all|design|ecom|ops) ---------- */
   let currentTrack = "all";
   function applyTrack(track, pushUrl = true) {
-    currentTrack = TRACK_COPY[track] ? track : "all";
+    currentTrack = Object.hasOwn(TRACK_COPY, track) ? track : "all";
     const info = TRACK_COPY[currentTrack];
     $("#hero-track-badge").textContent = info.badge;
     $("#hero-title").innerHTML = info.title;
     $("#hero-lead").textContent = info.lead;
 
-    $$("[data-track-btn]").forEach(btn => btn.classList.toggle("is-active", btn.dataset.trackBtn === currentTrack));
+    $$("[data-track-btn], [data-hiring-track]").forEach(btn => {
+      const selected = (btn.dataset.trackBtn || btn.dataset.hiringTrack) === currentTrack;
+      btn.classList.toggle("is-active", selected);
+      btn.setAttribute("aria-pressed", String(selected));
+    });
+    showStory(currentTrack === "ops" ? 5 : 0);
+    const featured = $(".featured-grid");
+    const order = ["design", "ecom", "ops"];
+    const cases = $$(".featured-case", featured);
+    cases.sort((a, b) => Number(b.dataset.featuredTrack === currentTrack) - Number(a.dataset.featuredTrack === currentTrack)
+      || order.indexOf(a.dataset.featuredTrack) - order.indexOf(b.dataset.featuredTrack));
+    cases.forEach(card => featured.append(card));
 
     const mount = $("#projects-mount");
     const cards = $$(".project-card", mount);
@@ -775,8 +805,15 @@ Ahmed Hamdoun`,
       const cardTracks = (card.dataset.tracks || "").split(",");
       const matches = currentTrack === "all" || cardTracks.includes(currentTrack);
       card.classList.toggle("is-dimmed", !matches);
-      card.style.order = matches ? "0" : "1";
+
     });
+
+    // Keep visual and keyboard order aligned, with original order within each group.
+    const ranked = [...cards].sort((a, b) =>
+      Number(a.classList.contains("is-dimmed")) - Number(b.classList.contains("is-dimmed")) ||
+      PROJECTS.findIndex(p => p.id === a.dataset.projId) - PROJECTS.findIndex(p => p.id === b.dataset.projId));
+    ranked.forEach(card => mount.append(card));
+    renderPitch(activePitch);
 
     if (pushUrl) {
       const url = new URL(window.location.href);
@@ -785,17 +822,25 @@ Ahmed Hamdoun`,
       window.history.replaceState({}, "", url.toString());
     }
   }
-  $$("[data-track-btn]").forEach(b => b.addEventListener("click", () => applyTrack(b.dataset.trackBtn, true)));
+  $$("[data-track-btn], [data-hiring-track]").forEach(b => b.addEventListener("click", () => applyTrack(b.dataset.trackBtn || b.dataset.hiringTrack, true)));
 
   /* ---------- 5. Render All 8 Project Workbenches ---------- */
   const projStates = {};
   function renderProjectMedia(p) {
     const st = projStates[p.id];
     const route = p.routes[st.routeIdx] || p.routes[0];
-    const hasLight = Boolean(route.modes.light);
-    const hasDark = Boolean(route.modes.dark);
-    const hasAr = Boolean(route.modes.ar);
+    const modes = Object.keys(route.modes).filter((key, i, keys) =>
+      !keys.slice(0, i).some(other => route.modes[other].desktop === route.modes[key].desktop
+        && route.modes[other].mobile === route.modes[key].mobile));
+    if (!modes.includes(st.mode)) st.mode = modes.includes("light") ? "light" : modes[0];
     const pair = resolveModeObj(route, st.mode);
+    const one = modes.length === 1;
+    const shared = device => modes.some(key => key !== st.mode && route.modes[key][device] === pair[device]);
+    const appearance = one ? "recorded appearance" : st.mode;
+    const desktopMode = p.id === "lit" && st.mode === "ar" ? "English About study" : shared("desktop") ? "shared study across selections" : appearance;
+    const mobileMode = route.label.includes("Kiosk") ? "related home screen" : route.label.includes("Qur'an Nav") ? "related learning homepage" : p.id === "lit" && route.label.includes("Remembrance") ? "related mobile study (not a matching card capture)" :
+      shared("mobile") ? "shared mobile study across selections" : appearance;
+    const captureLabel = st.viewport === "desktop" ? desktopMode : st.viewport === "mobile" ? mobileMode : `${desktopMode} desktop / ${mobileMode} mobile`;
 
     let frameHtml = "";
     if (st.viewport === "desktop") {
@@ -806,14 +851,14 @@ Ahmed Hamdoun`,
             <div class="chrome-url">${route.url} · Desktop 1440×900</div>
           </div>
           <div class="browser-viewport" data-zoom-src="${pair.desktop}" data-zoom-cap="${p.title} — ${route.label} Desktop">
-            <img src="${pair.desktop}" alt="${p.title} ${route.label} desktop ${st.mode}" loading="eager" />
+            <img src="${pair.desktop}" alt="${p.title} ${route.label} desktop ${desktopMode}" loading="lazy" decoding="async" />
           </div>
         </div>`;
     } else if (st.viewport === "mobile") {
       frameHtml = `
         <div class="phone-frame solo-phone" data-zoom-src="${pair.mobile}" data-zoom-cap="${p.title} — ${route.label} Mobile (390px)">
           <div class="phone-viewport">
-            <img src="${pair.mobile}" alt="${p.title} ${route.label} mobile 390px ${st.mode}" loading="eager" />
+            <img src="${pair.mobile}" alt="${p.title} ${route.label} mobile 390px ${mobileMode}" loading="lazy" decoding="async" />
           </div>
         </div>`;
     } else {
@@ -825,22 +870,18 @@ Ahmed Hamdoun`,
               <div class="chrome-url">${route.url}</div>
             </div>
             <div class="browser-viewport" data-zoom-src="${pair.desktop}" data-zoom-cap="${p.title} — ${route.label} Desktop">
-              <img src="${pair.desktop}" alt="${p.title} ${route.label} desktop ${st.mode}" loading="eager" />
+              <img src="${pair.desktop}" alt="${p.title} ${route.label} desktop ${desktopMode}" loading="lazy" decoding="async" />
             </div>
           </div>
           <div class="phone-frame" data-zoom-src="${pair.mobile}" data-zoom-cap="${p.title} — ${route.label} Mobile (390px)">
             <div class="phone-viewport">
-              <img src="${pair.mobile}" alt="${p.title} ${route.label} mobile 390px ${st.mode}" loading="eager" />
+              <img src="${pair.mobile}" alt="${p.title} ${route.label} mobile 390px ${mobileMode}" loading="lazy" decoding="async" />
             </div>
           </div>
         </div>`;
     }
 
-    const modeButtons = [
-      hasLight ? `<button class="seg-btn ${st.mode === "light" ? "is-active" : ""}" type="button" data-proj-mode="light">Light</button>` : "",
-      hasDark ? `<button class="seg-btn ${st.mode === "dark" ? "is-active" : ""}" type="button" data-proj-mode="dark">Dark</button>` : "",
-      hasAr ? `<button class="seg-btn ${st.mode === "ar" ? "is-active" : ""}" type="button" data-proj-mode="ar">العربية</button>` : ""
-    ].join("");
+    const modeButtons = modes.map(key => `<button class="seg-btn ${st.mode === key ? "is-active" : ""}" type="button" data-proj-mode="${key}"${key === "ar" ? ' lang="ar" dir="rtl"' : ""}>${one ? "Recorded appearance" : key === "ar" ? "العربية" : key === "light" ? "Light" : "Dark"}</button>`).join("");
 
     const routeButtons = p.routes.map((r, i) =>
       `<button class="route-btn ${i === st.routeIdx ? "is-active" : ""}" type="button" data-proj-route="${i}">${r.label}</button>`
@@ -864,7 +905,7 @@ Ahmed Hamdoun`,
         ${frameHtml}
       </div>
       <div class="media-footnote">
-        <span>Active capture: <strong>${route.label}</strong> (${st.mode.toUpperCase()} · ${st.viewport})</span>
+        <span>Active capture: <strong>${route.label}</strong> (${captureLabel})</span>
         <button class="pill-btn" type="button" data-zoom-src="${st.viewport === "mobile" ? pair.mobile : pair.desktop}" data-zoom-cap="${p.title} — ${route.label}">Zoom ↗</button>
       </div>
     `;
@@ -876,7 +917,7 @@ Ahmed Hamdoun`,
     mount.innerHTML = PROJECTS.map((p, idx) => {
       projStates[p.id] = { routeIdx: p.defaultRoute, viewport: p.defaultViewport, mode: p.defaultMode };
       const rev = idx % 2 === 1 ? "is-reverse" : "";
-      const bulletsHtml = p.bullets.map(b => `<li>${b}</li>`).join("");
+      const bulletsHtml = p.bullets.map(b => `<li${b.includes("deep-detail") ? ' class="deep-detail"' : ""}>${b}</li>`).join("");
       const tagsHtml = p.tags.map(t => `<span class="tech-tag">${t}</span>`).join("");
       const linksHtml = p.links.map(l => `<a class="ext-link" href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("");
 
@@ -923,7 +964,14 @@ Ahmed Hamdoun`,
       else return;
 
       const mediaCol = $(`#media-${p.id}`);
-      if (mediaCol) mediaCol.innerHTML = renderProjectMedia(p);
+      if (mediaCol) {
+        const pressed = vpBtn || modeBtn || routeBtn;
+        const attr = vpBtn ? "data-proj-vp" : modeBtn ? "data-proj-mode" : "data-proj-route";
+        const value = pressed.getAttribute(attr);
+        mediaCol.innerHTML = renderProjectMedia(p);
+        enhanceControls(mediaCol);
+        mediaCol.querySelector(`[${attr}="${value}"]`)?.focus({ preventScroll: true });
+      }
     });
   }
 
@@ -934,7 +982,7 @@ Ahmed Hamdoun`,
     mount.innerHTML = CODEX_PROOFS.map(item => `
       <article class="codex-card">
         <div class="codex-thumb" data-zoom-src="${item.img}" data-zoom-cap="${item.title}">
-          <img src="${item.img}" alt="${item.title}" loading="eager" />
+          <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />
         </div>
         <div class="codex-card-body">
           <span class="codex-tag">${item.tag}</span>
@@ -950,15 +998,50 @@ Ahmed Hamdoun`,
     });
   }
 
+  function enhanceControls(root = document) {
+    $$(".seg-btn, .lens-pill, .route-btn, .swatch-btn", root).forEach(btn =>
+      btn.setAttribute("aria-pressed", String(btn.classList.contains("is-active"))));
+    $$("[data-zoom-src]:not(button)", root).forEach(el => {
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", `Inspect ${el.dataset.zoomCap || "capture"} fullscreen`);
+    });
+  }
+  document.addEventListener("click", () => enhanceControls());
+  document.addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-zoom-src]:not(button)")) {
+      e.preventDefault(); e.target.click();
+    }
+  });
+
   /* ---------- 7. Interactive Decision & QA Labs ---------- */
   // Lab 1: Room Compare
   const roomStage = $("#room-compare-stage");
   $("#room-split-range")?.addEventListener("input", e => {
     roomStage.style.setProperty("--split", `${e.target.value}%`);
   });
+  function setRoomSplit(e) {
+    const rect = roomStage.getBoundingClientRect();
+    const range = $("#room-split-range");
+    range.value = Math.max(Number(range.min), Math.min(Number(range.max), Math.round((e.clientX - rect.left) / rect.width * 100)));
+    range.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  roomStage?.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    roomStage.setPointerCapture(e.pointerId);
+    setRoomSplit(e);
+  });
+  roomStage?.addEventListener("pointermove", e => {
+    if (roomStage.hasPointerCapture(e.pointerId)) setRoomSplit(e);
+  });
   $$("[data-room-preset]").forEach(btn => btn.addEventListener("click", () => {
     $$("[data-room-preset]").forEach(b => b.classList.toggle("is-active", b === btn));
     const mode = btn.dataset.roomPreset;
+    const labels = { night: ["Daylight sanctuary", "Night sanctuary"], warmday: ["Warm wall study", "Day wall study"], kiosk: ["Live daylight sanctuary", "2027 kiosk concept"] };
+    $("#room-compare-top").alt = labels[mode][0];
+    $("#room-compare-base").alt = labels[mode][1];
+    $("#room-left-label").textContent = labels[mode][0];
+    $("#room-right-label").textContent = labels[mode][1];
     if (mode === "warmday") {
       $("#room-compare-base").src = "./assets/featured/day.webp";
       $("#room-compare-top").src = "./assets/featured/warm.webp";
@@ -1053,37 +1136,79 @@ Ahmed Hamdoun`,
   }));
 
   let activePitch = "email";
+  function pitchText(tab) {
+    const url = new URL(location.href);
+    url.hash = "";
+    url.search = "";
+    if (currentTrack !== "all") url.searchParams.set("track", currentTrack);
+    const share = url.protocol === "https:" && !["localhost", "127.0.0.1"].includes(url.hostname)
+      ? url.href : "[verified public portfolio URL]";
+    const examples = {
+      all: "My work spans the original bilingual Musayyir website, a co-founded Next.js storefront, and Python citation QA.",
+      design: "I built the initial Musayyir bilingual site and brand mark, and diagnosed a mobile logo regression. Production evolved with Hamza Abdul-Tawwaab.",
+      ecom: "As co-founder of The Wonder Bazzar, I implemented the Next.js storefront and commerce-provider abstraction alongside two partners.",
+      ops: "For ScholarComp, I audited 320 claim-bearing rows and wrote a Python citation verifier for the platform built by Hamza Abdul-Tawwaab."
+    };
+    const message = tab === "email" ? OUTREACH_TEMPLATES.email.replace("[Replace this line with a specific example from the relevant case study and explain how it relates to the job.]", examples[currentTrack] + " [Connect this to the job.]") : OUTREACH_TEMPLATES[tab];
+    return message + "\n\nPortfolio: " + share;
+  }
   function renderPitch(tab) {
     activePitch = tab;
-    $("#outreach-body").textContent = OUTREACH_TEMPLATES[tab];
+    $("#outreach-body").textContent = pitchText(tab);
     $$("[data-pitch-tab]").forEach(b => b.classList.toggle("is-active", b.dataset.pitchTab === tab));
   }
   $$("[data-pitch-tab]").forEach(b => b.addEventListener("click", () => renderPitch(b.dataset.pitchTab)));
   $("#copy-pitch-btn")?.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(OUTREACH_TEMPLATES[activePitch]);
+      await navigator.clipboard.writeText(pitchText(activePitch));
       showToast("Template copied to clipboard");
     } catch {
-      showToast("Copy ready — select text above");
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents($("#outreach-body"));
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      showToast("Template selected — use Copy");
     }
   });
 
   /* ---------- 10. Lightbox & Command Palette ---------- */
   const lightbox = $("#lightbox-modal");
+  let activeModal = null, returnFocus = null, previousOverflow = "";
+  function showModal(modal, focusTarget) {
+    if (activeModal) closeModal();
+    if (!mobileDrawer.hidden) setMenu(false, true);
+    returnFocus = document.activeElement;
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    $$("body > header, body > main, body > footer, body > .skip-link").forEach(el => el.inert = true);
+    activeModal = modal;
+    modal.hidden = false;
+    focusTarget?.focus();
+  }
+  function closeModal(restore = true) {
+    if (!activeModal) return;
+    activeModal.hidden = true;
+    activeModal = null;
+    document.body.style.overflow = previousOverflow;
+    $$("body > header, body > main, body > footer, body > .skip-link").forEach(el => el.inert = false);
+    if (restore && returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+  }
   function openLightbox(src, title) {
     $("#lightbox-img").src = src;
+    $("#lightbox-img").alt = title || "Project capture";
     $("#lightbox-title").textContent = title || "Capture Preview";
-    lightbox.hidden = false;
+    showModal(lightbox, $("#lightbox-close"));
   }
-  $("#lightbox-close")?.addEventListener("click", () => { lightbox.hidden = true; });
-  lightbox?.addEventListener("click", e => { if (e.target === lightbox) lightbox.hidden = true; });
+  $("#lightbox-close")?.addEventListener("click", () => closeModal());
+  lightbox?.addEventListener("click", e => { if (e.target === lightbox) closeModal(); });
 
   const CMD_ITEMS = [
-    ...PROJECTS.map(p => ({ label: `${p.num} · ${p.title}`, kind: "PROJECT", action: () => $(`#proj-${p.id}`)?.scrollIntoView({ behavior: "smooth" }) })),
-    { label: "Filter: Product & Design Engineering (?track=design)", kind: "LENS", action: () => { applyTrack("design"); $("#works")?.scrollIntoView({ behavior: "smooth" }); } },
-    { label: "Filter: Brand, Next.js & E-Commerce (?track=ecom)", kind: "LENS", action: () => { applyTrack("ecom"); $("#works")?.scrollIntoView({ behavior: "smooth" }); } },
-    { label: "Filter: QA, Data & Bilingual Ops (?track=ops)", kind: "LENS", action: () => { applyTrack("ops"); $("#works")?.scrollIntoView({ behavior: "smooth" }); } },
-    { label: "Jump to Decision Labs (Lighting / Mark Scale / ScholarComp)", kind: "SECTION", action: () => $("#labs")?.scrollIntoView({ behavior: "smooth" }) },
+    ...PROJECTS.map(p => ({ label: `${p.num} · ${p.title}`, kind: "PROJECT", action: () => $(`#proj-${p.id}`)?.scrollIntoView({ behavior: reduceMotion.matches ? "instant" : "smooth" }) })),
+    { label: "Filter: Product & Design Engineering (?track=design)", kind: "LENS", action: () => { applyTrack("design"); $("#works")?.scrollIntoView({ behavior: reduceMotion.matches ? "instant" : "smooth" }); } },
+    { label: "Filter: Brand, Next.js & E-Commerce (?track=ecom)", kind: "LENS", action: () => { applyTrack("ecom"); $("#works")?.scrollIntoView({ behavior: reduceMotion.matches ? "instant" : "smooth" }); } },
+    { label: "Filter: QA, Data & Bilingual Ops (?track=ops)", kind: "LENS", action: () => { applyTrack("ops"); $("#works")?.scrollIntoView({ behavior: reduceMotion.matches ? "instant" : "smooth" }); } },
+    { label: "Jump to Decision Labs (Lighting / Mark Scale / ScholarComp)", kind: "SECTION", action: () => $("#labs")?.scrollIntoView({ behavior: reduceMotion.matches ? "instant" : "smooth" }) },
     { label: "Toggle Portfolio Daylight / Nocturne Dark Mode", kind: "ACTION", action: () => themeBtn?.click() },
     { label: "Toggle 60s Executive Brief Scan Mode", kind: "ACTION", action: () => toggleBriefMode() }
   ];
@@ -1100,35 +1225,93 @@ Ahmed Hamdoun`,
         <span>${item.label}</span>
         <span class="cmd-kind">${item.kind}</span>
       </button>
-    `).join("");
+    `).join("") || '<p class="cmd-empty" role="status">No matching commands.</p>';
     $$("[data-cmd-idx]", cmdResults).forEach((btn, i) => btn.addEventListener("click", () => {
-      cmdModal.hidden = true;
+      closeModal();
       list[i].action();
     }));
   }
 
   function openCmd() {
-    cmdModal.hidden = false;
     cmdInput.value = "";
     renderCmd();
-    setTimeout(() => cmdInput.focus(), 20);
+    showModal(cmdModal, cmdInput);
   }
   $("#cmd-trigger")?.addEventListener("click", openCmd);
   $("#mobile-cmd-trigger")?.addEventListener("click", openCmd);
-  $("#cmd-close")?.addEventListener("click", () => { cmdModal.hidden = true; });
-  cmdModal?.addEventListener("click", e => { if (e.target === cmdModal) cmdModal.hidden = true; });
+  $("#cmd-close")?.addEventListener("click", () => closeModal());
+  cmdModal?.addEventListener("click", e => { if (e.target === cmdModal) closeModal(); });
   cmdInput?.addEventListener("input", e => renderCmd(e.target.value));
 
   document.addEventListener("keydown", e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      if (cmdModal.hidden) openCmd();
-      else cmdModal.hidden = true;
+      if (activeModal === cmdModal) closeModal();
+      else openCmd();
     } else if (e.key === "Escape") {
-      cmdModal.hidden = true;
-      lightbox.hidden = true;
+      if (activeModal) closeModal();
+      else if (!mobileDrawer.hidden) setMenu(false, true);
+    } else if (activeModal && e.key === "Tab") {
+      const items = $$('button:not([disabled]), input:not([disabled]), a[href]', activeModal);
+      const first = items[0], last = items.at(-1);
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+    } else if (activeModal === cmdModal && ["ArrowDown", "ArrowUp", "Enter"].includes(e.key)) {
+      const items = $$(".cmd-item", cmdResults);
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const next = idx < 0 ? (e.key === "ArrowDown" ? 0 : items.length - 1) :
+          (idx + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items[next]?.focus();
+      } else if (document.activeElement === cmdInput && items.length) { e.preventDefault(); items[0].click(); }
     }
   });
+
+  function initReveals() {
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) {
+        target.classList.add("is-visible");
+        observer.unobserve(target);
+      }
+    }), { threshold: 0.08 });
+    $$(".section-header, .project-card, .codex-card, .lab-panel, .timeline-item, .timezone-card, .faq-list, .outreach-studio").forEach(el => {
+      el.classList.add("reveal"); observer.observe(el);
+    });
+  }
+
+  // Pair related artifacts without inferring authorship or chronology from filenames.
+  const stories = [
+    ["Musayyir","musayyir","./assets/featured/lockup-en.webp","./assets/verified-captures/musayyir-home-desktop-light.jpg","Approved wordmark","Homepage in use","I paired the Latin y with an Arabic shadda and built the first English and Arabic site. When the mark shrank on mobile, I traced the regression.","Hamza Abdul-Tawwaab and I continued the production work together. Compare the standalone mark with its position in the navigation."],
+    ["A Room to Pray","room","./assets/featured/warm.webp","./assets/verified-captures/room-home-desktop-light.jpg","Warm wall study","Daylight search","I proposed putting search on the prayer room wall. The room gives travelers a familiar place to start looking for nearby facilities.","Hamza Abdul-Tawwaab worked on the Astro implementation, maps and multilingual indexing. The airport photograph is by Supanut Arunoprayote (CC BY 4.0)."],
+    ["Life Is Temporary","lit","./assets/codex-proof/care-light.png","./assets/verified-captures/lit-home-desktop-light.jpg","Care courtyard study","Three paths on the homepage","I directed the care courtyard and arranged three starting points for visitors facing a death, carrying grief or helping someone else.","Hamza Abdul-Tawwaab created the engraved oak. These are two related surfaces with different purposes."],
+    ["Inheriting Islam","inheriting","./assets/codex-proof/quran-navigation-editorial.png","./assets/verified-captures/iq-home-desktop-dark.jpg","Navigation study","Qur’an learning interface","I designed the early visual system and explored how an open menu could make lessons and teacher information easier to find.","Hamza Abdul-Tawwaab refined the production interfaces across Inheriting Islam and First Adhān."],
+    ["First Adhān","inheriting","./assets/verified-captures/firstadhan-home-desktop-light.jpg","./assets/verified-captures/firstadhan-home-desktop-dark.jpg","Dawn theme","Indigo theme","I worked on the visual direction for the newborn guide, including the transition between warm daylight and indigo night.","Hamza Abdul-Tawwaab contributed production refinements. Both images show the same project in different themes."],
+    ["ScholarComp","scholarcomp","./assets/verified-captures/scholarcomp-home-desktop-light.jpg","./assets/verified-captures/scholarcomp-cat-desktop-dark.jpg","Editorial homepage","Competition catalog","I wrote the Python verifier to reject quotes stitched together from unrelated text blocks. I audited 320 rows and fixed 40 link or copy issues.","Hamza Abdul-Tawwaab built the catalog. These screens show the product I tested. Try the citation examples in the QA lab."],
+    ["Camp ISMAH","camp","./assets/verified-captures/camp-ismah-live-baseline-desktop.jpg","./assets/verified-captures/camp-ismah-desktop-light.jpg","Existing website","My redesign prototype","I developed an 11-page Astra prototype with illustrated care cards, a tuition estimator and a printable packing list.","The redesign is a concept. Drag the comparison slider to inspect the change in layout and typography."]
+  ];
+  function showStory(i) {
+    const [name,id,left,right,a,b,mine,credit] = stories[i];
+    $$("#cases button").forEach((el,n) => {
+      el.classList.toggle("is-active",i===n);
+      el.setAttribute("aria-pressed",String(i===n));
+    });
+    const slider = id === "camp";
+    $("#story").innerHTML = `<div class="story-copy"><div><h3>${name}</h3><p>${mine}</p></div><p>${credit}</p></div>
+      <div class="story-pair ${slider ? 'overlay-pair' : ''}">${[left,right].map((src,n)=>`<button type="button" aria-label="Enlarge ${[a,b][n]}" class="story-image"><img src="${src}" alt="${[a,b][n]}" loading="lazy"></button>`).join("")}</div>
+      <div class="story-labels"><span>${a}</span><span>${b}</span></div>
+      ${slider ? '<input type="range" min="0" max="100" value="50" aria-label="Show more of the redesign">' : ''}
+      <a class="hero-brief-link" href="#proj-${id}">Explore ${name} in the workbench ↓</a>`;
+    $$("#story button").forEach((el,n)=>el.onclick=()=>openLightbox([left,right][n],name+" · "+[a,b][n]));
+    if(slider) $("#story input").oninput=e=>$(".story-pair").style.setProperty("--portion",e.target.value+"%");
+  }
+  stories.forEach(([name],i)=>{
+    const button=document.createElement("button");
+    button.className="lens-pill"; button.type="button"; button.textContent=name;
+    button.onclick=()=>showStory(i); $("#cases").append(button);
+  });
+  showStory(0);
 
   /* ---------- Init ---------- */
   buildProjects();
@@ -1139,4 +1322,7 @@ Ahmed Hamdoun`,
 
   const initialTrack = new URLSearchParams(window.location.search).get("track") || "all";
   applyTrack(initialTrack, false);
+  enhanceControls();
+  initReveals();
+  requestAnimationFrame(updateHeader);
 })();

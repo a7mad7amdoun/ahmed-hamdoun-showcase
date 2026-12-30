@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-site-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ahmed Hamdoun — compact recruiter brief covering frontend, bilingual design, e-commerce, product QA and multilingual support.">
+  <title>Ahmed Hamdoun — Recruiter Brief</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    body { background:#f8fafc; color:#0f172a; font-family:Inter, Arial, sans-serif; }
+    .resume-sheet { max-width:850px; margin:2rem auto; background:white; padding:clamp(1.2rem,4vw,2.7rem); border:1px solid #dbe2eb; border-radius:16px; box-shadow:0 12px 30px #0f172a0c; }
+    .resume-nav { display:flex; gap:.7rem; flex-wrap:wrap; margin:0 auto; max-width:850px; padding:1rem 1rem 0; }
+    .resume-nav a,.resume-nav button { font-size:.85rem; color:#0f172a; border:1px solid #cbd5e1; border-radius:6px; padding:.4rem .8rem; background:white; cursor:pointer; }
+    .resume-sheet h1 { margin:0; font-size:clamp(2rem,5vw,2.9rem); line-height:1.15; letter-spacing:-.04em; }
+    .resume-sheet h2 { border-bottom:1px solid #dce3eb; padding:0 0 .3rem; margin:1.25rem 0 .65rem; font-size:1.04rem; font-weight:750; }
+    .resume-sheet h3 { font-size:.95rem; margin:.6rem 0 .15rem; }
+    .resume-sheet p { margin:.2rem 0 .55rem; line-height:1.43; font-size:.92rem; }
+    .resume-sheet .role { color:#0369a1; font-weight:650; font-size:1.12rem; margin:.3rem 0; }
+    .resume-sheet .contact { display:flex; flex-wrap:wrap; gap:.3rem .8rem; color:#475569; font-size:.86rem; margin:.7rem 0; }
+    .resume-sheet a { color:#0369a1; text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere; }
+    .resume-sheet .scope { color:#475569; font-weight:500; }
+    .resume-columns { display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; }
+    .resume-note { color:#475569; font-size:.83rem!important; border-top:1px solid #dce3eb; padding-top:.5rem; margin-top:.8rem!important; }
+    @media(max-width:560px) { .resume-sheet { margin:.8rem; } .resume-columns { grid-template-columns:1fr; gap:0; } }
+    @page { size:A4; margin:13mm; }
+    @media print {
+      html,body { background:#fff; }
+      .resume-nav { display:none; }
+      .resume-sheet { margin:0; max-width:none; padding:0; border:0; border-radius:0; box-shadow:none; }
+      .resume-sheet h1 { font-size:24pt; }
+      .resume-sheet p { font-size:10pt; line-height:1.35; margin-bottom:5pt; }
+      .resume-sheet h2 { font-size:11pt; margin:11pt 0 4pt; }
+      .resume-sheet h3 { font-size:10pt; margin:6pt 0 2pt; }
+      .resume-columns { grid-template-columns:1fr 1fr; }
+      .resume-sheet article { break-inside:avoid; }
+      .resume-sheet a { color:#0f172a; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="resume-nav" aria-label="Recruiter brief actions">
+    <a href="./index.html">← Interactive portfolio</a>
+    <button type="button" id="print-brief">Print / Save as PDF</button>
+  </nav>
+  <main class="resume-sheet">
+    <header>
+      <h1>Ahmed Hamdoun</h1>
+      <p class="role">Associate Developer · Bilingual UI Design · Product QA</p>
+      <div class="contact">
+        <span>Tetouan / Tangier, Morocco · UTC+1</span>
+        <a href="mailto:aissatiahmed2@gmail.com">aissatiahmed2@gmail.com</a>
+        <a href="https://www.linkedin.com/in/ahmed-hamdoun-28835a249">LinkedIn</a>
+        <a href="https://github.com/a7mad7amdoun">GitHub</a>
+      </div>
+      <p>Practical design and web production experience across responsive EN/AR interfaces, design systems, Next.js commerce, content operations and Python citation verification. Comfortable collaborating with engineering leads and reviewing real product constraints.</p>
+    </header>
+    <section aria-labelledby="work-title">
+      <h2 id="work-title">Relevant work &amp; experience</h2>
+      <article>
+        <h3>Musayyir · Content Admin &amp; Associate Developer</h3>
+        <p>Created the approved brand mark, built the initial bilingual light/dark site and diagnosed responsive logo regressions. Shared ongoing production with Hamza Abdul-Tawwaab. <a href="./index.html?track=design#proj-musayyir">Case study</a></p>
+      </article>
+      <article>
+        <h3>The Wonder Bazzar · Co-founder &amp; Frontend Developer</h3>
+        <p>Worked alongside two partners on a Next.js/TypeScript storefront with Tailwind tokens, a commerce-provider abstraction and Etsy handoff. <a href="./index.html?track=ecom#proj-wonder">Case study</a></p>
+      </article>
+      <article>
+        <h3>ScholarComp · QA &amp; Python Verification Tooling</h3>
+        <p>Authored a citation verifier and date-evidence policy; audited 320 claim-bearing rows, conducted 305 quote checks and resolved 40 link/copy defects. Production catalog built by Hamza Abdul-Tawwaab. <a href="./index.html?track=ops#proj-scholarcomp">Case study</a></p>
+      </article>
+      <article>
+        <h3>TetouTalk · Solo Product &amp; Curriculum Developer</h3>
+        <p>Built an offline-first Darija learning app with IndexedDB, Supabase RLS, spaced repetition, and learner/teacher modes. <a href="./index.html#proj-tetoutalk">Case study</a></p>
+      </article>
+      <article>
+        <h3>HMN Call Center, Tangier · Customer Support</h3>
+        <p>14 months of live Spanish and Arabic support, including billing and Tier-1 customer troubleshooting.</p>
+      </article>
+    </section>
+    <div class="resume-columns">
+      <section>
+        <h2>Technical skills</h2>
+        <p>HTML, CSS, JavaScript, TypeScript, Tailwind, Next.js, Astro, WordPress Astra, responsive UI, Arabic RTL, Figma, Python verification, IndexedDB and Supabase RLS.</p>
+        <h2>Education</h2>
+        <p>Moroccan Baccalaureate, 13.84/20. No completed university degree.</p>
+      </section>
+      <section>
+        <h2>Languages</h2>
+        <p>Arabic — native<br>English — IELTS Speaking 7.0 (~B2+)<br>French — ~B1<br>Spanish — ~A2+; live support experience</p>
+        <h2>Role fit</h2>
+        <p>Associate frontend or web-production roles, bilingual design implementation, QA/data operations, e-commerce and multilingual customer support.</p>
+      </section>
+    </div>
+    <p class="resume-note">Portfolio evidence distinguishes Ahmed’s work from collaborators’ contributions and identifies concepts and prototypes separately from live product work. <a href="./index.html#works">Explore all projects</a>.</p>
+  </main>
+  <script>document.getElementById("print-brief").addEventListener("click", () => window.print());</script>
+</body>
+</html>
