@@ -1223,6 +1223,35 @@ Ahmed Hamdoun`,
     render("Offline. Record practice to queue a change.");
   })();
 
+  // Wonder Bazzar commerce decision model. Synthetic example; no transaction.
+  (() => {
+    if (!$("#commerce-lab")) return;
+    const color = $("#commerce-color"), size = $("#commerce-size"), route = $("#commerce-route");
+    const money = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+    function render() {
+      const adjustment = {"2XL":2,"3XL":4}[size.value] || 0;
+      const available = !(color.value === "ink" && size.value === "3XL");
+      const etsy = route.value === "etsy";
+      $("#commerce-id").textContent = "sample-" + color.value + "-" + size.value.toLowerCase();
+      $("#commerce-availability").textContent = available ? "Available" : "Unavailable";
+      $("#commerce-price").textContent = money.format(24 + adjustment);
+      $("#commerce-price-rule").textContent = "$24 base + $" + adjustment + " size adjustment";
+      $("#commerce-cta").textContent = etsy ? "View on Etsy" : available ? "Add to Cart (local)" : "Sold Out (local)";
+      $("#commerce-explanation").textContent = etsy
+        ? "The listing controls actual options, stock, shipping and payment. Local sample availability is not live Etsy inventory."
+        : available ? "The variant can enter a local cart. A cart does not prove that payment is implemented."
+        : "The purchase panel disables adding an unavailable variant to the local cart.";
+      $("#commerce-checkout-status").textContent = route.value === "flag"
+        ? "Configuration flag present ≠ payment ready. The native checkout function is still a stub."
+        : "Native checkout is not connected.";
+    }
+    [color,size,route].forEach(el => el.addEventListener("change",render));
+    $("#commerce-reset").addEventListener("click",() => {
+      color.value="ink";size.value="M";route.value="etsy";render();
+    });
+    render();
+  })();
+
   /* ---------- 8. Live 4-Zone Timezone Clock ---------- */
   function updateClocks() {
     const now = new Date();
@@ -1492,6 +1521,7 @@ Ahmed Hamdoun`,
       <div class="story-actions"><a class="hero-brief-link" href="#proj-${id}">Explore ${name} ↓</a>
       ${id==="scholarcomp" || id==="musayyir" ? `<a class="hero-brief-link" href="#lab${id==="musayyir"?2:3}-heading">${id==="musayyir"?"Resize the mark":"Test a quotation"} ↓</a>`:""}
       ${id==="tetoutalk" ? '<a class="hero-brief-link" href="#sync-lab">Try offline sync ↓</a>' : ""}
+      ${id==="wonder" ? '<a class="hero-brief-link" href="#commerce-lab">Explore checkout logic ↓</a>' : ""}
       <a class="pill-btn" href="?case=${caseKey(i)}#process">Project permalink ↗</a>
         <button type="button" class="pill-btn" id="copy-story">Copy project summary</button>
       </div>
