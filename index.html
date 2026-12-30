@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=evidence27" />
+  <link rel="stylesheet" href="./styles.css?v=sync27" />
 </head>
 <body>
   <div class="noise-overlay" aria-hidden="true"></div>
@@ -290,7 +290,7 @@
             <h2 class="section-title">Inspect how the design &amp; verification decisions work.</h2>
           </div>
           <p class="section-subtitle">
-            Try the lighting comparison, resize a wordmark, test citation rules or explore the care designs.
+            Try the lighting comparison, resize a wordmark, test citation rules, explore care designs or investigate offline synchronization.
           </p>
         </div>
 
@@ -416,6 +416,31 @@
             <div id="lit-lab-caption" style="font-size:0.82rem;color:var(--muted);">
               Nov 12 Codex review: "There is room for you here." courtyard in evening dark mode.
             </div>
+          </article>
+
+          <article class="lab-panel sync-lab" id="sync-lab" aria-labelledby="sync-lab-heading">
+            <div class="lab-head">
+              <h3 id="sync-lab-heading" class="lab-title">TetouTalk: practice without a connection</h3>
+              <span class="scope-pill is-study">Interactive architecture model</span>
+            </div>
+            <p class="lab-desc">Complete practice offline, reconnect, then simulate a lost server reply. The same mutation IDs are retried without adding progress twice. Synthetic data only; no account, actual database or network connection is used.</p>
+            <div class="sync-controls">
+              <button class="seg-btn sync-primary" type="button" id="sync-practice">Record practice +1</button>
+              <button class="seg-btn" type="button" id="sync-connect" aria-pressed="false">Connection: offline</button>
+              <button class="seg-btn" type="button" id="sync-send" disabled>Sync now</button>
+              <button class="seg-btn" type="button" id="sync-reset">Reset</button>
+            </div>
+            <div class="sync-flow" aria-label="Simulated data flow">
+              <div class="sync-node"><span>Local progress</span><strong id="sync-local">0</strong><small>IndexedDB pattern</small></div>
+              <div class="sync-node"><span>Pending outbox</span><strong id="sync-pending">0</strong><small>Stable change IDs</small></div>
+              <div class="sync-node"><span>Server progress</span><strong id="sync-remote">0</strong><small>Accepted deltas</small></div>
+            </div>
+            <div class="sync-detail">
+              <label class="sync-loss"><input type="checkbox" id="sync-loss"> Simulate lost reply on next sync</label>
+              <p id="sync-status" role="status" aria-live="polite">Offline. Record practice to queue a change.</p>
+              <div class="sync-history" id="sync-history" aria-label="Recent simulated changes"></div>
+            </div>
+            <p class="lab-desc">Model based on TetouTalk’s IndexedDB outbox, accepted-change IDs and documented retry deduplication. This demonstrates the design, not a production integration test. <a href="?case=tetoutalk#process">View project evidence</a>.</p>
           </article>
         </div>
       </div>
@@ -653,6 +678,6 @@
 
   <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=evidence27" defer></script>
+  <script src="./app.js?v=sync27" defer></script>
 </body>
 </html>
