@@ -47,6 +47,9 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
       await page.keyboard.press("Escape");
       assert.equal(await page.locator("#cases .case-choice").count(),9);
       assert.equal(await page.locator("#cases .case-choice img").count(),9);
+      assert.equal(await page.locator("#story .story-caption").count(),2);
+      assert.ok((await page.locator("#story .story-relationship").innerText()).includes("Identity"));
+      assert.ok(await page.locator("#story .story-decision").isVisible());
       const start = page.getByRole("button", {name:/Present my work/});
       await page.locator("#cases button").filter({hasText:"TetouTalk"}).click();
       await start.click();
@@ -55,6 +58,7 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
       const titles = new Set();
       for (let i=0;i<9;i++) {
         titles.add(await dialog.locator("h2").innerText());
+        assert.equal(await dialog.locator(".story-decision").count(),1);
         assert(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
         await page.keyboard.press("ArrowRight");
       }
@@ -66,8 +70,11 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
         for (const choice of await page.locator("#cases button").all()) {
           await choice.click();
           assert.equal(await choice.getAttribute("aria-pressed"), "true");
+          assert.equal(await page.locator("#story .story-caption").count(),2);
+          assert.equal(await page.locator("#story .story-decision").count(),1);
           for (const img of await page.locator("#story img").all()) await img.evaluate(el => {el.loading="eager";return el.decode()});
         }
+        assert.ok((await page.locator("#story .story-decision").innerText()).includes("saved packing checklist"));
         await page.locator("#story input").fill("70");
         await page.locator("#story button").first().focus();
         await page.keyboard.press("Enter");
