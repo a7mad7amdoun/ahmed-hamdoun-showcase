@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=commerce27" />
+  <link rel="stylesheet" href="./styles.css?v=recruiter27" />
 </head>
 <body>
   <div class="noise-overlay" aria-hidden="true"></div>
@@ -82,21 +82,21 @@
         <div>
           <div class="eyebrow-row">
             <span class="eyebrow-badge">Ahmed Hamdoun <span class="signature" lang="ar" dir="rtl">أحمد حمدون</span></span>
-            <span id="hero-track-badge" class="track-badge">Showing: Full Portfolio</span>
+            <span id="hero-track-badge" class="track-badge">Associate developer · Product QA</span>
           </div>
           <h1 id="hero-title" class="hero-title">
-            I build websites in <span class="accent-word">English and Arabic.</span>
+            I turn design decisions into <span class="accent-word">working interfaces.</span>
           </h1>
           <p id="hero-lead" class="hero-lead">
-            I help small product teams ship responsive, multilingual interfaces and verify what they build. Explore my real work across brand systems, Next.js storefronts, Arabic RTL and Python citation QA.
+            I build bilingual English/Arabic interfaces, Next.js storefronts and Python verification tools. Based in Tetouan / Tangier, Morocco.
           </p>
           <div class="hero-cta-row">
-            <a class="primary-btn" href="#selected-work">Explore selected work ↓</a>
-            <a class="secondary-btn" href="mailto:aissatiahmed2@gmail.com?subject=Portfolio%20role%20inquiry">Discuss a role ↗</a>
-            <a id="role-brief" class="hero-brief-link" href="./recruiter-brief.html">View recruiter brief ↗</a>
+            <a class="primary-btn" href="#selected-work">See my contributions ↓</a>
+            <a id="hero-contact" class="secondary-btn" href="#contact">Discuss a role →</a>
+            <a id="role-brief" class="hero-brief-link" href="./recruiter-brief.html">One-page recruiter brief ↗</a>
           </div>
           <div class="hero-lenses">
-            <span class="hero-lens-label">Choose a role to see relevant work</span>
+            <span class="hero-lens-label">What are you hiring for?</span>
             <div class="lens-pills" role="group" aria-label="Focus portfolio on a role">
               <button class="lens-pill is-active" type="button" data-hiring-track="all" aria-pressed="true">All work</button>
               <button class="lens-pill" type="button" data-hiring-track="design" aria-pressed="false">Frontend &amp; design</button>
@@ -104,8 +104,13 @@
               <button class="lens-pill" type="button" data-hiring-track="ops" aria-pressed="false">QA &amp; operations</button>
             </div>
           </div>
+          <div class="hero-proof" aria-label="Evidence at a glance">
+            <a href="?case=musayyir#process" data-proof-case="musayyir"><strong>EN / AR</strong><span>Brand &amp; bilingual UI</span></a>
+            <a href="?case=wonder#process" data-proof-case="wonder"><strong>Next.js</strong><span>Storefront build</span></a>
+            <a href="?case=scholarcomp#process" data-proof-case="scholarcomp"><strong>320 rows</strong><span>Citation QA</span></a>
+          </div>
           <div class="attribution-bar">
-            <span>Shared production work is credited to <strong>Hamza Abdul-Tawwaab</strong>. Each case separates my contribution from the wider build.</span>
+            <span>My contributions are distinguished from shared production with <strong>Hamza Abdul-Tawwaab</strong>.</span>
           </div>
         </div>
 
@@ -161,14 +166,58 @@
       </div>
     </section>
 
+    <section id="selected-work" class="section-block selected-work" aria-labelledby="selected-heading">
+      <div class="container">
+        <div class="selected-heading">
+          <div>
+            <h2 id="selected-heading" class="section-title">Selected work</h2>
+            <p class="section-subtitle">Three starting points: what I contributed, why it matters and the evidence behind it.</p>
+          </div>
+          <a class="secondary-btn" href="#works">Browse all projects ↓</a>
+        </div>
+        <div class="featured-grid">
+          <a class="featured-case" data-featured-track="design" href="?case=musayyir#process" data-proof-case="musayyir">
+            <img src="./assets/verified-captures/musayyir-home-desktop-light.jpg" alt="Musayyir bilingual homepage desktop capture" loading="lazy" width="1440" height="900" />
+            <div class="featured-body">
+              <span class="featured-category">Frontend &amp; design systems</span>
+              <h3>Musayyir</h3>
+              <p>Created the approved mark and initial EN/AR website; isolated a mobile logo regression.</p>
+              <span class="featured-proof">Brand, RTL and responsive QA <span aria-hidden="true">↗</span></span>
+              <small>Shared production with Hamza Abdul-Tawwaab.</small>
+            </div>
+          </a>
+          <a class="featured-case" data-featured-track="ecom" href="?case=wonder#process" data-proof-case="wonder">
+            <img src="./assets/verified-captures/wonder-home-desktop-light.jpg" alt="The Wonder Bazzar storefront desktop capture" loading="lazy" width="1440" height="900" />
+            <div class="featured-body">
+              <span class="featured-category">E-commerce &amp; brand</span>
+              <h3>The Wonder Bazzar</h3>
+              <p>Co-founded the brand and implemented a Next.js storefront with an abstract commerce provider.</p>
+              <span class="featured-proof">Next.js · TypeScript · Tailwind <span aria-hidden="true">↗</span></span>
+              <small>Three-person venture with real catalog products.</small>
+            </div>
+          </a>
+          <a class="featured-case" data-featured-track="ops" href="?case=scholarcomp#process" data-proof-case="scholarcomp">
+            <img src="./assets/verified-captures/scholarcomp-cat-desktop-dark.jpg" alt="ScholarComp competition catalog desktop capture" loading="lazy" width="1440" height="900" />
+            <div class="featured-body">
+              <span class="featured-category">QA &amp; verification</span>
+              <h3>ScholarComp</h3>
+              <p>Authored a Python citation verifier and audited 320 claim-bearing rows, with 40 link/copy fixes.</p>
+              <span class="featured-proof">Python · Evidence verification · UI QA <span aria-hidden="true">↗</span></span>
+              <small>Catalog and production platform built by Hamza Abdul-Tawwaab.</small>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="container process" id="process" aria-labelledby="process-heading">
-      <h2 id="process-heading" class="section-title">Explore my body of work</h2>
+      <h2 id="process-heading" class="section-title">My contribution, in context</h2>
       <p class="process-intro">Select a project to see my contribution, the relationship between the images, and the decision behind the work. Copy a concise summary to share with recruiters.</p>
       <div class="lens-pills" id="cases" role="group" aria-label="Project comparison"></div>
       <div id="story" aria-live="polite"></div>
     </section>
     <!-- Verified Proof Ledger -->
-    <section class="proof-ledger" aria-label="Verified evidence metrics">
+    <section class="proof-ledger" aria-label="Project and experience evidence">
       <div class="container ledger-grid">
         <div class="ledger-item">
           <div class="ledger-val">8 projects</div>
@@ -185,50 +234,6 @@
         <div class="ledger-item">
           <div class="ledger-val">14 months</div>
           <div class="ledger-label">Spanish and Arabic live customer support at HMN Call Center, Tangier</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="selected-work" class="section-block selected-work" aria-labelledby="selected-heading">
-      <div class="container">
-        <div class="selected-heading">
-          <div>
-            <h2 id="selected-heading" class="section-title">Selected work</h2>
-            <p class="section-subtitle">Explore a bilingual identity, a storefront and a citation audit.</p>
-          </div>
-          <a class="secondary-btn" href="#works">Browse all projects ↓</a>
-        </div>
-        <div class="featured-grid">
-          <a class="featured-case" data-featured-track="design" href="#proj-musayyir">
-            <img src="./assets/verified-captures/musayyir-home-desktop-light.jpg" alt="Musayyir bilingual homepage desktop capture" loading="lazy" width="1440" height="900" />
-            <div class="featured-body">
-              <span class="featured-category">Frontend &amp; design systems</span>
-              <h3>Musayyir</h3>
-              <p>Created the approved mark and initial EN/AR website; isolated a mobile logo regression.</p>
-              <span class="featured-proof">Brand, RTL and responsive QA <span aria-hidden="true">↗</span></span>
-              <small>Shared production with Hamza Abdul-Tawwaab.</small>
-            </div>
-          </a>
-          <a class="featured-case" data-featured-track="ecom" href="#proj-wonder">
-            <img src="./assets/verified-captures/wonder-home-desktop-light.jpg" alt="The Wonder Bazzar storefront desktop capture" loading="lazy" width="1440" height="900" />
-            <div class="featured-body">
-              <span class="featured-category">E-commerce &amp; brand</span>
-              <h3>The Wonder Bazzar</h3>
-              <p>Co-founded the brand and implemented a Next.js storefront with an abstract commerce provider.</p>
-              <span class="featured-proof">Next.js · TypeScript · Tailwind <span aria-hidden="true">↗</span></span>
-              <small>Three-person venture with real catalog products.</small>
-            </div>
-          </a>
-          <a class="featured-case" data-featured-track="ops" href="#proj-scholarcomp">
-            <img src="./assets/verified-captures/scholarcomp-cat-desktop-dark.jpg" alt="ScholarComp competition catalog desktop capture" loading="lazy" width="1440" height="900" />
-            <div class="featured-body">
-              <span class="featured-category">QA &amp; verification</span>
-              <h3>ScholarComp</h3>
-              <p>Authored a Python citation verifier and audited 320 claim-bearing rows, with 40 link/copy fixes.</p>
-              <span class="featured-proof">Python · Evidence verification · UI QA <span aria-hidden="true">↗</span></span>
-              <small>Catalog and production platform built by Hamza Abdul-Tawwaab.</small>
-            </div>
-          </a>
         </div>
       </div>
     </section>
@@ -589,14 +594,17 @@
         <div class="contact-card">
           <div>
             <h3>Ahmed Hamdoun</h3>
-            <p>Have an open role or project? Share the role, scope or problem your team needs help solving.</p>
+            <p id="contact-context">Open to local and remote associate frontend, web production and product QA roles. Share the role or problem your team needs help solving.</p>
           </div>
           <div class="contact-actions">
-            <a class="primary-btn" href="mailto:aissatiahmed2@gmail.com?subject=Portfolio%20role%20inquiry">Email Ahmed ↗</a>
+            <a id="contact-email" class="primary-btn" href="mailto:aissatiahmed2@gmail.com?subject=Portfolio%20role%20inquiry">Email Ahmed ↗</a>
             <a class="secondary-btn" href="https://www.linkedin.com/in/ahmed-hamdoun-28835a249" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="secondary-btn" href="./recruiter-brief.html">Print-friendly brief ↗</a>
+            <a id="contact-brief" class="secondary-btn" href="./recruiter-brief.html">One-page brief ↗</a>
+            <button id="copy-portfolio" type="button" class="secondary-btn">Copy portfolio link</button>
           </div>
         </div>
+        <p id="portfolio-copy-status" role="status"></p>
+        <div id="portfolio-copy-fallback" hidden><label for="portfolio-copy-url">Copy this portfolio link</label><input id="portfolio-copy-url" type="url" readonly /></div>
         <div class="closing-grid">
           <div class="faq-list" id="faq-list">
             <div class="faq-item">
@@ -711,6 +719,6 @@
 
   <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=commerce27" defer></script>
+  <script src="./app.js?v=recruiter27" defer></script>
 </body>
 </html>
