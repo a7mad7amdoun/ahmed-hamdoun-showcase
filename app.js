@@ -753,15 +753,12 @@ Ahmed Hamdoun`,
     scholarcomp: ["ScholarComp", "Hamza Abdul-Tawwaab built the catalog. I audited citations and wrote a Python verifier to flag quotations stitched from separate passages.", "#62bba8"]
   };
   const studioKeys = Object.keys(studio);
-  for (const [key, file] of [["wonder","wonder-home"],["scholarcomp","scholarcomp-cat"]]) {
+  for (const key of ["wonder","scholarcomp"]) {
+    const project = PROJECTS.find(p => p.id === key);
+    const route = project.routes.find(r => key === "wonder" ? r.url.endsWith("the-wonder-bazzar/") : r.url.endsWith("/catalog"));
     const modes = {};
-    for (const mode of ["light","dark"]) {
-      const prefix = "./assets/verified-captures/" + file;
-      modes[mode] = {
-        desktop: prefix + "-desktop-" + mode + ".jpg",
-        mobile: prefix + "-mobile-" + mode + ".jpg",
-        note: (key === "wonder" ? "Storefront" : "Competition catalog") + " · " + mode + " theme"
-      };
+    for (const mode of key === "wonder" ? ["light"] : ["light","dark"]) {
+      modes[mode] = { ...route.modes[mode], note: key === "wonder" ? "Storefront · original appearance" : "Competition catalog · " + mode };
     }
     HERO_STAGES[key] = { url: studio[key][0], modes, supportsAr:false };
   }
@@ -794,6 +791,8 @@ Ahmed Hamdoun`,
     }
     if (heroState.mode === "ar" && !cfg.supportsAr) heroState.mode = "light";
 
+    $('[data-hero-mode="dark"]').disabled = !cfg.modes.dark;
+    if (!cfg.modes[heroState.mode]) heroState.mode = "light";
     const modeObj = cfg.modes[heroState.mode] || cfg.modes.light;
     $("#hero-desktop-img").src = modeObj.desktop;
     $("#hero-mobile-img").src = modeObj.mobile;
