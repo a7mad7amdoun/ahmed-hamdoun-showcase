@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en" data-site-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ahmed Hamdoun — Product Design Engineer, Brand & Bilingual Systems Architect</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314171c'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23be4a26'/%3E%3Ctext x='30' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23f6f2ea'%3EAH%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Ahmed Hamdoun (Tetouan / Tangier, Morocco · UTC+1). Portfolio & interactive multi-state workbench spanning bilingual design engineering, dual-theme systems (EN/AR RTL, Light/Dark, Desktop/Mobile), Next.js storefront engineering, and deterministic Python QA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-cluster" href="#top" aria-label="Ahmed Hamdoun home">
+        <span class="brand-monogram" aria-hidden="true">AH</span>
+        <span class="brand-meta">
+          <span class="brand-name">Ahmed Hamdoun</span>
+          <span class="brand-loc">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Tetouan, MA · UTC+1</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#works">Works</a>
+        <a href="#codex-archive">Codex Proofs</a>
+        <a href="#labs">Decision Labs</a>
+        <a href="#experience">Operations &amp; TZ</a>
+        <a href="#contact">Pitch Kit</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="brief-toggle" class="pill-btn hide-on-mobile" type="button" aria-pressed="false" title="Toggle 60-second executive scan mode">
+          60s Brief
+        </button>
+        <button id="cmd-trigger" class="pill-btn hide-on-mobile" type="button" aria-label="Open command palette">
+          <span class="mono">⌘K</span>
+        </button>
+        <button id="site-theme-toggle" class="pill-btn" type="button" aria-pressed="false" aria-label="Switch portfolio between Daylight and Nocturne">
+          <span id="site-theme-label">Nocturne Dark</span>
+        </button>
+        <a class="pill-btn accent-cta hide-on-mobile" href="./Ahmed-Hamdoun-Futuristic-Showcase.pdf" target="_blank" rel="noopener">PDF Deck ↗</a>
+        <button id="menu-btn" class="menu-trigger" type="button" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="container">
+        <div class="mobile-drawer-links">
+          <a href="#works">8 Product Domains</a>
+          <a href="#codex-archive">Codex Design Archive</a>
+          <a href="#labs">Interactive Labs</a>
+          <a href="#experience">Operations &amp; UTC+1</a>
+          <a href="#contact">FAQ &amp; Pitch Kit</a>
+          <a href="./Ahmed-Hamdoun-Futuristic-Showcase.pdf" target="_blank" rel="noopener">Executive PDF Deck</a>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button id="mobile-brief-toggle" class="pill-btn" type="button" aria-pressed="false">60s Brief</button>
+          <button id="mobile-cmd-trigger" class="pill-btn" type="button">Command Palette (⌘K)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-row">
+            <span class="eyebrow-badge">Design Engineering · Brand Systems · Deterministic QA</span>
+            <span id="hero-track-badge" class="track-badge">Showing: Full Portfolio</span>
+          </div>
+          <h1 id="hero-title" class="hero-title">
+            Interfaces shaped by <span class="accent-word">judgement</span>, shipped across light, dark &amp; RTL.
+          </h1>
+          <p id="hero-lead" class="hero-lead">
+            I work alongside engineering leads and founders to turn rough ideas into calm, bilingual web products—originating signature brand marks, spatial search rooms, multi-theme storefronts, and automated citation verification scripts.
+          </p>
+          <div class="hero-cta-row">
+            <a class="primary-btn" href="#works">Inspect All 8 Workbenches ↓</a>
+            <a class="secondary-btn" href="#contact">Copy Outreach &amp; Loom Kit</a>
+          </div>
+          <div class="attribution-bar">
+            <span><strong>Core attribution:</strong> Product &amp; visual direction by Ahmed; production scaling &amp; core systems built in collaboration with <strong>Hamza Abdul-Tawwaab</strong>.</span>
+            <span><strong>Verified capture rule:</strong> Every preview below comes from live URLs or shipped builds across Desktop (<code>1440px</code>) and Mobile (<code>390px</code>).</span>
+          </div>
+        </div>
+
+        <!-- Hero Dual-Device Interactive Stage -->
+        <aside class="hero-stage" aria-label="Interactive above-the-fold multi-project stage">
+          <div class="stage-toolbar">
+            <div class="segmented-control" role="group" aria-label="Select flagship preview">
+              <button class="seg-btn is-active" type="button" data-hero-proj="musayyir">Musayyir</button>
+              <button class="seg-btn" type="button" data-hero-proj="room">A Room to Pray</button>
+              <button class="seg-btn" type="button" data-hero-proj="lit">Life Is Temporary</button>
+              <button class="seg-btn" type="button" data-hero-proj="firstadhan">First Adhān</button>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Select hero appearance">
+              <button class="seg-btn is-active" type="button" data-hero-mode="light">Light</button>
+              <button class="seg-btn" type="button" data-hero-mode="dark">Dark</button>
+              <button class="seg-btn" id="hero-ar-btn" type="button" data-hero-mode="ar">العربية</button>
+            </div>
+          </div>
+
+          <div class="stage-dual-canvas">
+            <div class="browser-frame">
+              <div class="browser-chrome">
+                <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div id="hero-url" class="chrome-url">musayyir.com · Desktop 1440×900</div>
+              </div>
+              <div class="browser-viewport">
+                <img id="hero-desktop-img" src="./assets/verified-captures/musayyir-home-desktop-light.jpg" alt="Musayyir desktop light homepage screenshot" />
+              </div>
+            </div>
+
+            <div class="phone-frame" aria-label="Mobile companion frame">
+              <div class="phone-viewport">
+                <img id="hero-mobile-img" src="./assets/verified-captures/musayyir-home-mobile-light.jpg" alt="Musayyir mobile light screenshot" />
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-caption">
+            <span id="hero-stage-note">Approved y + terracotta shadda mark · Bilingual EN/AR Light &amp; Dark system</span>
+            <button id="hero-zoom-btn" class="pill-btn" type="button">Inspect Fullscreen ↗</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Verified Proof Ledger -->
+    <section class="proof-ledger" aria-label="Verified evidence metrics">
+      <div class="container ledger-grid">
+        <div class="ledger-item">
+          <div class="ledger-val">8 Domains</div>
+          <div class="ledger-label">Live shipped platforms, Next.js storefronts, offline SPAs &amp; conceptual redesigns</div>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-val">1440 × 390</div>
+          <div class="ledger-label">Every flagship preview verified across Desktop, Mobile, Light &amp; Dark states</div>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-val">320 Rows</div>
+          <div class="ledger-label">ScholarComp DMV citations verified · 305 quote checks · 40 fixes · 50 policy rulings</div>
+        </div>
+        <div class="ledger-item">
+          <div class="ledger-val">ES · AR · EN</div>
+          <div class="ledger-label">IELTS Academic Speaking 7.0 (B2+) · Tangier billing &amp; async UTC+1 collaboration</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Project Workbenches -->
+    <section id="works" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">01 — Interactive Multi-State Workbenches</div>
+            <h2 class="section-title">Inspect every live surface, mobile layout &amp; dark theme.</h2>
+          </div>
+          <p class="section-subtitle">
+            Instead of static screenshots, toggle each project's real captures between <strong>Desktop (1440px)</strong>, <strong>Mobile (390px)</strong>, <strong>Both</strong>, <strong>Light</strong>, <strong>Dark</strong>, <strong>Arabic RTL</strong>, and inner routes.
+          </p>
+        </div>
+
+        <div class="lens-bar" role="region" aria-label="Hiring role track filter">
+          <div class="lens-pills" role="group" aria-label="Select hiring lens">
+            <button class="lens-pill is-active" type="button" data-track-btn="all">All Work (8)</button>
+            <button class="lens-pill" type="button" data-track-btn="design">Product &amp; Design Eng</button>
+            <button class="lens-pill" type="button" data-track-btn="ecom">Brand, Next.js &amp; E-Com</button>
+            <button class="lens-pill" type="button" data-track-btn="ops">QA, Data &amp; Bilingual Ops</button>
+          </div>
+          <span class="brief-pill">Tip: Use <code>?track=design</code>, <code>?track=ecom</code>, or <code>?track=ops</code> in shared links.</span>
+        </div>
+
+        <div id="projects-mount" class="projects-stack">
+          <!-- Populated cleanly from app.js PROJECTS data model -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Codex Design & Review Archive -->
+    <section id="codex-archive" class="section-block alt-band">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">02 — Codex Design Direction Archive</div>
+            <h2 class="section-title">Care courtyards, remembrance decks &amp; operational visuals.</h2>
+          </div>
+          <p class="section-subtitle">
+            Direct review plates surfaced from Codex &amp; Claude project histories—documenting where core layout metaphors, dark/light courtyards, and bilingual hierarchies originated before production integration.
+          </p>
+        </div>
+
+        <div id="codex-mount" class="codex-grid">
+          <!-- Populated cleanly from app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Decision & Engineering Labs -->
+    <section id="labs" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">03 — Hands-On Craft &amp; QA Simulators</div>
+            <h2 class="section-title">Inspect how the design &amp; verification decisions work.</h2>
+          </div>
+          <p class="section-subtitle">
+            Four interactive micro-labs translating Ahmed's actual Codex iterations, brand stress-tests, and Python QA scripts into hands-on proof.
+          </p>
+        </div>
+
+        <div class="labs-grid">
+          <!-- Lab 1: A Room to Pray Lighting & Portal Lab -->
+          <article class="lab-panel" aria-labelledby="lab1-heading">
+            <div class="lab-head">
+              <h3 id="lab1-heading" class="lab-title">Spatial Sanctuary Lighting &amp; Portal Lab</h3>
+              <span class="scope-pill is-study">aroomtopray.com</span>
+            </div>
+            <p class="lab-desc">
+              Drag the divider between <strong>Daylight Sanctuary</strong> and <strong>Night Cove Illumination</strong> (fixed-camera architectural alignment), or compare warm/daylight material studies and the 2027 kiosk.
+            </p>
+            <div class="compare-stage" id="room-compare-stage" style="--split: 52%;">
+              <div class="compare-layer">
+                <img id="room-compare-base" src="./assets/verified-captures/room-home-desktop-dark.jpg" alt="Night sanctuary prayer room glow" />
+              </div>
+              <div class="compare-layer compare-top">
+                <img id="room-compare-top" src="./assets/verified-captures/room-home-desktop-light.jpg" alt="Daylight prayer room sanctuary wall" />
+              </div>
+              <div class="compare-divider" aria-hidden="true"></div>
+            </div>
+            <div class="range-row">
+              <span>Daylight</span>
+              <input id="room-split-range" type="range" min="10" max="90" value="52" aria-label="Blend daylight and night sanctuary lighting comparison" />
+              <span>Night Cove</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center;justify-content:space-between;">
+              <div class="segmented-control" role="group" aria-label="Compare presets">
+                <button class="seg-btn is-active" type="button" data-room-preset="night">Day vs Night Sanctuary</button>
+                <button class="seg-btn" type="button" data-room-preset="warmday">Warm vs Day Wall</button>
+                <button class="seg-btn" type="button" data-room-preset="kiosk">Live vs 2027 Kiosk</button>
+              </div>
+              <span id="room-lab-credit" class="mono" style="font-size:0.72rem;color:var(--muted);">Concourse photo: Supanut Arunoprayote (CC BY 4.0)</span>
+            </div>
+          </article>
+
+          <!-- Lab 2: Musayyir Mark Stress Test & Campaign Swatches -->
+          <article class="lab-panel" aria-labelledby="lab2-heading">
+            <div class="lab-head">
+              <h3 id="lab2-heading" class="lab-title">Musayyir Mark Stress Test &amp; Palette Lab</h3>
+              <span class="scope-pill is-live">musayyir.com</span>
+            </div>
+            <p class="lab-desc">
+              Stress-test the approved <strong>y + terracotta shadda</strong> lockup from Retina hero display down to <code>112px</code> mobile nav chrome across Light, Dark Nocturne, and Arabic RTL (<code>مسير</code>).
+            </p>
+            <div class="ctrl-row">
+              <div class="segmented-control" role="group" aria-label="Musayyir lockup variant">
+                <button class="seg-btn is-active" type="button" data-mark-mode="light">EN Paper</button>
+                <button class="seg-btn" type="button" data-mark-mode="dark">EN Nocturne</button>
+                <button class="seg-btn" type="button" data-mark-mode="ar">العربية RTL</button>
+              </div>
+              <span id="mark-px-readout" class="mono" style="font-size:0.76rem;color:var(--accent);">Width: 220px</span>
+            </div>
+            <div id="mark-stage" class="mark-stage" style="--mark-w: 220px;">
+              <img id="mark-preview-img" src="./assets/featured/lockup-en.webp" alt="Musayyir approved wordmark lockup" />
+              <div id="mark-sample-card" style="padding:8px 14px;border-radius:10px;background:#16382c;color:#f3d277;font-size:0.8rem;font-weight:700;">
+                Southside Neighbors Pantry · Ramadan Campaign Kit
+              </div>
+            </div>
+            <div class="range-row">
+              <span>112px Nav</span>
+              <input id="mark-size-range" type="range" min="112" max="320" value="220" aria-label="Scale Musayyir wordmark width" />
+              <span>320px Hero</span>
+            </div>
+            <div class="swatch-row" aria-label="Campaign accent palette swatches">
+              <span style="font-size:0.78rem;color:var(--muted);">Campaign palette:</span>
+              <button class="swatch-btn is-active" type="button" data-swatch="#16382c|#f3d277|Green &amp; Gold"><span class="swatch-dot" style="background:#16382c;"></span>Green &amp; Gold</button>
+              <button class="swatch-btn" type="button" data-swatch="#141e33|#f6b94e|Midnight Brass"><span class="swatch-dot" style="background:#141e33;"></span>Midnight Brass</button>
+              <button class="swatch-btn" type="button" data-swatch="#3b162e|#f097b4|Plum Crescent"><span class="swatch-dot" style="background:#3b162e;"></span>Plum Crescent</button>
+              <button class="swatch-btn" type="button" data-swatch="#12383b|#ebd38a|Deep Teal"><span class="swatch-dot" style="background:#12383b;"></span>Deep Teal</button>
+            </div>
+          </article>
+
+          <!-- Lab 3: ScholarComp Evidence Verifier & Truncation QA -->
+          <article class="lab-panel" aria-labelledby="lab3-heading">
+            <div class="lab-head">
+              <h3 id="lab3-heading" class="lab-title">ScholarComp Quote Verifier &amp; Truncation QA</h3>
+              <span class="scope-pill is-live">320 Rows Audited</span>
+            </div>
+            <p class="lab-desc">
+              Explore Ahmed's <strong>evidence-checker-fetch.py</strong> contiguous verification logic, the <strong>DATE-EVIDENCE-RULING.md</strong> policy overrides, and the narrow-viewport bug caught on <code>120 Hours</code>.
+            </p>
+            <div class="segmented-control" role="group" aria-label="Select QA case study">
+              <button class="seg-btn is-active" type="button" data-qa-case="bna">Black Nurses Ruling Override</button>
+              <button class="seg-btn" type="button" data-qa-case="nullbyte">\x00 DOM Boundary Split</button>
+              <button class="seg-btn" type="button" data-qa-case="hedged">Hedged Future Sentence</button>
+            </div>
+            <div id="qa-verdict-box" class="verifier-box">
+              <!-- Populated by app.js -->
+            </div>
+            <div class="range-row">
+              <span>320px Mobile</span>
+              <input id="trunc-width-range" type="range" min="36" max="100" value="58" aria-label="Simulate card width truncation" />
+              <span>Full Card</span>
+            </div>
+            <div id="trunc-sim" class="trunc-preview" style="--sim-w: 58%;">
+              <div class="trunc-title">120 Hours Architecture Competition · 120 Hours</div>
+              <div class="trunc-sub">120 HOURS is an independent, non-profit global architecture competition for students.</div>
+            </div>
+          </article>
+
+          <!-- Lab 4: Life Is Temporary Care & Parallax Archive -->
+          <article class="lab-panel" aria-labelledby="lab4-heading">
+            <div class="lab-head">
+              <h3 id="lab4-heading" class="lab-title">Care Courtyards, Remembrance &amp; Motion Study</h3>
+              <span class="scope-pill is-study">Codex + Live</span>
+            </div>
+            <p class="lab-desc">
+              Switch between Codex's <strong>Care &amp; Support Courtyards</strong> (Light / Dark / Mobile), the <strong>4 Remembrance Visual Identities</strong>, US State Guide continuity, and the recorded parallax scroll motion (<code>scroll.gif</code>).
+            </p>
+            <div class="segmented-control" role="group" aria-label="Inspect Life Is Temporary and Inheriting Islam plates">
+              <button class="seg-btn is-active" type="button" data-lit-plate="care-dark">Care Dark</button>
+              <button class="seg-btn" type="button" data-lit-plate="care-light">Care Light</button>
+              <button class="seg-btn" type="button" data-lit-plate="rem-dark">Remembrance Dark</button>
+              <button class="seg-btn" type="button" data-lit-plate="rem-light">Remembrance Light</button>
+              <button class="seg-btn" type="button" data-lit-plate="covers">4 Covers</button>
+              <button class="seg-btn" type="button" data-lit-plate="scroll">Parallax GIF</button>
+            </div>
+            <div class="lit-lab-preview">
+              <img id="lit-lab-img" src="./assets/codex-proof/care-dark.png" alt="Care and Support courtyard evening dark view" />
+            </div>
+            <div id="lit-lab-caption" style="font-size:0.82rem;color:var(--muted);">
+              Nov 12 Codex review: "There is room for you here." courtyard in evening dark mode.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience, Languages & Real-Time Overlap -->
+    <section id="experience" class="section-block alt-band">
+      <div class="container ops-layout">
+        <div>
+          <div class="section-kicker">04 — Production Background &amp; Remote Readiness</div>
+          <h2 class="section-title" style="max-width:none;margin-bottom:1.5rem;">Real delivery across design, operations &amp; three languages.</h2>
+          <div class="timeline-list">
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <span class="timeline-role">Musayyir LLC · Content Admin &amp; Associate Developer</span>
+                <span class="timeline-period">Live Shipped · US Nonprofits</span>
+              </div>
+              <p class="timeline-body">
+                Publicly credited on <code>musayyir.com/about</code>. Owns the approved <code>y + shadda</code> brand mark, built the bilingual EN/AR first website, isolated mobile regression defects, and shapes nonprofit case &amp; campaign storytelling alongside Hamza Abdul-Tawwaab.
+              </p>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <span class="timeline-role">The Wonder Bazzar · Co-Founder, Storefront &amp; Brand Engineer</span>
+                <span class="timeline-period">Next.js 16 · Tailwind v4 · Etsy</span>
+              </div>
+              <p class="timeline-body">
+                Built the 3-person literary art storefront (<code>#0d0c0a</code> ink &amp; <code>#eee8da</code> paper system), designed the Shopify-abstracted commerce provider layer (<code>lib/commerce</code>), launched 10 SKUs generating 12 early Etsy sales, and enforced strict <code>BRAND.md</code> honesty guardrails.
+              </p>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <span class="timeline-role">TetouTalk · Founder, Curriculum Designer &amp; Web Architect</span>
+                <span class="timeline-period">IndexedDB · Supabase RLS · SM-2</span>
+              </div>
+              <p class="timeline-body">
+                Architected a zero-build trilingual SPA for Tetouani Darija featuring offline mutation outbox sync (<code>IndexedDB</code> -> <code>Supabase RLS</code>), <code>SM-2</code> spaced repetition, student/teacher modes, Light/Dark themes, and regional dialect scoping (<code>Mdini / Tetouan / North</code>).
+              </p>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <span class="timeline-role">ScholarComp &amp; Client QA · Deterministic Verification &amp; Tooling</span>
+                <span class="timeline-period">Python · 320 DMV Rows</span>
+              </div>
+              <p class="timeline-body">
+                Authored <code>evidence-checker-fetch.py</code> and <code>DATE-EVIDENCE-RULING.md</code>, verified 320 claim-bearing DMV rows + 305 contiguous quote checks, resolved 40 link/copy issues, overrode inaccurate projection dates, and flagged responsive subtitle clipping.
+              </p>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <span class="timeline-role">HMN Call Center (Tangier), INWI &amp; Operations</span>
+                <span class="timeline-period">ES / AR / EN · IELTS Speaking 7.0</span>
+              </div>
+              <p class="timeline-body">
+                Delivered live bilingual Spanish &amp; Arabic billing resolution and Tier-1 customer troubleshooting under high-queue pressure, building calm written/verbal triage across timezones (English B2+ IELTS Speaking 7.0, Native Arabic, Working Spanish).
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="timezone-card" aria-label="Live UTC+1 collaboration clock">
+          <div>
+            <div class="section-kicker" style="margin-bottom:0.35rem;">Async Collaboration Window</div>
+            <h3 style="font-family:var(--font-display);font-size:1.7rem;margin:0 0 0.4rem;">Tetouan, Morocco (<code>UTC+1</code>)</h3>
+            <p style="font-size:0.87rem;color:var(--ink-soft);margin:0;">
+              Full synchronous overlap with European / UK hours plus 4–6 hours daily overlap with US East (<code>EST</code>), leaving uninterrupted morning focus blocks for async PRs and Figma/code handoffs.
+            </p>
+          </div>
+
+          <div class="tz-zones" id="tz-list">
+            <div class="tz-row is-home">
+              <span><strong>Tetouan / Tangier</strong> (Local)</span>
+              <span class="tz-time" id="tz-ma">--:--</span>
+            </div>
+            <div class="tz-row">
+              <span><strong>London / UK</strong> (GMT/BST)</span>
+              <span class="tz-time" id="tz-uk">--:--</span>
+            </div>
+            <div class="tz-row">
+              <span><strong>New York / US East</strong> (EST)</span>
+              <span class="tz-time" id="tz-ny">--:--</span>
+            </div>
+            <div class="tz-row">
+              <span><strong>San Francisco / US West</strong> (PST)</span>
+              <span class="tz-time" id="tz-sf">--:--</span>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--line);padding-top:0.85rem;font-size:0.83rem;color:var(--ink-soft);">
+            <strong>Core Stack:</strong> Semantic HTML/CSS (Light, Dark &amp; RTL tokens), Next.js 16 / Astro / TypeScript, Tailwind CSS v4, Vanilla ES + IndexedDB/Supabase RLS, Python verification utilities, Figma, WordPress Astra child themes.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Remote FAQ + Permissionless Outreach & Loom Studio -->
+    <section id="contact" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">05 — Hiring Fit, FAQ &amp; Outreach Studio</div>
+            <h2 class="section-title">Ready for remote product, e-commerce, or QA teams.</h2>
+          </div>
+          <p class="section-subtitle">
+            Clear answers on remote contractor readiness, explicit collaborator attribution, and copyable pitch &amp; video walkthrough templates.
+          </p>
+        </div>
+
+        <div class="closing-grid">
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="true">
+                <span>Which parts of Musayyir, A Room to Pray, and Life Is Temporary are Ahmed's vs. collaborators?</span>
+                <span aria-hidden="true">−</span>
+              </button>
+              <div class="faq-answer">
+                Ahmed owns the approved <code>y + terracotta shadda</code> Musayyir logo mark, originated the prayer-room sanctuary concept (<code>A Room to Pray</code>), designed core light/dark/RTL interfaces (<code>Musayyir v1</code>, <code>Care Courtyard</code>, <code>4 Remembrance Cards</code>), directed UI/map extensions, and ran deterministic ScholarComp audits. Collaborator <strong>Hamza Abdul-Tawwaab</strong> authored the <code>Life Is Temporary</code> oak tree artwork, built the production Astro/Next engineering architecture, and indexed the <code>ScholarComp</code> catalog. Both contributions are credited transparently across every panel.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How does Ahmed operate across US, UK, and European remote teams from Morocco?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" hidden>
+                Living in Tetouan (<code>UTC+1</code>) gives live overlap with all UK/EU hours and <code>09:00–13:30 EST</code> US East mornings. Ahmed is experienced in asynchronous written specs, recorded Loom bug isolations, clean pull-request handoffs, and trilingual English (<code>IELTS Speaking 7.0</code>), Arabic, and Spanish communication.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>What roles create immediate leverage from Ahmed's background?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" hidden>
+                (1) <strong>Design Engineer / UI Systems Developer</strong> (CSS light/dark/RTL tokens, Astro/Next.js frontend, responsive QA); (2) <strong>Brand &amp; Shopify/Next.js Storefront Builder</strong> (merchandising UX, honest product storytelling, catalog filtering); (3) <strong>Product QA, Data Verification &amp; Multilingual Ops Lead</strong> (Python citation checks, UI truncation audits, ES/AR/EN support workflows).
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false">
+                <span>How can I explore the full design brief or export this showcase?</span>
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer" hidden>
+                Download the landscape <a href="./Ahmed-Hamdoun-Futuristic-Showcase.pdf" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent);">8-Slide Executive PDF Deck</a> or inspect <a href="./MASTER-SHOWCASE-PROMPT.md" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--accent);">MASTER-SHOWCASE-PROMPT.md</a> covering every project forensics note and verification checklist.
+              </div>
+            </div>
+          </div>
+
+          <div class="outreach-studio" aria-label="Outreach and Loom script studio">
+            <div class="lab-head">
+              <h3 class="lab-title" style="font-size:1.45rem;">Recruiter &amp; Client Outreach Studio</h3>
+              <div class="segmented-control" role="group" aria-label="Select outreach template">
+                <button class="seg-btn is-active" type="button" data-pitch-tab="email">Brief Role Email</button>
+                <button class="seg-btn" type="button" data-pitch-tab="loom">75s Loom Script</button>
+                <button class="seg-btn" type="button" data-pitch-tab="teardown">Permissionless Teardown</button>
+              </div>
+            </div>
+
+            <div id="outreach-body" class="outreach-body"></div>
+
+            <div class="outreach-actions">
+              <button id="copy-pitch-btn" class="primary-btn" type="button">Copy Template</button>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <a class="pill-btn" href="mailto:aissatiahmed2@gmail.com?subject=Design%20Engineering%20%2F%20Product%20Role%20Inquiry">Email Ahmed ↗</a>
+                <a class="pill-btn" href="https://www.linkedin.com/in/ahmed-hamdoun-28835a249" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a class="pill-btn" href="https://github.com/a7mad7amdoun" target="_blank" rel="noopener">GitHub (@a7mad7amdoun) ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Ahmed Hamdoun</strong> · Product Design Engineer &amp; Bilingual Systems Architect · Tetouan / Tangier, Morocco (<code>UTC+1</code>)
+      </div>
+      <div class="footer-links">
+        <a href="https://musayyir.com" target="_blank" rel="noopener">musayyir.com</a>
+        <a href="https://aroomtopray.com" target="_blank" rel="noopener">aroomtopray.com</a>
+        <a href="https://lifeistemporary.com" target="_blank" rel="noopener">lifeistemporary.com</a>
+        <a href="https://inheritingislam.com" target="_blank" rel="noopener">inheritingislam.com</a>
+        <a href="https://scholarcomp.com" target="_blank" rel="noopener">scholarcomp.com</a>
+        <a href="https://a7mad7amdoun.github.io/the-wonder-bazzar/" target="_blank" rel="noopener">The Wonder Bazzar</a>
+        <a href="https://a7mad7amdoun.github.io/darija-tetouan/" target="_blank" rel="noopener">TetouTalk</a>
+        <a href="./REALISTIC-ELIGIBILITY-AND-90DAY-PLAN.md" target="_blank" rel="noopener">90-Day Plan &amp; Codex Prompt</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Dialog -->
+  <div id="cmd-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-label">
+    <div class="cmd-panel">
+      <div class="cmd-input-wrap">
+        <span class="mono" style="color:var(--accent);font-weight:700;">&gt;_</span>
+        <label id="cmd-label" class="sr-only" for="cmd-input">Jump to any project, lab, or action</label>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Search projects, light/dark labs, ScholarComp script, tracks..." />
+        <button id="cmd-close" class="pill-btn" type="button">Esc</button>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Capture Lightbox -->
+  <div id="lightbox-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-panel">
+      <div class="lightbox-bar">
+        <span id="lightbox-title">Screenshot Preview</span>
+        <button id="lightbox-close" class="pill-btn" type="button">Close ✕</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="./assets/verified-captures/musayyir-home-desktop-light.jpg" alt="Fullscreen project capture" />
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

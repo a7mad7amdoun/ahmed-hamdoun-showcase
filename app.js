@@ -1,0 +1,1142 @@
+/* ==========================================================================
+   Ahmed Hamdoun — Interactive Portfolio Workbench Engine
+   Multi-Device (1440px / 390px) · Multi-Theme (Light / Dark / RTL) · Zero 404s
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const HERO_STAGES = {
+    musayyir: {
+      url: "musayyir.com",
+      supportsAr: true,
+      modes: {
+        light: {
+          desktop: "./assets/verified-captures/musayyir-home-desktop-light.jpg",
+          mobile: "./assets/verified-captures/musayyir-home-mobile-light.jpg",
+          note: "Musayyir Daylight · Warm archival paper + approved y + terracotta shadda mark"
+        },
+        dark: {
+          desktop: "./assets/verified-captures/musayyir-home-desktop-dark.jpg",
+          mobile: "./assets/verified-captures/musayyir-home-mobile-dark.jpg",
+          note: "Musayyir Nocturne · Charcoal dark ink + illuminated Ramadan campaign mockup"
+        },
+        ar: {
+          desktop: "./assets/verified-captures/musayyir-home-desktop-ar.jpg",
+          mobile: "./assets/verified-captures/musayyir-home-mobile-ar.jpg",
+          note: "Musayyir العربية RTL · Native flipped layout & مسيّر wordmark lockup"
+        }
+      }
+    },
+    room: {
+      url: "aroomtopray.com",
+      supportsAr: false,
+      modes: {
+        light: {
+          desktop: "./assets/verified-captures/room-home-desktop-light.jpg",
+          mobile: "./assets/verified-captures/room-home-mobile-light.jpg",
+          note: "A Room to Pray Daylight · Conceived architectural sanctuary overlooking airport concourse"
+        },
+        dark: {
+          desktop: "./assets/verified-captures/room-home-desktop-dark.jpg",
+          mobile: "./assets/verified-captures/room-home-mobile-dark.jpg",
+          note: "A Room to Pray Night Sanctuary (:root[data-theme='dark']) · Cove glow & illuminated mihrab"
+        }
+      }
+    },
+    lit: {
+      url: "lifeistemporary.com",
+      supportsAr: true,
+      modes: {
+        light: {
+          desktop: "./assets/verified-captures/lit-home-desktop-light.jpg",
+          mobile: "./assets/verified-captures/lit-home-mobile-light.jpg",
+          note: "Life Is Temporary Paper · Three-path emotional triage below engraved oak emblem"
+        },
+        dark: {
+          desktop: "./assets/verified-captures/lit-home-desktop-dark.jpg",
+          mobile: "./assets/verified-captures/lit-home-mobile-dark.jpg",
+          note: "Life Is Temporary Sepia Dark · Calm evening reading polarity without visual fatigue"
+        },
+        ar: {
+          desktop: "./assets/codex-proof/lit-about-light.jpg",
+          mobile: "./assets/codex-proof/lit-arabic-mobile.jpg",
+          note: "Life Is Temporary الدليل بالعربية · Bilingual bereavement triage & about studies"
+        }
+      }
+    },
+    firstadhan: {
+      url: "firstadhan.com",
+      supportsAr: false,
+      modes: {
+        light: {
+          desktop: "./assets/verified-captures/firstadhan-home-desktop-light.jpg",
+          mobile: "./assets/verified-captures/firstadhan-home-mobile-light.jpg",
+          note: "First Adhān Dawn · Warm sunlit arch, 7th-day newborn calculator & Rahaf name card"
+        },
+        dark: {
+          desktop: "./assets/verified-captures/firstadhan-home-desktop-dark.jpg",
+          mobile: "./assets/verified-captures/firstadhan-home-mobile-dark.jpg",
+          note: "First Adhān Indigo Night · Moonlit arch theme with glowing gold typographic hierarchy"
+        }
+      }
+    }
+  };
+
+  const TRACK_COPY = {
+    all: {
+      badge: "Showing: Full Portfolio (8 Domains)",
+      title: 'Interfaces shaped by <span class="accent-word">judgement</span>, shipped across light, dark &amp; RTL.',
+      lead: "I work alongside engineering leads and founders to turn rough ideas into calm, bilingual web products—originating signature brand marks, spatial search rooms, multi-theme storefronts, and automated citation verification scripts."
+    },
+    design: {
+      badge: "Lens: Product & Design Engineering",
+      title: 'Calm <span class="accent-word">design systems</span> built for light, dark &amp; Arabic RTL.',
+      lead: "Focusing on bilingual EN/AR token parity, spatial UI metaphors (aroomtopray.com), sensitive triage flows (lifeistemporary.com), and multi-viewport CSS architecture across desktop and 390px mobile."
+    },
+    ecom: {
+      badge: "Lens: Brand, Next.js & E-Commerce",
+      title: 'Editorial <span class="accent-word">merchandising</span> without fake scarcity or template bloat.',
+      lead: "Highlighting Next.js 16 App Router + Tailwind v4 storefronts (The Wonder Bazzar), Shopify provider abstractions, Etsy product SEO with real SKU launches, and the 11-page Camp ISMAH Astra redesign."
+    },
+    ops: {
+      badge: "Lens: QA, Data Verification & Bilingual Ops",
+      title: 'Deterministic <span class="accent-word">verification</span> &amp; calm trilingual operations.',
+      lead: "Featuring ScholarComp's 320-row citation audit & Python contiguous-quote tooling (evidence-checker-fetch.py), DATE-EVIDENCE-RULING.md, TetouTalk's offline-first SPA, and ES/AR/EN support ops."
+    }
+  };
+
+  const PROJECTS = [
+    {
+      id: "musayyir",
+      num: "01",
+      title: "Musayyir — Bilingual Nonprofit Studio & Brand System",
+      scopeLabel: "Live Shipped · US Nonprofits",
+      scopeClass: "is-live",
+      tracks: ["design", "ops"],
+      summary: "Designed the approved y + terracotta shadda mark, built the first bilingual light/dark website (<code>musayyir.com</code>), protected responsive header mark scale from mobile regressions, and shaped nonprofit campaign storytelling.",
+      attribution: "<strong>Attribution:</strong> Brand mark &amp; v1/bilingual UI foundation owned by Ahmed (credited on <code>musayyir.com/about</code>). Ongoing platform &amp; client engineering scaled jointly with <strong>Hamza Abdul-Tawwaab</strong>.",
+      bullets: [
+        "<strong>Approved Mark Ownership (<code>3,280px → 112px</code>):</strong> Paired Latin <code>y</code> with a double-prong terracotta Arabic <em>shadda</em> (<code>#BE4A26</code> paper / <code>#D26240</code> charcoal), maintaining legibility across EN LTR &amp; مسيّر RTL lockups.",
+        "<strong>Mobile Logo Regression Fix:</strong> Isolated a production regression shrinking the mark on narrow screens while preserving Hamza's spacing upgrades.",
+        "<span class='deep-detail'><strong>Nonprofit Storytelling Architecture:</strong> Directed the warm architectural card system on <code>/work/almaun</code> (<code>almaunlv.org</code>) plus the 3-step <em>Friday Groceries</em> pantry walkthrough (<code>Make giving feel simple.</code>).</span>",
+        "<span class='deep-detail'><strong>Interactive Campaign &amp; v15 Operating Core:</strong> Co-shaped live palette swatches (<code>Green & Gold</code>, Navy, Plum, Teal) and the <code>v15</code> <code>Operating core</code> flow preview.</span>"
+      ],
+      tags: ["EN / AR RTL", "Light & Dark Tokens", "Brand Identity", "Client Case Study UX"],
+      links: [
+        { label: "Visit musayyir.com ↗", href: "https://musayyir.com" },
+        { label: "View /work/almaun ↗", href: "https://musayyir.com/work/almaun" }
+      ],
+      defaultRoute: 0,
+      defaultViewport: "both",
+      defaultMode: "light",
+      routes: [
+        {
+          label: "Homepage (/)",
+          url: "musayyir.com",
+          modes: {
+            light: { desktop: "./assets/verified-captures/musayyir-home-desktop-light.jpg", mobile: "./assets/verified-captures/musayyir-home-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/musayyir-home-desktop-dark.jpg", mobile: "./assets/verified-captures/musayyir-home-mobile-dark.jpg" },
+            ar: { desktop: "./assets/verified-captures/musayyir-home-desktop-ar.jpg", mobile: "./assets/verified-captures/musayyir-home-mobile-ar.jpg" }
+          }
+        },
+        {
+          label: "About (/about)",
+          url: "musayyir.com/about",
+          modes: {
+            light: { desktop: "./assets/verified-captures/musayyir-about-desktop-light.jpg", mobile: "./assets/verified-captures/musayyir-about-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/musayyir-about-desktop-dark.jpg", mobile: "./assets/verified-captures/musayyir-about-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Al-Maun (/work/almaun)",
+          url: "musayyir.com/work/almaun",
+          modes: {
+            light: { desktop: "./assets/verified-captures/musayyir-almaun-desktop-light.jpg", mobile: "./assets/verified-captures/musayyir-almaun-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/musayyir-almaun-desktop-dark.jpg", mobile: "./assets/verified-captures/musayyir-almaun-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Friday Groceries (Codex)",
+          url: "codex-archive / musayyir-friday-groceries",
+          modes: {
+            light: { desktop: "./assets/codex-proof/musayyir-friday-groceries.png", mobile: "./assets/verified-captures/musayyir-home-mobile-light.jpg" },
+            dark: { desktop: "./assets/codex-proof/musayyir-v15-operating-core.png", mobile: "./assets/verified-captures/musayyir-home-mobile-dark.jpg" }
+          }
+        }
+      ]
+    },
+    {
+      id: "room",
+      num: "02",
+      title: "A Room to Pray — Spatial Search Sanctuary & Global Portals",
+      scopeLabel: "Live Shipped · 4 Languages",
+      scopeClass: "is-live",
+      tracks: ["design"],
+      summary: "Conceived the foundational spatial prayer-room concept ('The room was my idea'), placing search directly onto a calm sunlit airport sanctuary wall, later scaled across Universities (77 places) and Hospitals (32 places).",
+      attribution: "<strong>Attribution:</strong> Core sanctuary room concept, wall search placement &amp; lighting direction by Ahmed; Astro architecture, interactive dotted maps &amp; multilingual indexing built with Hamza.",
+      bullets: [
+        "<strong>Spatial Search Over Sterile Forms:</strong> Replaced bare search boxes with an architectural sanctuary window overlooking terminal concourses (<code>Supanut Arunoprayote, CC BY 4.0</code>).",
+        "<strong>Daylight (<code>rgb(247,245,240)</code>) ↔ Night Sanctuary (<code>rgb(12,21,35)</code>):</strong> Toggling <code>:root[data-theme='dark']</code> illuminates the ceiling cove and softly backlights the recessed <code>الله</code> calligraphy.",
+        "<span class='deep-detail'><strong>Portal Extension (<code>CategoryArrival.astro</code>):</strong> Carried Ahmed's search + dotted atlas architecture across Airports, Universities (<code>#4d6440</code> -> <code>#19251f</code>), and Hospitals (<code>#1b6379</code>) in <code>EN / FR / AR / ES</code>.</span>"
+      ],
+      tags: ["Spatial UI", "Day / Night Room", "Astro", "EN / FR / AR / ES"],
+      links: [
+        { label: "Visit aroomtopray.com ↗", href: "https://aroomtopray.com" },
+        { label: "Universities Portal ↗", href: "https://aroomtopray.com/universities/" }
+      ],
+      defaultRoute: 0,
+      defaultViewport: "both",
+      defaultMode: "light",
+      routes: [
+        {
+          label: "Sanctuary Wall (/)",
+          url: "aroomtopray.com",
+          modes: {
+            light: { desktop: "./assets/verified-captures/room-home-desktop-light.jpg", mobile: "./assets/verified-captures/room-home-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/room-home-desktop-dark.jpg", mobile: "./assets/verified-captures/room-home-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "London (?q=LHR)",
+          url: "aroomtopray.com/?q=LHR",
+          modes: {
+            light: { desktop: "./assets/verified-captures/room-lhr-desktop-light.jpg", mobile: "./assets/verified-captures/room-lhr-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/room-lhr-desktop-dark.jpg", mobile: "./assets/verified-captures/room-lhr-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Universities (77)",
+          url: "aroomtopray.com/universities/",
+          modes: {
+            light: { desktop: "./assets/verified-captures/room-universities-desktop-light.jpg", mobile: "./assets/verified-captures/room-universities-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/room-universities-desktop-dark.jpg", mobile: "./assets/verified-captures/room-universities-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Hospitals (32)",
+          url: "aroomtopray.com/hospitals/",
+          modes: {
+            light: { desktop: "./assets/verified-captures/room-hospitals-desktop-light.jpg", mobile: "./assets/verified-captures/room-hospitals-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/room-hospitals-desktop-dark.jpg", mobile: "./assets/verified-captures/room-hospitals-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "2027 Kiosk Study",
+          url: "concept-study / 2027-kiosk",
+          modes: {
+            light: { desktop: "./assets/generated/room-2027-concept.jpg", mobile: "./assets/verified-captures/room-home-mobile-dark.jpg" },
+            dark: { desktop: "./assets/generated/room-2027-concept.jpg", mobile: "./assets/verified-captures/room-home-mobile-dark.jpg" }
+          }
+        }
+      ]
+    },
+    {
+      id: "lit",
+      num: "03",
+      title: "Life Is Temporary — Bereavement Triage, Care & State Atlas",
+      scopeLabel: "Live + Codex Design",
+      scopeClass: "is-live",
+      tracks: ["design", "ops"],
+      summary: "Staged Hamza's engraved oak tree emblem into a calm three-path urgency triage (<code>Someone has died</code>, <code>Carrying grief</code>, <code>Here to help</code>), directed the Nov 12 Care Courtyard Light/Dark/Mobile surfaces, and shaped state licensing continuity.",
+      attribution: "<strong>Attribution:</strong> Engraved tree identity authored by <strong>Hamza Abdul-Tawwaab</strong>. Three-path staging, Care Courtyard (<code>There is room for you here.</code>), 4 Remembrance card identities &amp; State Selector continuity directed by Ahmed.",
+      bullets: [
+        "<strong>Zero-Friction Emotional Triage:</strong> Surfaces urgent first-hours help in terracotta <code>#c55132</code> above grief and helper doorways without modal fatigue.",
+        "<strong>Warm Etching Paper (<code>rgb(245,240,230)</code>) ↔ Evening Sepia (<code>rgb(38,32,25)</code>):</strong> Dual-mode readability across Desktop, <code>390px</code> Mobile, and Arabic RTL (<code>الدليل بالعربية</code>).",
+        "<span class='deep-detail'><strong>State Atlas -> Guide Continuity:</strong> Connected <code>/funeral-careers/states/?state=california</code> directly to clean licensing guides (<code>/california/</code>) across 23+ verified US boards.</span>",
+        "<span class='deep-detail'><strong>Codex Care &amp; Remembrance Studies:</strong> Designed distinct architectural courtyard archways (<code>care-dark</code>, <code>care-light</code>, <code>care-mobile</code>) and <code>4 Remembrance Covers</code> (<code>Qur'an · Hadith · Du'a · Care</code>).</span>"
+      ],
+      tags: ["Emotional UX", "Dark & Light Etching", "Arabic RTL", "State Map Flow"],
+      links: [
+        { label: "Visit lifeistemporary.com ↗", href: "https://lifeistemporary.com" },
+        { label: "California State Guide ↗", href: "https://lifeistemporary.com/funeral-careers/states/california/" }
+      ],
+      defaultRoute: 0,
+      defaultViewport: "both",
+      defaultMode: "light",
+      routes: [
+        {
+          label: "Three-Path Home (/)",
+          url: "lifeistemporary.com",
+          modes: {
+            light: { desktop: "./assets/verified-captures/lit-home-desktop-light.jpg", mobile: "./assets/verified-captures/lit-home-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/lit-home-desktop-dark.jpg", mobile: "./assets/verified-captures/lit-home-mobile-dark.jpg" },
+            ar: { desktop: "./assets/codex-proof/lit-about-light.jpg", mobile: "./assets/codex-proof/lit-arabic-mobile.jpg" }
+          }
+        },
+        {
+          label: "Care Courtyard (Codex)",
+          url: "codex-archive / care-and-support",
+          modes: {
+            light: { desktop: "./assets/codex-proof/care-light.png", mobile: "./assets/codex-proof/care-mobile.png" },
+            dark: { desktop: "./assets/codex-proof/care-dark.png", mobile: "./assets/codex-proof/care-mobile.png" }
+          }
+        },
+        {
+          label: "4 Remembrance Cards",
+          url: "codex-archive / remembrance-cards",
+          modes: {
+            light: { desktop: "./assets/codex-proof/remembrance-light.png", mobile: "./assets/codex-proof/lit-arabic-mobile.jpg" },
+            dark: { desktop: "./assets/codex-proof/remembrance-dark.png", mobile: "./assets/codex-proof/care-mobile.png" }
+          }
+        },
+        {
+          label: "US State Atlas",
+          url: "lifeistemporary.com/funeral-careers/states/?state=california",
+          modes: {
+            light: { desktop: "./assets/verified-captures/lit-states-desktop-light.jpg", mobile: "./assets/verified-captures/lit-states-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/lit-states-desktop-dark.jpg", mobile: "./assets/verified-captures/lit-states-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "California Guide",
+          url: "lifeistemporary.com/funeral-careers/states/california/",
+          modes: {
+            light: { desktop: "./assets/verified-captures/lit-california-desktop-light.jpg", mobile: "./assets/verified-captures/lit-california-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/lit-california-desktop-dark.jpg", mobile: "./assets/verified-captures/lit-california-mobile-dark.jpg" }
+          }
+        }
+      ]
+    },
+    {
+      id: "inheriting",
+      num: "04",
+      title: "Inheriting Islam, Qur'an & First Adhān — House of Apps",
+      scopeLabel: "Live Umbrella · 4 Free Tools",
+      scopeClass: "is-live",
+      tracks: ["design"],
+      summary: "Designed the founding Cormorant Garamond visual language, open Qur'an navigation drawer, scroll-driven parchment depth, distinct Podcast vs. Study atmospheres, and unified Light Paper ↔ Lamplight / Indigo Night systems.",
+      attribution: "<strong>Attribution:</strong> Early visual direction, scroll motion studies, Qur'an navigation bar &amp; tool atmosphere separation by Ahmed; production refinements across live domains by Hamza.",
+      bullets: [
+        "<strong>Paper Cream (<code>rgb(247,243,234)</code>) ↔ Lamplight Dark (<code>rgb(12,19,16)</code>):</strong> Preserves print-grade serif legibility across <code>inheritingislam.com</code>, <code>/apps/</code>, <code>/podcast/</code>, and <code>inheritingquran.com</code>.",
+        "<strong>First Adhān Daylight ↔ Indigo Night (<code>rgb(21,26,51)</code>):</strong> Built-in 7th-day <code>'aqīqah</code> date calculator paired with vocalized <code>رَهَفْ / Rahaf</code> Name of the Day cards.",
+        "<span class='deep-detail'><strong>Clean Navigation &amp; Atmospheric Separation:</strong> Open dropdown matrix (<code>Find your level</code>, <code>Try the first lesson</code>, <code>Meet your teacher</code>) cleanly separating live podcast rooms (<code>Make room for a story</code>) from static tools.</span>"
+      ],
+      tags: ["Editorial Systems", "Indigo Night & Lamplight", "Interactive Nav", "Multi-App Family"],
+      links: [
+        { label: "inheritingislam.com ↗", href: "https://inheritingislam.com" },
+        { label: "firstadhan.com ↗", href: "https://firstadhan.com" }
+      ],
+      defaultRoute: 0,
+      defaultViewport: "both",
+      defaultMode: "dark",
+      routes: [
+        {
+          label: "Inheriting Islam (/)",
+          url: "inheritingislam.com",
+          modes: {
+            light: { desktop: "./assets/verified-captures/ii-home-desktop-light.jpg", mobile: "./assets/verified-captures/ii-home-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/ii-home-desktop-dark.jpg", mobile: "./assets/verified-captures/ii-home-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Four Tools (/apps)",
+          url: "inheritingislam.com/apps/",
+          modes: {
+            light: { desktop: "./assets/verified-captures/ii-apps-desktop-light.jpg", mobile: "./assets/verified-captures/ii-apps-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/ii-apps-desktop-dark.jpg", mobile: "./assets/verified-captures/ii-apps-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Podcast (/podcast)",
+          url: "inheritingislam.com/podcast/",
+          modes: {
+            light: { desktop: "./assets/verified-captures/ii-podcast-desktop-light.jpg", mobile: "./assets/verified-captures/ii-podcast-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/ii-podcast-desktop-dark.jpg", mobile: "./assets/verified-captures/ii-podcast-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Inheriting Qur'an",
+          url: "inheritingquran.com",
+          modes: {
+            light: { desktop: "./assets/verified-captures/iq-home-desktop-light.jpg", mobile: "./assets/verified-captures/iq-home-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/iq-home-desktop-dark.jpg", mobile: "./assets/verified-captures/iq-home-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "First Adhān",
+          url: "firstadhan.com",
+          modes: {
+            light: { desktop: "./assets/verified-captures/firstadhan-home-desktop-light.jpg", mobile: "./assets/verified-captures/firstadhan-home-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/firstadhan-home-desktop-dark.jpg", mobile: "./assets/verified-captures/firstadhan-home-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Qur'an Nav (Codex)",
+          url: "codex-archive / quran-navigation-editorial",
+          modes: {
+            light: { desktop: "./assets/codex-proof/navigation-unified.png", mobile: "./assets/verified-captures/iq-home-mobile-dark.jpg" },
+            dark: { desktop: "./assets/codex-proof/quran-navigation-editorial.png", mobile: "./assets/verified-captures/iq-home-mobile-dark.jpg" }
+          }
+        }
+      ]
+    },
+    {
+      id: "wonder",
+      num: "05",
+      title: "The Wonder Bazzar — Next.js 16 Storefront & Etsy Print Label",
+      scopeLabel: "Co-Founded Venture · Live Etsy",
+      scopeClass: "is-owned",
+      tracks: ["ecom", "design"],
+      summary: "Co-founded a 3-person literary mythology art label using Next.js 16 App Router, TypeScript, Tailwind CSS v4 tokens (<code>#0d0c0a</code> ink / <code>#eee8da</code> ivory / <code>#a88a55</code> antique gold), and a Shopify-ready <code>lib/commerce</code> abstraction.",
+      attribution: "<strong>Attribution:</strong> Co-founder, brand voice owner, frontend developer &amp; Etsy merchandiser alongside two partners (<strong>10 curated SKUs · 12 early sales verified</strong>).",
+      bullets: [
+        "<strong>Honesty Over Fake E-Com Gimmicks (<code>BRAND.md</code>):</strong> Zero fake testimonials, countdown timers, or AI hype overlays—only genuine museum-grade copy and real Etsy checkout.",
+        "<strong>Clean Commerce Provider Layer (<code>lib/commerce</code>):</strong> UI components (<code>The Complete Cabinet</code>, Wishlist, Cart Drawer) talk to an abstract provider supporting Etsy handoff today and Shopify Storefront API tomorrow.",
+        "<span class='deep-detail'><strong>Verified Live SKUs:</strong> <code>Too Close to the Sun</code> ($21.99), <code>Icarus Falling</code> ($24.99), <code>The Greek Pantheon</code> ($26.50), <code>I Require Books</code> Tee, <code>Reading Frogs</code> Tee.</span>"
+      ],
+      tags: ["Next.js 16", "TypeScript", "Tailwind v4", "Etsy / Shopify Ready"],
+      links: [
+        { label: "Live Storefront Demo ↗", href: "https://a7mad7amdoun.github.io/the-wonder-bazzar/" }
+      ],
+      defaultRoute: 0,
+      defaultViewport: "both",
+      defaultMode: "dark",
+      routes: [
+        {
+          label: "Storefront Home (/)",
+          url: "a7mad7amdoun.github.io/the-wonder-bazzar/",
+          modes: {
+            dark: { desktop: "./assets/verified-captures/wonder-home-desktop-light.jpg", mobile: "./assets/verified-captures/wonder-home-mobile-light.jpg" },
+            light: { desktop: "./assets/verified-captures/wonder-home-desktop-light.jpg", mobile: "./assets/verified-captures/wonder-home-mobile-light.jpg" }
+          }
+        },
+        {
+          label: "Complete Cabinet (/shop)",
+          url: "a7mad7amdoun.github.io/the-wonder-bazzar/shop/",
+          modes: {
+            dark: { desktop: "./assets/verified-captures/wonder-shop-desktop-light.jpg", mobile: "./assets/verified-captures/wonder-shop-mobile-light.jpg" },
+            light: { desktop: "./assets/verified-captures/wonder-shop-desktop-light.jpg", mobile: "./assets/verified-captures/wonder-shop-mobile-light.jpg" }
+          }
+        },
+        {
+          label: "Product Page ($21.99)",
+          url: ".../products/too-close-to-the-sun/",
+          modes: {
+            dark: { desktop: "./assets/verified-captures/wonder-product-desktop-light.jpg", mobile: "./assets/verified-captures/wonder-product-mobile-light.jpg" },
+            light: { desktop: "./assets/verified-captures/wonder-product-desktop-light.jpg", mobile: "./assets/verified-captures/wonder-product-mobile-light.jpg" }
+          }
+        }
+      ]
+    },
+    {
+      id: "tetoutalk",
+      num: "06",
+      title: "TetouTalk — Offline-First Tetouani Darija Learning App",
+      scopeLabel: "Owned & Architected",
+      scopeClass: "is-owned",
+      tracks: ["design", "ops"],
+      summary: "Solo-designed and built a zero-build SPA teaching authentic Northern Moroccan Darija (<code>Tetouan / Mdini</code>), combining IndexedDB offline persistence, Supabase RLS outbox sync, SM-2 spaced repetition, and dual Light/Dark themes.",
+      attribution: "<strong>Attribution:</strong> 100% Owned &amp; Architected by Ahmed Hamdoun (<code>teacher and owner</code>) — curriculum taxonomy, phonetics system, trilingual UI, and offline sync engine.",
+      bullets: [
+        "<strong>Buildless Local-First Stack:</strong> Vanilla ES browser modules + <code>IndexedDB</code> mutation outbox syncing against <code>Supabase Row-Level Security</code> with zero framework overhead.",
+        "<strong>Trilingual Phonetic + Vocalized Arabic Cards:</strong> Pairs <code>sa-LAM</code> Latin stress syllables directly with vocalized <code>السَّلام</code> (<code>HELLO</code>) over custom arched White Medina photography.",
+        "<span class='deep-detail'><strong>Mint Daylight (<code>rgb(244,247,245)</code>) ↔ Emerald Nocturne (<code>rgb(10,20,17)</code>):</strong> Full <code>[data-theme='dark']</code> toggle tested across desktop &amp; mobile (<code>88efb1c</code>).</span>"
+      ],
+      tags: ["IndexedDB + Outbox", "Supabase RLS", "SM-2 SRS", "Light & Dark Themes"],
+      links: [
+        { label: "Launch TetouTalk ↗", href: "https://a7mad7amdoun.github.io/darija-tetouan/" }
+      ],
+      defaultRoute: 0,
+      defaultViewport: "both",
+      defaultMode: "light",
+      routes: [
+        {
+          label: "Medina SPA (/)",
+          url: "a7mad7amdoun.github.io/darija-tetouan/",
+          modes: {
+            light: { desktop: "./assets/verified-captures/tetoutalk-desktop-light.jpg", mobile: "./assets/verified-captures/tetoutalk-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/tetoutalk-desktop-dark.jpg", mobile: "./assets/verified-captures/tetoutalk-mobile-dark.jpg" }
+          }
+        }
+      ]
+    },
+    {
+      id: "scholarcomp",
+      num: "07",
+      title: "ScholarComp — 1,311-Item QA Audit & Deterministic Python Verifier",
+      scopeLabel: "QA & Tooling Audit",
+      scopeClass: "is-live",
+      tracks: ["ops"],
+      summary: "Audited live ScholarComp competition records (<code>1,311 competitions · 806 with results</code>), caught narrow-window subtitle truncation, authored <code>evidence-checker-fetch.py</code>, and issued the 3-rule <code>DATE-EVIDENCE-RULING.md</code> policy.",
+      attribution: "<strong>Attribution:</strong> Live platform &amp; catalog built by Hamza; 320-row DMV verification, 305 contiguous quote checks, <code>evidence-checker-fetch.py</code> &amp; <code>DATE-EVIDENCE-RULING.md</code> authored by Ahmed.",
+      bullets: [
+        "<strong>Deterministic Contiguous Verifier (<code>evidence-checker-fetch.py</code>):</strong> Strips HTML comments <em>before</em> tags, injects <code>\\x00</code> block boundaries so adjacent tags cannot fake quotes, splits PDF pages, and caps cache at 120MB with <code>%EOF</code> checks.",
+        "<strong>Policy &amp; Data Rulings (<code>DATE-EVIDENCE-RULING.md</code>):</strong> Audited 50 context-dated DMV rows (<code>12</code> re-quoted verbatim, <code>34</code> flagged, <code>4</code> cleared), overriding two Black Nurses Association projected dates using primary cycle tables.",
+        "<span class='deep-detail'><strong>Structural Bug Escalations:</strong> Flagged <code>120 Hours</code> subtitle clipping at narrow viewports plus broken org records (<code>UIL A+ Academics</code>, <code>tjas.org</code>, <code>VHSL</code> split) and resolved 40 verification defects.</span>"
+      ],
+      tags: ["Python Verifier", "320 DMV Rows", "DATE-EVIDENCE-RULING", "Viewport QA"],
+      links: [
+        { label: "scholarcomp.com/catalog ↗", href: "https://scholarcomp.com/competitions/catalog" }
+      ],
+      defaultRoute: 0,
+      defaultViewport: "both",
+      defaultMode: "dark",
+      routes: [
+        {
+          label: "Catalog (1,311 Items)",
+          url: "scholarcomp.com/competitions/catalog",
+          modes: {
+            light: { desktop: "./assets/verified-captures/scholarcomp-cat-desktop-light.jpg", mobile: "./assets/verified-captures/scholarcomp-cat-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/scholarcomp-cat-desktop-dark.jpg", mobile: "./assets/verified-captures/scholarcomp-cat-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Editorial Home (/)",
+          url: "scholarcomp.com",
+          modes: {
+            light: { desktop: "./assets/verified-captures/scholarcomp-home-desktop-light.jpg", mobile: "./assets/verified-captures/scholarcomp-home-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/scholarcomp-home-desktop-dark.jpg", mobile: "./assets/verified-captures/scholarcomp-home-mobile-dark.jpg" }
+          }
+        }
+      ]
+    },
+    {
+      id: "camp",
+      num: "08",
+      title: "Camp ISMAH Astra Redesign & ICNA GLA Concept Study",
+      scopeLabel: "Redesigned Preview & Concept",
+      scopeClass: "is-study",
+      tracks: ["design", "ecom"],
+      summary: "Reimagined Camp ISMAH as an 11-page woodland WordPress Astra child-theme static prototype (<code>Auto / Light / Dark</code> toggle, illustrated safety/lodging cards, tuition estimator), shown beside live <code>campismah.com</code> and the ICNA Greater LA civic concept.",
+      attribution: "<strong>Attribution:</strong> Woodland Astra child-theme prototype &amp; Care cards designed by Ahmed (<code>camp-ismah-astra</code>); shown transparently alongside live <code>campismah.com</code> &amp; <code>ICNA GLA Concept</code> study.",
+      bullets: [
+        "<strong>Heavy Gradient -> Calm Botanical Clarity:</strong> Replaced heavy violet-fuchsia marketing slabs with airy forest sage, botanical rose accents, Cormorant Garamond type, and 18 woodland wayfinding stickers.",
+        "<strong>Illustrated Parent Trust Section (<code>care.png</code>):</strong> Paired warm spot illustrations with practical parent questions (<code>Health & waterfront staff</code>, <code>Around the table</code>, <code>Where she sleeps</code>, <code>A short walk outdoors</code>).",
+        "<span class='deep-detail'><strong>ICNA Greater LA Concept:</strong> Demonstrated multi-community event discovery (<code>A place to belong. A way to give back.</code>) with 3-step onboarding for volunteers and coordinators.</span>"
+      ],
+      tags: ["WordPress Astra", "Auto/Light/Dark", "11-Page Redesign", "Client Concept Study"],
+      links: [
+        { label: "Live Reference campismah.com ↗", href: "https://campismah.com" }
+      ],
+      defaultRoute: 0,
+      defaultViewport: "both",
+      defaultMode: "light",
+      routes: [
+        {
+          label: "Woodland Redesign (Light/Dark)",
+          url: "camp-ismah-astra / 11-page-preview",
+          modes: {
+            light: { desktop: "./assets/verified-captures/camp-ismah-desktop-light.jpg", mobile: "./assets/verified-captures/camp-ismah-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/camp-ismah-desktop-dark.jpg", mobile: "./assets/verified-captures/camp-ismah-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Care Cards (Codex)",
+          url: "codex-archive / camp-ismah-care",
+          modes: {
+            light: { desktop: "./assets/codex-proof/camp-ismah-desktop-mobile.jpg", mobile: "./assets/verified-captures/camp-ismah-mobile-light.jpg" },
+            dark: { desktop: "./assets/codex-proof/camp-ismah-care.png", mobile: "./assets/verified-captures/camp-ismah-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "Live campismah.com",
+          url: "campismah.com (live reference)",
+          modes: {
+            light: { desktop: "./assets/verified-captures/camp-ismah-live-baseline-desktop.jpg", mobile: "./assets/verified-captures/camp-ismah-live-baseline-mobile.jpg" },
+            dark: { desktop: "./assets/verified-captures/camp-ismah-live-baseline-desktop.jpg", mobile: "./assets/verified-captures/camp-ismah-live-mobile-dark.jpg" }
+          }
+        },
+        {
+          label: "ICNA GLA Concept",
+          url: "icna-gla-concept / dist",
+          modes: {
+            light: { desktop: "./assets/verified-captures/icna-gla-desktop-light.jpg", mobile: "./assets/verified-captures/icna-gla-mobile-light.jpg" },
+            dark: { desktop: "./assets/verified-captures/icna-gla-desktop-light.jpg", mobile: "./assets/verified-captures/icna-gla-mobile-light.jpg" }
+          }
+        }
+      ]
+    }
+  ];
+
+  const CODEX_PROOFS = [
+    {
+      tag: "Life Is Temporary · Codex Nov 12",
+      title: "Care & Support Courtyard (Evening Dark)",
+      desc: "Warm architectural archway with lantern lighting balancing practical bereavement contact without clinical coldness.",
+      img: "./assets/codex-proof/care-dark.png"
+    },
+    {
+      tag: "Life Is Temporary · Codex",
+      title: "4 Remembrance Identities (Qur'an · Hadith · Du'a · Care)",
+      desc: "Four distinct visual card identities tested in Dark & Light modes for A place for the heart.",
+      img: "./assets/codex-proof/remembrance-dark.png"
+    },
+    {
+      tag: "Musayyir · Nonprofit Flow",
+      title: "Friday Groceries (Make giving feel simple.)",
+      desc: "Three-step nonprofit campaign clarity showing donors exactly what every dollar accomplishes.",
+      img: "./assets/codex-proof/musayyir-friday-groceries.png"
+    },
+    {
+      tag: "Musayyir · v15 Motion Preview",
+      title: "The Operating Core (Your technology department.)",
+      desc: "Interactive Enquiry -> Operating Core (Design / Build / Run / Improve) -> Named Output state diagram.",
+      img: "./assets/codex-proof/musayyir-v15-operating-core.png"
+    },
+    {
+      tag: "Camp ISMAH · Parent Trust",
+      title: "Woodland Care & Safety Illustrations",
+      desc: "Custom spot illustrations answering parent questions across health, dining, lodging, and grounds.",
+      img: "./assets/codex-proof/camp-ismah-care.png"
+    },
+    {
+      tag: "Inheriting Islam · Editorial Nav",
+      title: "Open Qur'an Navigation Drawer",
+      desc: "Three-column reading entry console (Begin learning, Read & practice, Learn with a teacher).",
+      img: "./assets/codex-proof/quran-navigation-editorial.png"
+    }
+  ];
+
+  const QA_CASES = {
+    bna: {
+      badgeClass: "is-override",
+      badgeText: "POLICY OVERRIDE · DATE-EVIDENCE-RULING.MD",
+      title: "Black Nurses Association Scholarship — Primary Cycle Override",
+      summary: "Two unquoted future projections were reversed after Ahmed cross-checked primary historical cycle tables across all 50 context-dated DMV rows (12 re-quoted verbatim, 34 flagged, 4 cleared).",
+      code: `# Rule 1: Verbatim primary cycle table overrides secondary inference
+ROW_STATUS = "OVERRIDDEN -> RE-QUOTED"
+verified_dates = check_primary_cycle_table(source_pdf)  # True verbatim span`
+    },
+    nullbyte: {
+      badgeClass: "is-pass",
+      badgeText: "VERIFIER GUARD · evidence-checker-fetch.py",
+      title: "Stripping HTML Comments + Injecting \\x00 DOM Block Boundaries",
+      summary: "Prevents adjacent DOM tags or hidden comments from stitching together into false contiguous quotes; caps downloaded HTML/PDF cache at 120MB with strict <code>%EOF</code> PDF footer validation.",
+      code: `text = re.sub(r"<!--.*?-->", " ", html, flags=re.S)  # strip comments FIRST
+text = re.sub(r"</?(p|div|li|td|tr|h[1-6])[^>]*>", "\\x00", text)
+assert quote.lower() in normalized_contiguous_block  # no cross-node false pass`
+    },
+    hedged: {
+      badgeClass: "is-override",
+      badgeText: "HEDGED SENTENCE REJECTION · DMV AUDIT (320 ROWS)",
+      title: "Automatic Rejection of Hedged 'Expected / Typically' Claims",
+      summary: "Across 320 claim-bearing DMV rows & 305 contiguous checks, hedged future statements (<code>typically opens in spring</code>) were disqualified as verifiable dates unless paired with an anchored cycle table.",
+      code: `if contains_hedged_qualifier(sentence) and not has_cycle_anchor(page):
+    flag_row(row_id, reason="UNANCHORED_DATE_PROJECTION")`
+    }
+  };
+
+  const LIT_PLATES = {
+    "care-dark": {
+      img: "./assets/codex-proof/care-dark.png",
+      caption: "Nov 12 Codex review: 'There is room for you here.' courtyard in warm evening dark mode."
+    },
+    "care-light": {
+      img: "./assets/codex-proof/care-light.png",
+      caption: "Daylight archival paper etching version of the Care & Support courtyard."
+    },
+    "rem-dark": {
+      img: "./assets/codex-proof/remembrance-dark.png",
+      caption: "Four distinct visual card identities ('Qur'an', 'Hadith', 'Du'a', 'Care') — Dark theme."
+    },
+    "rem-light": {
+      img: "./assets/codex-proof/remembrance-light.png",
+      caption: "Four distinct visual card identities — Light parchment mode."
+    },
+    "covers": {
+      img: "./assets/codex-proof/four-reading-covers.png",
+      caption: "Unified reading cover study developed during Codex grief-reader sprints."
+    },
+    "scroll": {
+      img: "./assets/verified/scroll.gif",
+      caption: "Original recorded scroll-driven calligraphy parallax depth motion test from Inheriting Islam."
+    }
+  };
+
+  const OUTREACH_TEMPLATES = {
+    email: `Subject: Product Design Engineer & Bilingual Systems (Light / Dark / RTL + Next.js) — Ahmed Hamdoun
+
+Hi [Name],
+
+I'm a Product Design Engineer based in Tetouan, Morocco (UTC+1 — full UK/EU overlap and 4-6h daily US East overlap).
+
+Rather than sending a generic CV, I built an interactive multi-state workbench documenting every live domain I helped shape across Desktop (1440px), Mobile (390px), Light Mode, Dark Mode, and Arabic RTL:
+• musayyir.com — Brand mark owner (y + terracotta shadda) & initial bilingual EN/AR implementation.
+• aroomtopray.com — Conceived the spatial wall search room & daylight/night sanctuary concept.
+• The Wonder Bazzar — Co-founded Next.js 16 + Tailwind v4 storefront with Shopify provider abstraction.
+• ScholarComp QA — Audited 320 claim rows, wrote evidence-checker-fetch.py & DATE-EVIDENCE-RULING.md.
+
+Would love to walk through any single system or send a 75-second Loom tailored to your open frontend/design-engineering role.
+
+Best regards,
+Ahmed Hamdoun`,
+    loom: `[0:00–0:12] HOOK — "Hi [Name], I'm Ahmed from Tetouan (UTC+1). Instead of reading a resume, let me toggle two live systems I worked on."
+[0:12–0:32] VISUAL PROOF — Open Musayyir EN -> Dark -> Arabic RTL switch, then A Room to Pray Light -> Dark sanctuary cove glow on both 1440px desktop and 390px mobile.
+[0:32–0:52] SYSTEMS & QA — Show Wonder Bazzar Next.js 16 catalog + ScholarComp's evidence-checker-fetch.py (explain how \\x00 DOM boundary splitting prevented false quote matches across 320 DMV rows).
+[0:52–1:15] CLOSE — "I work calmly across Figma, Tailwind/Next.js, Arabic RTL, and Python verification scripts with full EST morning overlap. Happy to run a free UX/QA audit on one of your live pages this week."`,
+    teardown: `PERMISSIONLESS VALUE-FIRST TEARDOWN CHECKLIST
+1. Pick 1 live product page or checkout/filter view on the hiring company's domain.
+2. Test 390px mobile overflow, dark-mode contrast ratio, and long-title card clipping (like ScholarComp's 120 Hours subtitle catch).
+3. Record a crisp 60–90s Loom showing:
+   • What already works well (zero ego, specific praise)
+   • One concrete viewport/theme/copy defect with DevTools repro
+   • One minimal CSS/React patch snippet ready to paste
+4. Attach your tailored portfolio link: ?track=design | ?track=ecom | ?track=ops`
+  };
+
+  /* ---------- Utilities ---------- */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  function showToast(text) {
+    const t = $("#toast");
+    if (!t) return;
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => { t.hidden = true; }, 2200);
+  }
+
+  function resolveModeObj(route, mode) {
+    if (route.modes[mode]) return route.modes[mode];
+    if (mode === "ar" && route.modes.light) return route.modes.light;
+    return route.modes.light || route.modes.dark || Object.values(route.modes)[0];
+  }
+
+  /* ---------- 1. Global Site Theme & Brief Toggle ---------- */
+  const themeBtn = $("#site-theme-toggle");
+  const themeLabel = $("#site-theme-label");
+  themeBtn?.addEventListener("click", () => {
+    const html = document.documentElement;
+    const next = html.getAttribute("data-site-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-site-theme", next);
+    themeBtn.setAttribute("aria-pressed", String(next === "dark"));
+    if (themeLabel) themeLabel.textContent = next === "dark" ? "Daylight Paper" : "Nocturne Dark";
+  });
+
+  function toggleBriefMode(forceState) {
+    const html = document.documentElement;
+    const isNext = typeof forceState === "boolean" ? forceState : !html.classList.contains("is-brief-mode");
+    html.classList.toggle("is-brief-mode", isNext);
+    $$("#brief-toggle, #mobile-brief-toggle").forEach(b => b.setAttribute("aria-pressed", String(isNext)));
+    showToast(isNext ? "60s Executive Brief enabled" : "Full deep-dive bullets shown");
+  }
+  $("#brief-toggle")?.addEventListener("click", () => toggleBriefMode());
+  $("#mobile-brief-toggle")?.addEventListener("click", () => toggleBriefMode());
+
+  /* ---------- 2. Mobile Navigation Drawer ---------- */
+  const menuBtn = $("#menu-btn");
+  const mobileDrawer = $("#mobile-drawer");
+  menuBtn?.addEventListener("click", () => {
+    const open = !mobileDrawer.classList.contains("is-open");
+    mobileDrawer.classList.toggle("is-open", open);
+    mobileDrawer.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  $$("#mobile-drawer a").forEach(a => a.addEventListener("click", () => {
+    mobileDrawer.classList.remove("is-open");
+    mobileDrawer.hidden = true;
+    menuBtn?.setAttribute("aria-expanded", "false");
+  }));
+
+  /* ---------- 3. Hero Interactive Stage ---------- */
+  const heroState = { proj: "musayyir", mode: "light" };
+  function syncHeroStage() {
+    const cfg = HERO_STAGES[heroState.proj];
+    if (!cfg) return;
+    const arBtn = $("#hero-ar-btn");
+    if (arBtn) {
+      arBtn.disabled = !cfg.supportsAr;
+      arBtn.style.opacity = cfg.supportsAr ? "1" : "0.4";
+    }
+    if (heroState.mode === "ar" && !cfg.supportsAr) heroState.mode = "light";
+
+    const modeObj = cfg.modes[heroState.mode] || cfg.modes.light;
+    $("#hero-desktop-img").src = modeObj.desktop;
+    $("#hero-mobile-img").src = modeObj.mobile;
+    $("#hero-url").textContent = `${cfg.url} · ${heroState.mode.toUpperCase()} (1440px + 390px)`;
+    $("#hero-stage-note").textContent = modeObj.note;
+
+    $$("[data-hero-proj]").forEach(b => b.classList.toggle("is-active", b.dataset.heroProj === heroState.proj));
+    $$("[data-hero-mode]").forEach(b => b.classList.toggle("is-active", b.dataset.heroMode === heroState.mode));
+  }
+  $$("[data-hero-proj]").forEach(b => b.addEventListener("click", () => { heroState.proj = b.dataset.heroProj; syncHeroStage(); }));
+  $$("[data-hero-mode]").forEach(b => b.addEventListener("click", () => { heroState.mode = b.dataset.heroMode; syncHeroStage(); }));
+  $("#hero-zoom-btn")?.addEventListener("click", () => {
+    const desktopSrc = $("#hero-desktop-img").src;
+    openLightbox(desktopSrc, $("#hero-stage-note").textContent);
+  });
+
+  /* ---------- 4. Track Role Filtering (?track=all|design|ecom|ops) ---------- */
+  let currentTrack = "all";
+  function applyTrack(track, pushUrl = true) {
+    currentTrack = TRACK_COPY[track] ? track : "all";
+    const info = TRACK_COPY[currentTrack];
+    $("#hero-track-badge").textContent = info.badge;
+    $("#hero-title").innerHTML = info.title;
+    $("#hero-lead").textContent = info.lead;
+
+    $$("[data-track-btn]").forEach(btn => btn.classList.toggle("is-active", btn.dataset.trackBtn === currentTrack));
+
+    const mount = $("#projects-mount");
+    const cards = $$(".project-card", mount);
+    cards.forEach(card => {
+      const cardTracks = (card.dataset.tracks || "").split(",");
+      const matches = currentTrack === "all" || cardTracks.includes(currentTrack);
+      card.classList.toggle("is-dimmed", !matches);
+      card.style.order = matches ? "0" : "1";
+    });
+
+    if (pushUrl) {
+      const url = new URL(window.location.href);
+      if (currentTrack === "all") url.searchParams.delete("track");
+      else url.searchParams.set("track", currentTrack);
+      window.history.replaceState({}, "", url.toString());
+    }
+  }
+  $$("[data-track-btn]").forEach(b => b.addEventListener("click", () => applyTrack(b.dataset.trackBtn, true)));
+
+  /* ---------- 5. Render All 8 Project Workbenches ---------- */
+  const projStates = {};
+  function renderProjectMedia(p) {
+    const st = projStates[p.id];
+    const route = p.routes[st.routeIdx] || p.routes[0];
+    const hasLight = Boolean(route.modes.light);
+    const hasDark = Boolean(route.modes.dark);
+    const hasAr = Boolean(route.modes.ar);
+    const pair = resolveModeObj(route, st.mode);
+
+    let frameHtml = "";
+    if (st.viewport === "desktop") {
+      frameHtml = `
+        <div class="browser-frame">
+          <div class="browser-chrome">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="chrome-url">${route.url} · Desktop 1440×900</div>
+          </div>
+          <div class="browser-viewport" data-zoom-src="${pair.desktop}" data-zoom-cap="${p.title} — ${route.label} Desktop">
+            <img src="${pair.desktop}" alt="${p.title} ${route.label} desktop ${st.mode}" loading="eager" />
+          </div>
+        </div>`;
+    } else if (st.viewport === "mobile") {
+      frameHtml = `
+        <div class="phone-frame solo-phone" data-zoom-src="${pair.mobile}" data-zoom-cap="${p.title} — ${route.label} Mobile (390px)">
+          <div class="phone-viewport">
+            <img src="${pair.mobile}" alt="${p.title} ${route.label} mobile 390px ${st.mode}" loading="eager" />
+          </div>
+        </div>`;
+    } else {
+      frameHtml = `
+        <div class="dual-frame-wrap">
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="chrome-url">${route.url}</div>
+            </div>
+            <div class="browser-viewport" data-zoom-src="${pair.desktop}" data-zoom-cap="${p.title} — ${route.label} Desktop">
+              <img src="${pair.desktop}" alt="${p.title} ${route.label} desktop ${st.mode}" loading="eager" />
+            </div>
+          </div>
+          <div class="phone-frame" data-zoom-src="${pair.mobile}" data-zoom-cap="${p.title} — ${route.label} Mobile (390px)">
+            <div class="phone-viewport">
+              <img src="${pair.mobile}" alt="${p.title} ${route.label} mobile 390px ${st.mode}" loading="eager" />
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const modeButtons = [
+      hasLight ? `<button class="seg-btn ${st.mode === "light" ? "is-active" : ""}" type="button" data-proj-mode="light">Light</button>` : "",
+      hasDark ? `<button class="seg-btn ${st.mode === "dark" ? "is-active" : ""}" type="button" data-proj-mode="dark">Dark</button>` : "",
+      hasAr ? `<button class="seg-btn ${st.mode === "ar" ? "is-active" : ""}" type="button" data-proj-mode="ar">العربية</button>` : ""
+    ].join("");
+
+    const routeButtons = p.routes.map((r, i) =>
+      `<button class="route-btn ${i === st.routeIdx ? "is-active" : ""}" type="button" data-proj-route="${i}">${r.label}</button>`
+    ).join("");
+
+    return `
+      <div class="workbench-controls">
+        <div class="ctrl-row">
+          <div class="segmented-control" role="group" aria-label="Viewport for ${p.title}">
+            <button class="seg-btn ${st.viewport === "both" ? "is-active" : ""}" type="button" data-proj-vp="both">Both</button>
+            <button class="seg-btn ${st.viewport === "desktop" ? "is-active" : ""}" type="button" data-proj-vp="desktop">Desktop</button>
+            <button class="seg-btn ${st.viewport === "mobile" ? "is-active" : ""}" type="button" data-proj-vp="mobile">Mobile 390px</button>
+          </div>
+          <div class="segmented-control" role="group" aria-label="Theme for ${p.title}">
+            ${modeButtons}
+          </div>
+        </div>
+        ${p.routes.length > 1 ? `<div class="route-pills" role="group" aria-label="Routes for ${p.title}">${routeButtons}</div>` : ""}
+      </div>
+      <div class="workbench-stage">
+        ${frameHtml}
+      </div>
+      <div class="media-footnote">
+        <span>Active capture: <strong>${route.label}</strong> (${st.mode.toUpperCase()} · ${st.viewport})</span>
+        <button class="pill-btn" type="button" data-zoom-src="${st.viewport === "mobile" ? pair.mobile : pair.desktop}" data-zoom-cap="${p.title} — ${route.label}">Zoom ↗</button>
+      </div>
+    `;
+  }
+
+  function buildProjects() {
+    const mount = $("#projects-mount");
+    if (!mount) return;
+    mount.innerHTML = PROJECTS.map((p, idx) => {
+      projStates[p.id] = { routeIdx: p.defaultRoute, viewport: p.defaultViewport, mode: p.defaultMode };
+      const rev = idx % 2 === 1 ? "is-reverse" : "";
+      const bulletsHtml = p.bullets.map(b => `<li>${b}</li>`).join("");
+      const tagsHtml = p.tags.map(t => `<span class="tech-tag">${t}</span>`).join("");
+      const linksHtml = p.links.map(l => `<a class="ext-link" href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("");
+
+      return `
+        <article id="proj-${p.id}" class="project-card ${rev}" data-proj-id="${p.id}" data-tracks="${p.tracks.join(",")}">
+          <div class="project-media-col" id="media-${p.id}">
+            ${renderProjectMedia(p)}
+          </div>
+          <div class="project-body-col">
+            <div class="project-meta-top">
+              <span class="proj-index">${p.num}</span>
+              <span class="scope-pill ${p.scopeClass}">${p.scopeLabel}</span>
+            </div>
+            <h3 class="proj-title">${p.title}</h3>
+            <p class="proj-summary">${p.summary}</p>
+            <div class="proj-attribution">${p.attribution}</div>
+            <ul class="decision-list">${bulletsHtml}</ul>
+            <div class="tag-cloud">${tagsHtml}</div>
+            <div class="proj-links">${linksHtml}</div>
+          </div>
+        </article>`;
+    }).join("");
+
+    mount.addEventListener("click", e => {
+      const vpBtn = e.target.closest("[data-proj-vp]");
+      const modeBtn = e.target.closest("[data-proj-mode]");
+      const routeBtn = e.target.closest("[data-proj-route]");
+      const zoomEl = e.target.closest("[data-zoom-src]");
+
+      if (zoomEl) {
+        openLightbox(zoomEl.dataset.zoomSrc, zoomEl.dataset.zoomCap || "Screenshot");
+        return;
+      }
+
+      const card = e.target.closest("[data-proj-id]");
+      if (!card) return;
+      const p = PROJECTS.find(x => x.id === card.dataset.projId);
+      if (!p) return;
+      const st = projStates[p.id];
+
+      if (vpBtn) st.viewport = vpBtn.dataset.projVp;
+      else if (modeBtn) st.mode = modeBtn.dataset.projMode;
+      else if (routeBtn) st.routeIdx = Number(routeBtn.dataset.projRoute);
+      else return;
+
+      const mediaCol = $(`#media-${p.id}`);
+      if (mediaCol) mediaCol.innerHTML = renderProjectMedia(p);
+    });
+  }
+
+  /* ---------- 6. Render Codex Proof Grid ---------- */
+  function buildCodexArchive() {
+    const mount = $("#codex-mount");
+    if (!mount) return;
+    mount.innerHTML = CODEX_PROOFS.map(item => `
+      <article class="codex-card">
+        <div class="codex-thumb" data-zoom-src="${item.img}" data-zoom-cap="${item.title}">
+          <img src="${item.img}" alt="${item.title}" loading="eager" />
+        </div>
+        <div class="codex-card-body">
+          <span class="codex-tag">${item.tag}</span>
+          <h3 class="codex-card-title">${item.title}</h3>
+          <p class="codex-card-desc">${item.desc}</p>
+        </div>
+      </article>
+    `).join("");
+
+    mount.addEventListener("click", e => {
+      const z = e.target.closest("[data-zoom-src]");
+      if (z) openLightbox(z.dataset.zoomSrc, z.dataset.zoomCap);
+    });
+  }
+
+  /* ---------- 7. Interactive Decision & QA Labs ---------- */
+  // Lab 1: Room Compare
+  const roomStage = $("#room-compare-stage");
+  $("#room-split-range")?.addEventListener("input", e => {
+    roomStage.style.setProperty("--split", `${e.target.value}%`);
+  });
+  $$("[data-room-preset]").forEach(btn => btn.addEventListener("click", () => {
+    $$("[data-room-preset]").forEach(b => b.classList.toggle("is-active", b === btn));
+    const mode = btn.dataset.roomPreset;
+    if (mode === "warmday") {
+      $("#room-compare-base").src = "./assets/featured/day.webp";
+      $("#room-compare-top").src = "./assets/featured/warm.webp";
+    } else if (mode === "night") {
+      $("#room-compare-base").src = "./assets/verified-captures/room-home-desktop-dark.jpg";
+      $("#room-compare-top").src = "./assets/verified-captures/room-home-desktop-light.jpg";
+    } else {
+      $("#room-compare-base").src = "./assets/generated/room-2027-concept.jpg";
+      $("#room-compare-top").src = "./assets/verified-captures/room-home-desktop-light.jpg";
+    }
+  }));
+
+  // Lab 2: Musayyir Mark Scale & Palette
+  const markStage = $("#mark-stage");
+  $("#mark-size-range")?.addEventListener("input", e => {
+    markStage.style.setProperty("--mark-w", `${e.target.value}px`);
+    $("#mark-px-readout").textContent = `Width: ${e.target.value}px`;
+  });
+  $$("[data-mark-mode]").forEach(btn => btn.addEventListener("click", () => {
+    $$("[data-mark-mode]").forEach(b => b.classList.toggle("is-active", b === btn));
+    const m = btn.dataset.markMode;
+    markStage.classList.toggle("is-dark-surface", m === "dark");
+    $("#mark-preview-img").src =
+      m === "dark" ? "./assets/featured/lockup-night.webp"
+      : m === "ar" ? "./assets/featured/lockup-ar.webp"
+      : "./assets/featured/lockup-en.webp";
+  }));
+  $$("[data-swatch]").forEach(btn => btn.addEventListener("click", () => {
+    $$("[data-swatch]").forEach(b => b.classList.toggle("is-active", b === btn));
+    const [bg, fg, label] = btn.dataset.swatch.split("|");
+    const c = $("#mark-sample-card");
+    c.style.background = bg;
+    c.style.color = fg;
+    c.textContent = `Southside Neighbors Pantry · ${label}`;
+  }));
+
+  // Lab 3: ScholarComp Evidence Verifier & Truncation
+  function renderQaCase(key) {
+    const c = QA_CASES[key] || QA_CASES.bna;
+    $("#qa-verdict-box").innerHTML = `
+      <span class="verdict-pill ${c.badgeClass}">${c.badgeText}</span>
+      <div style="font-weight:700;margin-bottom:0.35rem;">${c.title}</div>
+      <div style="color:var(--ink-soft);">${c.summary}</div>
+      <pre class="code-snippet"><code>${c.code.replace(/</g, "&lt;")}</code></pre>
+    `;
+  }
+  $$("[data-qa-case]").forEach(btn => btn.addEventListener("click", () => {
+    $$("[data-qa-case]").forEach(b => b.classList.toggle("is-active", b === btn));
+    renderQaCase(btn.dataset.qaCase);
+  }));
+  $("#trunc-width-range")?.addEventListener("input", e => {
+    $("#trunc-sim").style.setProperty("--sim-w", `${e.target.value}%`);
+  });
+
+  // Lab 4: Life Is Temporary Care & Parallax Plate Switcher
+  $$("[data-lit-plate]").forEach(btn => btn.addEventListener("click", () => {
+    $$("[data-lit-plate]").forEach(b => b.classList.toggle("is-active", b === btn));
+    const p = LIT_PLATES[btn.dataset.litPlate];
+    if (p) {
+      $("#lit-lab-img").src = p.img;
+      $("#lit-lab-caption").textContent = p.caption;
+    }
+  }));
+
+  /* ---------- 8. Live 4-Zone Timezone Clock ---------- */
+  function updateClocks() {
+    const now = new Date();
+    const fmt = tz => new Intl.DateTimeFormat("en-GB", {
+      timeZone: tz,
+      hour: "2-digit",
+      minute: "2-digit",
+      weekday: "short"
+    }).format(now);
+    const ma = $("#tz-ma");
+    const uk = $("#tz-uk");
+    const ny = $("#tz-ny");
+    const sf = $("#tz-sf");
+    if (ma) ma.textContent = fmt("Africa/Casablanca");
+    if (uk) uk.textContent = fmt("Europe/London");
+    if (ny) ny.textContent = fmt("America/New_York");
+    if (sf) sf.textContent = fmt("America/Los_Angeles");
+  }
+  updateClocks();
+  setInterval(updateClocks, 30000);
+
+  /* ---------- 9. FAQ Accordion & Outreach Studio ---------- */
+  $$("#faq-list .faq-trigger").forEach(trig => trig.addEventListener("click", () => {
+    const exp = trig.getAttribute("aria-expanded") === "true";
+    trig.setAttribute("aria-expanded", String(!exp));
+    trig.querySelector("span[aria-hidden]").textContent = exp ? "+" : "−";
+    trig.nextElementSibling.hidden = exp;
+  }));
+
+  let activePitch = "email";
+  function renderPitch(tab) {
+    activePitch = tab;
+    $("#outreach-body").textContent = OUTREACH_TEMPLATES[tab];
+    $$("[data-pitch-tab]").forEach(b => b.classList.toggle("is-active", b.dataset.pitchTab === tab));
+  }
+  $$("[data-pitch-tab]").forEach(b => b.addEventListener("click", () => renderPitch(b.dataset.pitchTab)));
+  $("#copy-pitch-btn")?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(OUTREACH_TEMPLATES[activePitch]);
+      showToast("Template copied to clipboard");
+    } catch {
+      showToast("Copy ready — select text above");
+    }
+  });
+
+  /* ---------- 10. Lightbox & Command Palette ---------- */
+  const lightbox = $("#lightbox-modal");
+  function openLightbox(src, title) {
+    $("#lightbox-img").src = src;
+    $("#lightbox-title").textContent = title || "Capture Preview";
+    lightbox.hidden = false;
+  }
+  $("#lightbox-close")?.addEventListener("click", () => { lightbox.hidden = true; });
+  lightbox?.addEventListener("click", e => { if (e.target === lightbox) lightbox.hidden = true; });
+
+  const CMD_ITEMS = [
+    ...PROJECTS.map(p => ({ label: `${p.num} · ${p.title}`, kind: "PROJECT", action: () => $(`#proj-${p.id}`)?.scrollIntoView({ behavior: "smooth" }) })),
+    { label: "Filter: Product & Design Engineering (?track=design)", kind: "LENS", action: () => { applyTrack("design"); $("#works")?.scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Filter: Brand, Next.js & E-Commerce (?track=ecom)", kind: "LENS", action: () => { applyTrack("ecom"); $("#works")?.scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Filter: QA, Data & Bilingual Ops (?track=ops)", kind: "LENS", action: () => { applyTrack("ops"); $("#works")?.scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Jump to Decision Labs (Lighting / Mark Scale / ScholarComp)", kind: "SECTION", action: () => $("#labs")?.scrollIntoView({ behavior: "smooth" }) },
+    { label: "Toggle Portfolio Daylight / Nocturne Dark Mode", kind: "ACTION", action: () => themeBtn?.click() },
+    { label: "Toggle 60s Executive Brief Scan Mode", kind: "ACTION", action: () => toggleBriefMode() }
+  ];
+
+  const cmdModal = $("#cmd-modal");
+  const cmdInput = $("#cmd-input");
+  const cmdResults = $("#cmd-results");
+
+  function renderCmd(filter = "") {
+    const q = filter.trim().toLowerCase();
+    const list = CMD_ITEMS.filter(i => !q || i.label.toLowerCase().includes(q) || i.kind.toLowerCase().includes(q));
+    cmdResults.innerHTML = list.map((item, i) => `
+      <button class="cmd-item" type="button" data-cmd-idx="${i}">
+        <span>${item.label}</span>
+        <span class="cmd-kind">${item.kind}</span>
+      </button>
+    `).join("");
+    $$("[data-cmd-idx]", cmdResults).forEach((btn, i) => btn.addEventListener("click", () => {
+      cmdModal.hidden = true;
+      list[i].action();
+    }));
+  }
+
+  function openCmd() {
+    cmdModal.hidden = false;
+    cmdInput.value = "";
+    renderCmd();
+    setTimeout(() => cmdInput.focus(), 20);
+  }
+  $("#cmd-trigger")?.addEventListener("click", openCmd);
+  $("#mobile-cmd-trigger")?.addEventListener("click", openCmd);
+  $("#cmd-close")?.addEventListener("click", () => { cmdModal.hidden = true; });
+  cmdModal?.addEventListener("click", e => { if (e.target === cmdModal) cmdModal.hidden = true; });
+  cmdInput?.addEventListener("input", e => renderCmd(e.target.value));
+
+  document.addEventListener("keydown", e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdModal.hidden) openCmd();
+      else cmdModal.hidden = true;
+    } else if (e.key === "Escape") {
+      cmdModal.hidden = true;
+      lightbox.hidden = true;
+    }
+  });
+
+  /* ---------- Init ---------- */
+  buildProjects();
+  buildCodexArchive();
+  renderQaCase("bna");
+  renderPitch("email");
+  syncHeroStage();
+
+  const initialTrack = new URLSearchParams(window.location.search).get("track") || "all";
+  applyTrack(initialTrack, false);
+})();
