@@ -839,6 +839,7 @@ Ahmed Hamdoun`,
     slides.href = "./pitch-deck.html#slide-" + chapter;
     slides.textContent = currentTrack === "all" ? "View slide deck ↗" : "Open related slides ↗";
     if (!slides.isConnected) $(".hero-cta-row").append(slides);
+    $("#role-brief").href = "./recruiter-brief.html" + (currentTrack === "all" ? "" : "?track=" + currentTrack);
     for (const heading of document.querySelectorAll(".lab-title")) heading.style.scrollMarginTop = "8rem";
 
     $$("[data-track-btn], [data-hiring-track]").forEach(btn => {
