@@ -1785,9 +1785,6 @@ body:has(.portfolio-deck[open]){overflow:hidden}
 .process-intro{max-width:58ch;color:var(--ink-soft);line-height:1.6;margin:1rem 0}
 #process>.lens-pill{background:var(--ink);color:var(--bg);padding:.8rem 1.15rem;margin-bottom:1rem}
 .story-copy>div,.story-copy>p{border-block-start:1px solid var(--line-strong);padding-block-start:1rem}
-.story-copy>div:before,.story-copy>p:before{display:block;font:600 .75rem var(--font-mono);letter-spacing:.1em;color:var(--ink-soft);margin-block-end:.65rem}
-.story-copy>div:before{content:"01  /  MY DECISION"}
-.story-copy>p:before{content:"02  /  PRODUCTION CONTEXT"}
 @media(min-width:1100px){.hero-grid{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}}
 @media(max-width:1099px){.hero-grid{grid-template-columns:1fr}.hero-grid>div:first-child{max-width:46rem}}
 @media(max-width:600px){
@@ -1804,4 +1801,21 @@ body:has(.portfolio-deck[open]){overflow:hidden}
 .hero-stage .phone-frame{transition:transform .28s ease}
 .hero-stage .stage-dual-canvas:hover .phone-frame{transform:translateY(-5px)}
 .studio-arrows button{transition:background .18s,color .18s}
+}
+
+/* Role-led case studies */
+.story-copy {align-items:stretch;line-height:1.6;margin-block:1rem}
+.story-copy>div,.story-copy>p{margin:0;padding:clamp(1rem,2vw,1.6rem);border-radius:18px;background:var(--surface);border:1px solid var(--line-strong)}
+.story-copy>div{border-inline-start:4px solid var(--accent)}
+.story-copy>div p{margin:.45rem 0 0;color:var(--ink)}
+.story-copy small,.case-role{display:block;font-size:.88rem;font-weight:650;color:var(--ink);margin-bottom:.7rem}
+.story-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1rem}
+.story-actions .pill-btn{margin-inline-start:auto}
+.case-notes summary{padding-block:12px;font-weight:600;cursor:pointer;color:var(--ink)}
+.case-notes{border-block:1px solid var(--line-strong);margin-bottom:1rem}
+@media(max-width:650px){.story-copy{gap:.65rem}.story-actions .pill-btn{margin-inline-start:0}.story-copy>p{margin:0}}
+@media(prefers-reduced-motion:no-preference){
+ .story-copy>div,.story-copy>p,.case-notes[open] .decision-list{animation:case-in .22s ease-out both}
+ .story-copy>p{animation-delay:.05s}
+ @keyframes case-in{from{opacity:.35;transform:translateY(5px)}}
 }
