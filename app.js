@@ -1167,6 +1167,62 @@ Ahmed Hamdoun`,
     }
   }));
 
+  // TetouTalk offline architecture model. Intentionally in memory; never contacts production.
+  (() => {
+    const lab = $("#sync-lab");
+    if (!lab) return;
+    const local = $("#sync-local"), pending = $("#sync-pending"), remote = $("#sync-remote");
+    const connect = $("#sync-connect"), send = $("#sync-send"), loss = $("#sync-loss");
+    const status = $("#sync-status"), history = $("#sync-history");
+    let online = false, sequence = 0, queue = [], accepted = new Set();
+    function render(message) {
+      local.textContent = String(sequence);
+      pending.textContent = String(queue.length);
+      remote.textContent = String(accepted.size);
+      connect.textContent = "Connection: " + (online ? "online" : "offline");
+      connect.setAttribute("aria-pressed", String(online));
+      send.disabled = !online || queue.length === 0;
+      status.textContent = message;
+      history.replaceChildren();
+      const recent = Array.from({length: Math.min(5, sequence)}, (_, i) => sequence - i);
+      if (!recent.length) history.textContent = "No changes yet.";
+      recent.forEach(id => {
+        const pill = document.createElement("span");
+        const awaiting = queue.includes(id);
+        pill.textContent = "Change " + id + " · " + (awaiting ? (accepted.has(id) ? "reply lost" : "queued") : "acknowledged");
+        pill.dataset.state = awaiting ? "pending" : "accepted";
+        history.append(pill);
+      });
+    }
+    $("#sync-practice").addEventListener("click", () => {
+      queue.push(++sequence);
+      render(online ? "Practice saved locally. Sync to send the queued delta." : "Practice saved locally. Change queued while offline.");
+    });
+    connect.addEventListener("click", () => {
+      online = !online;
+      render(online ? "Connection restored. Sync now to send pending changes." : "Offline again. Local practice still works.");
+    });
+    send.addEventListener("click", () => {
+      if (!online || !queue.length) return;
+      const previous = accepted.size;
+      queue.forEach(id => accepted.add(id));
+      const applied = accepted.size - previous;
+      const duplicates = queue.length - applied;
+      if (loss.checked) {
+        loss.checked = false;
+        render("Server applied " + applied + " new change(s), but the reply was lost. Pending IDs are retained for retry.");
+      } else {
+        queue = [];
+        render("Sync acknowledged. " + applied + " new change(s) applied; " + duplicates + " duplicate(s) ignored.");
+      }
+    });
+    $("#sync-reset").addEventListener("click", () => {
+      online = false; sequence = 0; queue = []; accepted = new Set(); loss.checked = false;
+      render("Offline. Record practice to queue a change.");
+    });
+    render("Offline. Record practice to queue a change.");
+  })();
+
   /* ---------- 8. Live 4-Zone Timezone Clock ---------- */
   function updateClocks() {
     const now = new Date();
@@ -1435,6 +1491,7 @@ Ahmed Hamdoun`,
       <div class="story-decision"><strong>Design decision</strong><p>${decision}</p><small>${basis}</small></div>
       <div class="story-actions"><a class="hero-brief-link" href="#proj-${id}">Explore ${name} ↓</a>
       ${id==="scholarcomp" || id==="musayyir" ? `<a class="hero-brief-link" href="#lab${id==="musayyir"?2:3}-heading">${id==="musayyir"?"Resize the mark":"Test a quotation"} ↓</a>`:""}
+      ${id==="tetoutalk" ? '<a class="hero-brief-link" href="#sync-lab">Try offline sync ↓</a>' : ""}
       <a class="pill-btn" href="?case=${caseKey(i)}#process">Project permalink ↗</a>
         <button type="button" class="pill-btn" id="copy-story">Copy project summary</button>
       </div>
