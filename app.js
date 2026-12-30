@@ -1312,6 +1312,47 @@ Ahmed Hamdoun`,
     button.onclick=()=>showStory(i); $("#cases").append(button);
   });
   showStory(0);
+  // Interview walkthrough. Keep studies distinct from chronological evidence.
+  const deck = document.createElement("dialog");
+  deck.setAttribute("aria-labelledby","walk-title");
+  deck.style.cssText="background:var(--bg);color:var(--ink);margin:auto;border:1px solid currentColor;border-radius:20px;width:min(960px,94vw);max-height:92dvh;padding:clamp(14px,3vw,32px);overflow:auto";
+  deck.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <button class="lens-pill" data-prev>← Back</button><button class="lens-pill" data-next>Next →</button>
+    <button class="lens-pill" style="margin-inline-start:auto" data-close>Close</button></div>
+    <article aria-live="polite" aria-atomic="true"></article>`;
+  document.body.append(deck);
+  let slide = 0;
+  function present(index) {
+    slide = (index + stories.length) % stories.length;
+    const [name,id,left,right,a,b,mine,credit] = stories[slide];
+    deck.querySelector("article").innerHTML = `
+      <p style="margin:1em 0 .4em">Ahmed Hamdoun · ${slide+1} / ${stories.length}</p>
+      <h2 id="walk-title" style="font-size:clamp(24px,4vw,44px)">${name}</h2>
+      <p style="font-size:1.12rem;line-height:1.55;margin-block:10px 18px">${mine}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px">
+      ${[left,right].map((src,n)=>`<figure style="margin:0"><img src="${src}" alt="${[a,b][n]}" style="width:100%;height:30dvh;object-fit:contain;display:block;background:var(--bg-subtle);border-radius:12px"><figcaption style="padding-block:8px">${[a,b][n]}</figcaption></figure>`).join("")}</div>
+      <p style="line-height:1.55;margin-top:12px">${credit}</p>`;
+    deck.scrollTop = 0;
+  }
+  deck.querySelector("[data-close]").onclick = () => deck.close();
+  deck.querySelector("[data-prev]").onclick = () => present(slide-1);
+  deck.querySelector("[data-next]").onclick = () => present(slide+1);
+  deck.onkeydown = e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      present(slide + (e.key === "ArrowRight" ? 1 : -1));
+    }
+  };
+  const launch = document.createElement("button");
+  launch.className="lens-pill";
+  launch.textContent="Present my work ↗";
+  launch.setAttribute("aria-haspopup","dialog");
+  launch.onclick = () => {
+    present(Array.from($("#cases button")).findIndex(el => el.getAttribute("aria-pressed")==="true"));
+    deck.showModal();
+  };
+  $("#cases").before(launch);
+
 
   /* ---------- Init ---------- */
   buildProjects();
