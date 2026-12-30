@@ -1291,6 +1291,43 @@ Ahmed Hamdoun`,
     ["ScholarComp","scholarcomp","./assets/verified-captures/scholarcomp-home-desktop-light.jpg","./assets/verified-captures/scholarcomp-cat-desktop-dark.jpg","Editorial homepage","Competition catalog","I wrote the Python verifier to reject quotes stitched together from unrelated text blocks. I audited 320 rows and fixed 40 link or copy issues.","Hamza Abdul-Tawwaab built the catalog. These screens show the product I tested. Try the citation examples in the QA lab."],
     ["Camp ISMAH","camp","./assets/verified-captures/camp-ismah-live-baseline-desktop.jpg","./assets/verified-captures/camp-ismah-desktop-light.jpg","Existing website","My redesign prototype","I developed an 11-page Astra prototype with illustrated care cards, a tuition estimator and a printable packing list.","The redesign is a concept. Drag the comparison slider to inspect the change in layout and typography."]
   ];
+  const annotations = [
+  [
+    "Bilingual identity",
+    "Look for the Arabic shadda ( ّ ) above the Latin y.",
+    "Check how much room the mark has beside the navigation."
+  ],
+  [
+    "Search placement",
+    "The wall doubles as a search surface.",
+    "Compare the contrast around the search field in daylight."
+  ],
+  [
+    "Care navigation",
+    "The courtyard sets the tone for a sensitive decision.",
+    "The homepage separates three needs so visitors can choose where to start."
+  ],
+  [
+    "Learning navigation",
+    "Follow the open menu to the learning options.",
+    "Compare how the lesson screen organizes the next step."
+  ],
+  [
+    "Reading across themes",
+    "Look at the hierarchy of the guide in warm light.",
+    "Follow the same hierarchy against indigo."
+  ],
+  [
+    "Citation integrity",
+    "This is the editorial surface. My contribution was verification.",
+    "Hamza built the catalog. I checked whether each quotation came from one continuous passage."
+  ],
+  [
+    "Concept redesign",
+    "Use the existing homepage as the reference.",
+    "Compare the illustrated cards and the order of information for families."
+  ]
+];
   function showStory(i) {
     const [name,id,left,right,a,b,mine,credit] = stories[i];
     $$("#cases button").forEach((el,n) => {
@@ -1315,6 +1352,7 @@ Ahmed Hamdoun`,
   // Interview walkthrough. Keep studies distinct from chronological evidence.
   const deck = document.createElement("dialog");
   deck.setAttribute("aria-labelledby","walk-title");
+  deck.className="portfolio-deck";
   deck.style.cssText="background:var(--bg);color:var(--ink);margin:auto;border:1px solid currentColor;border-radius:20px;width:min(960px,94vw);max-height:92dvh;padding:clamp(14px,3vw,32px);overflow:auto";
   deck.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
     <button class="lens-pill" data-prev>← Back</button><button class="lens-pill" data-next>Next →</button>
@@ -1325,13 +1363,23 @@ Ahmed Hamdoun`,
   function present(index) {
     slide = (index + stories.length) % stories.length;
     const [name,id,left,right,a,b,mine,credit] = stories[slide];
+    const [topic,...notes] = annotations[slide];
     deck.querySelector("article").innerHTML = `
-      <p style="margin:1em 0 .4em">Ahmed Hamdoun · ${slide+1} / ${stories.length}</p>
-      <h2 id="walk-title" style="font-size:clamp(24px,4vw,44px)">${name}</h2>
+      <p style="margin:1em 0 .4em"><strong>${topic}</strong> · ${slide+1} / ${stories.length}
+        <progress aria-label="Project" max="${stories.length}" value="${slide+1}"></progress></p>
+      <h2 id="walk-title" style="font-size:clamp(24px,4vw,44px)">${name}</h2><b class="byline">My contribution · Ahmed Hamdoun</b>
       <p style="font-size:1.12rem;line-height:1.55;margin-block:10px 18px">${mine}</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px">
-      ${[left,right].map((src,n)=>`<figure style="margin:0"><img src="${src}" alt="${[a,b][n]}" style="width:100%;height:30dvh;object-fit:contain;display:block;background:var(--bg-subtle);border-radius:12px"><figcaption style="padding-block:8px">${[a,b][n]}</figcaption></figure>`).join("")}</div>
-      <p style="line-height:1.55;margin-top:12px">${credit}</p>`;
+      ${[left,right].map((src,n)=>`<figure><button class="inspect" aria-expanded="false" aria-label="Inspect ${[a,b][n]}"><img src="${src}" alt="${[a,b][n]}" style="width:100%;height:30dvh;object-fit:contain;display:block;background:var(--bg-subtle);border-radius:12px"></button><figcaption><b>${[a,b][n]}</b> ${notes[n]}</figcaption></figure>`).join("")}</div>
+      <p class="credit"><b>${id==="camp"?"Project status":"Shared production"}</b> ${id==="camp"?"This is a prototype. The slider in the gallery compares it with the existing site.":credit}</p>`;
+    deck.querySelectorAll(".inspect").forEach(button => {
+      button.onclick = () => {
+        const expand = button.getAttribute("aria-expanded") !== "true";
+        deck.querySelectorAll(".inspect").forEach(item =>
+          item.setAttribute("aria-expanded", String(expand && item === button)));
+        button.scrollIntoView({block:"nearest",behavior:"instant"});
+      };
+    });
     deck.scrollTop = 0;
   }
   deck.querySelector("[data-close]").onclick = () => deck.close();
@@ -1340,7 +1388,7 @@ Ahmed Hamdoun`,
   deck.onkeydown = e => {
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
-      present(slide + (e.key === "ArrowRight" ? 1 : -1));
+      present(slide + (e.key === "ArrowRight" ? 1 : -1) * (deck.matches(":dir(rtl)") ? -1 : 1));
     }
   };
   const launch = document.createElement("button");
