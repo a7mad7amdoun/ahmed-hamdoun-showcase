@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=sync27" />
+  <link rel="stylesheet" href="./styles.css?v=commerce27" />
 </head>
 <body>
   <div class="noise-overlay" aria-hidden="true"></div>
@@ -290,7 +290,7 @@
             <h2 class="section-title">Inspect how the design &amp; verification decisions work.</h2>
           </div>
           <p class="section-subtitle">
-            Try the lighting comparison, resize a wordmark, test citation rules, explore care designs or investigate offline synchronization.
+            Try the lighting comparison, resize a wordmark, test citation rules, explore care designs, investigate offline synchronization or explore a storefront decision.
           </p>
         </div>
 
@@ -441,6 +441,39 @@
               <div class="sync-history" id="sync-history" aria-label="Recent simulated changes"></div>
             </div>
             <p class="lab-desc">Model based on TetouTalk’s IndexedDB outbox, accepted-change IDs and documented retry deduplication. This demonstrates the design, not a production integration test. <a href="?case=tetoutalk#process">View project evidence</a>.</p>
+          </article>
+          <article class="lab-panel commerce-lab" id="commerce-lab" aria-labelledby="commerce-lab-heading">
+            <div class="lab-head">
+              <h3 id="commerce-lab-heading" class="lab-title">The Wonder Bazzar: from variant to checkout</h3>
+              <span class="scope-pill is-study">Interactive architecture model</span>
+            </div>
+            <p class="lab-desc">Choose a sample garment variant and purchase route. See how the catalogue computes prices, resolves availability and distinguishes a real external checkout from a local cart. All inputs are illustrative, not live products, prices or stock.</p>
+            <div class="commerce-grid">
+              <div class="commerce-config">
+                <div class="commerce-selects">
+                  <label for="commerce-color">Sample colour<select id="commerce-color"><option value="ink">Ink</option><option value="paper">Paper</option></select></label>
+                  <label for="commerce-size">Sample size<select id="commerce-size"><option>M</option><option>2XL</option><option>3XL</option></select></label>
+                </div>
+                <label for="commerce-route">Purchase configuration<select id="commerce-route"><option value="etsy">Etsy listing · no native provider</option><option value="local">No Etsy listing · no native provider</option><option value="flag">Native provider flag present · stub</option></select></label>
+                <div class="commerce-meta">
+                  <span>Variant ID <strong id="commerce-id">sample-ink-m</strong></span>
+                  <span>Sample availability <strong id="commerce-availability">Available</strong></span>
+                </div>
+              </div>
+              <div class="commerce-result" aria-live="polite" aria-atomic="true">
+                <small>Illustrative catalogue price</small>
+                <strong id="commerce-price">$24.00</strong>
+                <span id="commerce-price-rule">$24 base + $0 size adjustment</span>
+                <div class="commerce-route-result">
+                  <small>Purchase panel preview</small>
+                  <strong id="commerce-cta">View on Etsy</strong>
+                  <p id="commerce-explanation">The external listing controls actual options, shipping and payment.</p>
+                </div>
+                <p id="commerce-checkout-status">Native checkout is not connected.</p>
+              </div>
+            </div>
+            <button class="seg-btn commerce-reset" type="button" id="commerce-reset">Reset scenario</button>
+            <p class="lab-desc">Source-backed model of the variant generator, provider abstraction and purchase panel; no order, payment or external navigation is performed. <a href="?case=wonder#process">View project evidence</a>.</p>
           </article>
         </div>
       </div>
@@ -678,6 +711,6 @@
 
   <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=sync27" defer></script>
+  <script src="./app.js?v=commerce27" defer></script>
 </body>
 </html>

@@ -1873,3 +1873,22 @@ body:has(.portfolio-deck[open]){overflow:hidden}
 .sync-history span{border:1px solid var(--line-strong);border-radius:999px;padding:.3rem .55rem}
 .sync-history span[data-state=accepted]{border-color:var(--accent)}
 @media(max-width:440px){.sync-flow{gap:.4rem}.sync-node{padding:.55rem .4rem}.sync-node span{font-size:.78rem}.sync-node small{font-size:.68rem}.sync-controls button{flex:1 1 44%}}
+
+/* Wonder Bazzar decision model: illustrative controls, no purchase action. */
+.commerce-lab{grid-column:1/-1;scroll-margin-top:110px}
+.commerce-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.commerce-config,.commerce-result{display:grid;align-content:start;gap:.9rem;border:1px solid var(--line-strong);border-radius:14px;padding:clamp(.8rem,2vw,1.3rem);min-width:0;background:var(--bg)}
+.commerce-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.commerce-config label{display:grid;gap:.4rem;font-size:.85rem;font-weight:650;color:var(--ink);min-width:0}
+.commerce-config select{width:100%;min-width:0;min-height:44px;padding:.5rem;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;font:inherit}
+.commerce-meta{display:grid;gap:.55rem;color:var(--ink-soft);font-size:.8rem}
+.commerce-meta span{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem}
+.commerce-meta strong{color:var(--ink);overflow-wrap:anywhere}
+.commerce-result small,.commerce-result>span{color:var(--ink-soft);font-size:.8rem}
+#commerce-price{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.commerce-route-result{border-block-start:1px solid var(--line-strong);padding-top:.8rem;display:grid;gap:.45rem}
+#commerce-cta{color:var(--ink);font-size:1.12rem}
+#commerce-explanation,#commerce-checkout-status{margin:0;font-size:.85rem;color:var(--ink);line-height:1.5}
+#commerce-checkout-status{padding:.65rem;border:1px solid var(--line-strong);border-inline-start:3px solid var(--accent);border-radius:7px}
+.commerce-reset{align-self:flex-start;min-height:44px}
+@media(max-width:650px){.commerce-grid{grid-template-columns:1fr}}
