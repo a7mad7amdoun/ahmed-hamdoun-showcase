@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=studio1" />
 </head>
 <body>
   <div class="noise-overlay" aria-hidden="true"></div>
@@ -81,7 +81,7 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow-row">
-            <span class="eyebrow-badge">Ahmed Hamdoun · Tetouan / Tangier, Morocco</span>
+            <span class="eyebrow-badge">Ahmed Hamdoun <span class="signature" lang="ar" dir="rtl">أحمد حمدون</span></span>
             <span id="hero-track-badge" class="track-badge">Showing: Full Portfolio</span>
           </div>
           <h1 id="hero-title" class="hero-title">
@@ -96,7 +96,7 @@
             <a class="hero-brief-link" href="./recruiter-brief.html">View recruiter brief ↗</a>
           </div>
           <div class="hero-lenses">
-            <span class="hero-lens-label">Hiring for a specific role?</span>
+            <span class="hero-lens-label">Choose a role to see relevant work</span>
             <div class="lens-pills" role="group" aria-label="Focus portfolio on a role">
               <button class="lens-pill is-active" type="button" data-hiring-track="all" aria-pressed="true">All work</button>
               <button class="lens-pill" type="button" data-hiring-track="design" aria-pressed="false">Frontend &amp; design</button>
@@ -110,13 +110,19 @@
         </div>
 
         <!-- Hero Dual-Device Interactive Stage -->
-        <aside class="hero-stage" aria-label="Interactive above-the-fold multi-project stage">
+        <aside class="hero-stage" aria-label="Project viewer">
+          <div class="studio-head">
+            <div><span class="studio-count" id="studio-count">01 / 06</span><h2 id="studio-title">Musayyir</h2></div>
+            <div class="studio-arrows"><button type="button" id="studio-prev" aria-label="Previous project">←</button><button type="button" id="studio-next" aria-label="Next project">→</button></div>
+          </div>
           <div class="stage-toolbar">
             <div class="segmented-control" role="group" aria-label="Select flagship preview">
               <button class="seg-btn is-active" type="button" data-hero-proj="musayyir">Musayyir</button>
               <button class="seg-btn" type="button" data-hero-proj="room">A Room to Pray</button>
               <button class="seg-btn" type="button" data-hero-proj="lit">Life Is Temporary</button>
               <button class="seg-btn" type="button" data-hero-proj="firstadhan">First Adhān</button>
+              <button class="seg-btn" type="button" data-hero-proj="wonder">Wonder Bazzar</button>
+              <button class="seg-btn" type="button" data-hero-proj="scholarcomp">ScholarComp</button>
             </div>
             <div class="segmented-control" role="group" aria-label="Select hero appearance (Arabic where captured)">
               <button class="seg-btn is-active" type="button" data-hero-mode="light">Light</button>
@@ -143,16 +149,21 @@
             </div>
           </div>
 
+          <div class="studio-tools">
+            <button id="hero-mobile-zoom" class="pill-btn" type="button">Inspect mobile ↗</button>
+          </div>
           <div class="stage-caption">
             <span id="hero-stage-note" aria-live="polite">Approved y + terracotta shadda mark · Bilingual EN/AR Light &amp; Dark system</span>
-            <button id="hero-zoom-btn" class="pill-btn" type="button">Inspect Fullscreen ↗</button>
+            <button id="hero-zoom-btn" class="pill-btn" type="button">Inspect desktop ↗</button>
           </div>
+          <div class="studio-note"><p id="studio-decision" aria-live="polite"></p><a id="studio-case" href="#proj-musayyir">Open case study ↓</a></div>
         </aside>
       </div>
     </section>
 
     <section class="container process" id="process" aria-labelledby="process-heading">
       <h2 id="process-heading" class="section-title">What I contributed</h2>
+      <p class="process-intro">Choose a project to see my decisions alongside the team’s work. Open either image for a closer look.</p>
       <div class="lens-pills" id="cases" role="group" aria-label="Project comparison"></div>
       <div id="story" aria-live="polite"></div>
     </section>
@@ -160,8 +171,8 @@
     <section class="proof-ledger" aria-label="Verified evidence metrics">
       <div class="container ledger-grid">
         <div class="ledger-item">
-          <div class="ledger-val">8 Domains</div>
-          <div class="ledger-label">Live shipped platforms, Next.js storefronts, offline SPAs &amp; conceptual redesigns</div>
+          <div class="ledger-val">8 projects</div>
+          <div class="ledger-label">Production collaborations, independent builds and design concepts</div>
         </div>
         <div class="ledger-item">
           <div class="ledger-val">EN / AR</div>
@@ -182,10 +193,10 @@
       <div class="container">
         <div class="selected-heading">
           <div>
-            <h2 id="selected-heading" class="section-title">Three ways I can help your team.</h2>
-            <p class="section-subtitle">Start with the relevant case, then open its interactive evidence.</p>
+            <h2 id="selected-heading" class="section-title">Selected work</h2>
+            <p class="section-subtitle">Explore a bilingual identity, a storefront and a citation audit.</p>
           </div>
-          <a class="secondary-btn" href="#works">All eight workbenches ↓</a>
+          <a class="secondary-btn" href="#works">Browse all projects ↓</a>
         </div>
         <div class="featured-grid">
           <a class="featured-case" data-featured-track="design" href="#proj-musayyir">
@@ -642,6 +653,6 @@
 
   <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=studio1" defer></script>
 </body>
 </html>
