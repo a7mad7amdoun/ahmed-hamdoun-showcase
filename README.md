@@ -1,5 +1,7 @@
 # Ahmed Hamdoun — Interactive Multi-State Portfolio & Executive Dossier
 
+Live public site: `https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/`  
+GitHub repository: `https://github.com/a7mad7amdoun/ahmed-hamdoun-showcase`  
 Live local showcase server: `http://127.0.0.1:4173/`
 
 ## What This Showcase Demonstrates

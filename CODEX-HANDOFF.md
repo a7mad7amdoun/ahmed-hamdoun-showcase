@@ -1,5 +1,6 @@
 # Codex Handoff — Ahmed Hamdoun Interactive Showcase
 
+> **Live public site:** `https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/`  
 > **GitHub repository:** `https://github.com/a7mad7amdoun/ahmed-hamdoun-showcase`  
 > **Live local preview:** `http://127.0.0.1:4173/`  
 > **Project folder:** `/Users/ilyas/Documents/ATNIGRAVITY-GEMINI/ahmed-hamdoun-showcase/`  
