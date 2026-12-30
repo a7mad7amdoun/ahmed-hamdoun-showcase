@@ -1402,6 +1402,18 @@ Ahmed Hamdoun`,
     "Compare the illustrated cards and the order of information for families."
   ]
 ];
+  // The relationship describes the artifacts, not an inferred handoff timeline.
+  const decisionEvidence = [
+    ["Identity → application", "A bilingual mark must remain readable at navigation scale. Compare the lockup with its captured placement, then test smaller widths.", "Captured mark and homepage · shared production"],
+    ["Concept → related interface", "Putting search inside an architectural scene connects function with atmosphere. Compare the studies for search visibility.", "Design study and production capture · not a dated handoff"],
+    ["Concept → related interface", "A sensitive service needs clear starting points without visual overload. Compare the courtyard atmosphere with the three-path entry.", "Study and homepage capture · distinct surfaces"],
+    ["Navigation study → learning surface", "An open menu can make lessons and teacher information discoverable. These screens address different steps of learning.", "Design study and captured learning interface · distinct routes"],
+    ["Light ↔ dark", "The reading hierarchy should survive a palette change. Compare the guide’s two recorded themes without treating one as a redesign.", "Two theme captures · shared production"],
+    ["Editorial surface → catalog", "Verification is separate from interface authorship. The quote lab illustrates why matching a continuous passage matters.", "Captured catalog and documented QA contribution"],
+    ["Collection → product", "Keep discovery in the storefront and route eligible products to their real Etsy listing. The local catalogue uses a provider abstraction; native checkout is not implemented.", "Catalogue and product captures · provider and checkout source inspected"],
+    ["Desktop ↔ mobile", "Offline practice is a normal path: progress lives in IndexedDB, with an outbox for synchronization and a separate teacher workspace.", "Responsive captures · project documentation inspected"],
+    ["Existing site ↔ prototype", "Make planning actionable with illustrated care information, a saved packing checklist and a tuition estimate leading to an inquiry—not a confirmed booking.", "Reference and concept captures · prototype scripts inspected"]
+  ];
   const caseKey = i => stories[i][0] === "First Adhān" ? "firstadhan" : stories[i][1];
   let selectedStory = 0;
   function showStory(i) {
@@ -1412,10 +1424,15 @@ Ahmed Hamdoun`,
       el.setAttribute("aria-pressed",String(i===n));
     });
     const slider = id === "camp";
+    const [relationship,decision,basis] = decisionEvidence[i];
+    const [topic,...notes] = annotations[i];
+    const images = [left,right].map((src,n)=>`<button type="button" aria-label="Enlarge ${[a,b][n]}" class="story-image"><img src="${src}" alt="${[a,b][n]}" loading="lazy"></button>`);
+    const captions = [a,b].map((label,n)=>`<figcaption class="story-caption"><strong>${label}</strong><span>${notes[n]}</span></figcaption>`);
     $("#story").innerHTML = `<div class="story-copy"><div><small>Ahmed Hamdoun · ${role}</small><h3>${name}</h3><p>${mine}</p></div><p><small>${context}</small>${credit}</p></div>
-      <div class="story-pair ${slider ? 'overlay-pair' : ''}">${[left,right].map((src,n)=>`<button type="button" aria-label="Enlarge ${[a,b][n]}" class="story-image"><img src="${src}" alt="${[a,b][n]}" loading="lazy"></button>`).join("")}</div>
-      <div class="story-labels"><span>${a}</span><span>${b}</span></div>
-      ${slider ? '<input type="range" min="0" max="100" value="50" aria-label="Show more of the redesign">' : ''}
+      <div class="story-relationship"><span>${relationship}</span><small>${topic}</small></div>
+      <div class="story-pair ${slider ? 'overlay-pair' : ''}">${slider ? images.join("") : images.map((image,n)=>`<figure class="story-figure">${image}${captions[n]}</figure>`).join("")}</div>
+      ${slider ? `<div class="story-labels"><span>${a}</span><span>${b}</span></div><input type="range" min="0" max="100" value="50" aria-label="Show more of the redesign"><div class="story-compare-notes">${[a,b].map((label,n)=>`<div class="story-caption"><strong>${label}</strong><span>${notes[n]}</span></div>`).join("")}</div>` : ''}
+      <div class="story-decision"><strong>Design decision</strong><p>${decision}</p><small>${basis}</small></div>
       <div class="story-actions"><a class="hero-brief-link" href="#proj-${id}">Explore ${name} ↓</a>
       ${id==="scholarcomp" || id==="musayyir" ? `<a class="hero-brief-link" href="#lab${id==="musayyir"?2:3}-heading">${id==="musayyir"?"Resize the mark":"Test a quotation"} ↓</a>`:""}
       <a class="pill-btn" href="?case=${caseKey(i)}#process">Project permalink ↗</a>
@@ -1426,7 +1443,7 @@ Ahmed Hamdoun`,
     $("#copy-story").onclick=async()=>{
       const url=new URL(location.href);
       url.search="";url.searchParams.set("case",caseKey(i));url.hash="process";
-      const value=[name+" — "+role,"Ahmed Hamdoun",mine,credit,url.href].join("\n\n");
+      const value=[name+" — "+role,"Ahmed Hamdoun",mine,credit,"Design decision: "+decision,"Evidence: "+basis,url.href].join("\n\n");
       try{
         await navigator.clipboard.writeText(value);
         $("#story-copy-status").textContent="Project summary copied";
@@ -1465,6 +1482,7 @@ Ahmed Hamdoun`,
     slide = (index + stories.length) % stories.length;
     const [name,id,left,right,a,b,mine,credit,role,context] = stories[slide];
     const [topic,...notes] = annotations[slide];
+    const [relationship,decision,basis] = decisionEvidence[slide];
     deck.querySelector("article").innerHTML = `
       <p style="margin:1em 0 .4em"><strong>${topic}</strong> · ${slide+1} / ${stories.length}
         <progress aria-label="Project" max="${stories.length}" value="${slide+1}"></progress></p>
@@ -1472,7 +1490,7 @@ Ahmed Hamdoun`,
       <p style="font-size:1.12rem;line-height:1.55;margin-block:10px 18px">${mine}</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px">
       ${[left,right].map((src,n)=>`<figure><button class="inspect" aria-expanded="false" aria-label="Inspect ${[a,b][n]}"><img src="${src}" alt="${[a,b][n]}" style="width:100%;height:30dvh;object-fit:contain;display:block;background:var(--bg-subtle);border-radius:12px"></button><figcaption><b>${[a,b][n]}</b> ${notes[n]}</figcaption></figure>`).join("")}</div>
-      <p class="credit"><b>${context}</b> ${id==="camp"?"This is a prototype. The slider in the gallery compares it with the existing site.":credit}</p>`;
+      <div class="story-decision"><strong>${relationship}</strong><p>${decision}</p><small>${basis}</small></div><p class="credit"><b>${context}</b> ${id==="camp"?"This is a prototype. The slider in the gallery compares it with the existing site.":credit}</p>`;
     deck.querySelectorAll(".inspect").forEach(button => {
       button.onclick = () => {
         const expand = button.getAttribute("aria-expanded") !== "true";

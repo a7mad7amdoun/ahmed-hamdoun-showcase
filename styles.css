@@ -1835,3 +1835,20 @@ body:has(.portfolio-deck[open]){overflow:hidden}
 @media(max-width:1050px){#cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){#cases{gap:.45rem}.case-choice{padding:.45rem;gap:.35rem;align-items:flex-start;flex-direction:column}.case-choice[aria-pressed=true]{padding:calc(.45rem - 1px)}.case-choice img{width:100%;height:54px;aspect-ratio:auto}.case-choice strong{font-size:.88rem}.case-choice small{font-size:.7rem}}
 @media(prefers-reduced-motion:no-preference){.case-choice{transition:background-color .2s,border-color .2s,box-shadow .2s}.case-choice:hover{box-shadow:var(--shadow-md)}}
+
+/* Evidence annotations: keep captions attached to the artifact on narrow screens. */
+.story-relationship{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin:.75rem 0;font-size:.85rem}
+.story-relationship span{color:var(--ink);font-weight:700;border:1px solid var(--line-strong);border-radius:999px;padding:.35rem .7rem}
+.story-relationship small{color:var(--ink-soft);font-weight:600}
+.story-figure{margin:0;min-width:0}
+.story-figure .story-image{display:block;width:100%}
+.story-figure .story-image img{display:block}
+.story-caption{display:grid;gap:.25rem;font-size:.85rem;line-height:1.5;padding:.65rem .1rem;color:var(--ink-soft)}
+.story-caption strong{color:var(--ink);font-weight:650}
+.story-pair:not(.overlay-pair) .story-image:after{display:none}
+.story-compare-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.story-decision{border:1px solid var(--line-strong);border-inline-start:3px solid var(--accent);border-radius:12px;padding:1rem 1.15rem;margin:.85rem 0 1.15rem;background:var(--surface);color:var(--ink)}
+.story-decision strong{font-size:.85rem;font-weight:700}
+.story-decision p{margin:.35rem 0 .55rem;font-size:.94rem;line-height:1.55;color:var(--ink)}
+.story-decision small{display:block;color:var(--ink-soft);font-size:.78rem;line-height:1.4}
+@media(max-width:650px){.story-pair:not(.overlay-pair){gap:.85rem}.story-compare-notes{grid-template-columns:1fr;gap:0}.story-decision{padding:.85rem}}
