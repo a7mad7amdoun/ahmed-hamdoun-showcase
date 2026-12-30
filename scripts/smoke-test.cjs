@@ -49,6 +49,10 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
             }
           }
         }
+        await page.locator("[data-hiring-track='ops']").click();
+        assert.equal(await page.locator(".featured-case").first().getAttribute("data-featured-track"), "ops");
+        assert.equal(await page.locator("[data-hiring-track='ops']").getAttribute("aria-pressed"), "true");
+        assert.equal(await page.locator("[data-track-btn='ops']").getAttribute("aria-pressed"), "true");
         await page.locator("[data-track-btn='ops']").click();
         assert.equal(new URL(page.url()).searchParams.get("track"), "ops");
         assert.equal(await page.locator("[data-track-btn='ops']").getAttribute("aria-pressed"), "true");
@@ -78,6 +82,7 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
         await page.keyboard.press("ArrowDown");
         await page.keyboard.press("Escape");
         assert.ok(!(await page.locator("#cmd-modal").isVisible()));
+        await page.locator("#outreach-tools summary").click();
         for (const selector of ["[data-room-preset]", "[data-mark-mode]", "[data-swatch]", "[data-qa-case]", "[data-lit-plate]", "[data-pitch-tab]"]) {
           for (const btn of await page.locator(selector).all()) {
             await btn.click();
@@ -87,6 +92,7 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
         for (const input of await page.locator("input[type=range]").all()) {
           await input.focus(); await page.keyboard.press("ArrowRight");
         }
+        assert.equal(await page.locator("#contact .contact-card a[href^='mailto:']").count(), 1);
         await page.locator(".faq-trigger").last().click();
         assert.equal(await page.locator(".faq-trigger").last().getAttribute("aria-expanded"), "true");
       }
