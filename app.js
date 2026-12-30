@@ -85,24 +85,24 @@
 
   const TRACK_COPY = {
     all: {
-      badge: "Showing: Full Portfolio (8 Domains)",
-      title: 'Interfaces shaped by <span class="accent-word">judgement</span>, shipped across light, dark &amp; RTL.',
-      lead: "I work alongside engineering leads and founders to turn rough ideas into calm, bilingual web products—originating signature brand marks, spatial search rooms, multi-theme storefronts, and automated citation verification scripts."
+      badge: "Full portfolio · 8 project domains",
+      title: 'Frontend design systems, <span class="accent-word">bilingual interfaces</span> &amp; product QA.',
+      lead: "I help small product teams ship responsive, multilingual interfaces and verify what they build. Explore my real work across brand systems, Next.js storefronts, Arabic RTL and Python citation QA."
     },
     design: {
       badge: "Lens: Product & Design Engineering",
-      title: 'Calm <span class="accent-word">design systems</span> built for light, dark &amp; Arabic RTL.',
-      lead: "Focusing on bilingual EN/AR token parity, spatial UI metaphors (aroomtopray.com), sensitive triage flows (lifeistemporary.com), and multi-viewport CSS architecture across desktop and 390px mobile."
+      title: 'Responsive <span class="accent-word">frontend &amp; design systems</span> for multilingual products.',
+      lead: "I build and review bilingual EN/AR interfaces, responsive layouts and light/dark design tokens. See my brand and UI contributions to Musayyir, A Room to Pray and Life Is Temporary."
     },
     ecom: {
       badge: "Lens: Brand, Next.js & E-Commerce",
-      title: 'Editorial <span class="accent-word">merchandising</span> without fake scarcity or template bloat.',
-      lead: "Highlighting Next.js 16 App Router + Tailwind v4 storefronts (The Wonder Bazzar), Shopify provider abstractions, Etsy product SEO with real SKU launches, and the 11-page Camp ISMAH Astra redesign."
+      title: 'Thoughtful <span class="accent-word">e-commerce frontend</span> &amp; brand systems.',
+      lead: "Explore The Wonder Bazzar, a co-founded Next.js storefront with an Etsy checkout handoff and Shopify-ready provider architecture, plus my WordPress Astra redesign work."
     },
     ops: {
       badge: "Lens: QA, Data Verification & Bilingual Ops",
-      title: 'Deterministic <span class="accent-word">verification</span> &amp; calm trilingual operations.',
-      lead: "Featuring ScholarComp's 320-row citation audit & Python contiguous-quote tooling (evidence-checker-fetch.py), DATE-EVIDENCE-RULING.md, TetouTalk's offline-first SPA, and ES/AR/EN support ops."
+      title: 'Reliable <span class="accent-word">product QA</span> &amp; multilingual operations.',
+      lead: "I verify data and UI behavior, document reproducible defects, and communicate across languages. Evidence includes the ScholarComp 320-row citation audit, Python verifier and 14 months of Spanish/Arabic support."
     }
   };
 
@@ -454,11 +454,11 @@
     {
       id: "scholarcomp",
       num: "07",
-      title: "ScholarComp — 1,311-Item QA Audit & Deterministic Python Verifier",
+      title: "ScholarComp — Citation QA & Deterministic Python Verifier",
       scopeLabel: "QA & Tooling Audit",
       scopeClass: "is-live",
       tracks: ["ops"],
-      summary: "Audited live ScholarComp competition records (<code>1,311 competitions · 806 with results</code>), caught narrow-window subtitle truncation, authored <code>evidence-checker-fetch.py</code>, and issued the 3-rule <code>DATE-EVIDENCE-RULING.md</code> policy.",
+      summary: "Audited 320 claim-bearing rows in the live ScholarComp catalog (<code>1,311 competitions · 806 with results</code>), caught narrow-window subtitle truncation, authored <code>evidence-checker-fetch.py</code>, and issued the 3-rule <code>DATE-EVIDENCE-RULING.md</code> policy.",
       attribution: "<strong>Attribution:</strong> Live platform &amp; catalog built by <strong>Hamza Abdul-Tawwaab</strong>; 320-row DMV verification, 305 contiguous quote checks, <code>evidence-checker-fetch.py</code> &amp; <code>DATE-EVIDENCE-RULING.md</code> authored by Ahmed.",
       bullets: [
         "<strong>Deterministic Contiguous Verifier (<code>evidence-checker-fetch.py</code>):</strong> Strips HTML comments <em>before</em> tags, injects <code>\\x00</code> block boundaries so adjacent tags cannot fake quotes, splits PDF pages, and caps cache at 120MB with <code>%EOF</code> checks.",
@@ -645,23 +645,17 @@ assert quote.lower() in normalized_contiguous_block  # no cross-node false pass`
   };
 
   const OUTREACH_TEMPLATES = {
-    email: `Subject: Product Design Engineer & Bilingual Systems (Light / Dark / RTL + Next.js) — Ahmed Hamdoun
+    email: `Subject: [Role] — Ahmed Hamdoun | [Relevant project]
 
 Hi [Name],
 
-I'm a Product Design Engineer based in Tetouan, Morocco (UTC+1 — full UK/EU overlap and 4-6h daily US East overlap).
+I’m Ahmed, an associate developer and bilingual design practitioner based in Tetouan, Morocco. I’m interested in [specific role or team] because [one genuine reason].
 
-Rather than sending a generic CV, I built an interactive multi-state workbench documenting every live domain I helped shape across Desktop (1440px), Mobile (390px), Light Mode, Dark Mode, and Arabic RTL:
-• musayyir.com — Brand mark owner (y + terracotta shadda) & initial bilingual EN/AR implementation.
-• aroomtopray.com — Conceived the spatial wall search room & daylight/night sanctuary concept.
-• The Wonder Bazzar — Co-founded Next.js 16 + Tailwind v4 storefront with Shopify provider abstraction.
-• ScholarComp QA — Audited 320 claim rows, wrote evidence-checker-fetch.py & DATE-EVIDENCE-RULING.md.
+[Replace this line with a specific example from the relevant case study and explain how it relates to the job.]
 
-Shared production work: Hamza Abdul-Tawwaab is credited for engineering and catalog systems.
+Could we arrange a brief conversation about the role? I’d be glad to walk through the evidence and distinguish my contribution from the shared production work.
 
-Would love to walk through any single system or send a 75-second Loom tailored to your open frontend/design-engineering role.
-
-Best regards,
+Best,
 Ahmed Hamdoun`,
     loom: `[0:00–0:12] HOOK — "Hi [Name], I'm Ahmed from Tetouan (UTC+1). Instead of reading a resume, let me toggle two live systems I worked on."
 [0:12–0:32] VISUAL PROOF — Open Musayyir EN -> Dark -> Arabic RTL switch, then A Room to Pray Light -> Dark sanctuary cove glow on both 1440px desktop and 390px mobile.
@@ -792,7 +786,17 @@ Ahmed Hamdoun`,
     $("#hero-title").innerHTML = info.title;
     $("#hero-lead").textContent = info.lead;
 
-    $$("[data-track-btn]").forEach(btn => btn.classList.toggle("is-active", btn.dataset.trackBtn === currentTrack));
+    $$("[data-track-btn], [data-hiring-track]").forEach(btn => {
+      const selected = (btn.dataset.trackBtn || btn.dataset.hiringTrack) === currentTrack;
+      btn.classList.toggle("is-active", selected);
+      btn.setAttribute("aria-pressed", String(selected));
+    });
+    const featured = $(".featured-grid");
+    const order = ["design", "ecom", "ops"];
+    const cases = $$(".featured-case", featured);
+    cases.sort((a, b) => Number(b.dataset.featuredTrack === currentTrack) - Number(a.dataset.featuredTrack === currentTrack)
+      || order.indexOf(a.dataset.featuredTrack) - order.indexOf(b.dataset.featuredTrack));
+    cases.forEach(card => featured.append(card));
 
     const mount = $("#projects-mount");
     const cards = $$(".project-card", mount);
@@ -817,21 +821,24 @@ Ahmed Hamdoun`,
       window.history.replaceState({}, "", url.toString());
     }
   }
-  $$("[data-track-btn]").forEach(b => b.addEventListener("click", () => applyTrack(b.dataset.trackBtn, true)));
+  $$("[data-track-btn], [data-hiring-track]").forEach(b => b.addEventListener("click", () => applyTrack(b.dataset.trackBtn || b.dataset.hiringTrack, true)));
 
   /* ---------- 5. Render All 8 Project Workbenches ---------- */
   const projStates = {};
   function renderProjectMedia(p) {
     const st = projStates[p.id];
     const route = p.routes[st.routeIdx] || p.routes[0];
-    const hasLight = Boolean(route.modes.light);
-    const hasDark = Boolean(route.modes.dark);
-    const hasAr = Boolean(route.modes.ar);
-    if (!Object.hasOwn(route.modes, st.mode)) st.mode = hasLight ? "light" : hasDark ? "dark" : Object.keys(route.modes)[0];
+    const modes = Object.keys(route.modes).filter((key, i, keys) =>
+      !keys.slice(0, i).some(other => route.modes[other].desktop === route.modes[key].desktop
+        && route.modes[other].mobile === route.modes[key].mobile));
+    if (!modes.includes(st.mode)) st.mode = modes.includes("light") ? "light" : modes[0];
     const pair = resolveModeObj(route, st.mode);
-    const desktopMode = p.id === "lit" && st.mode === "ar" ? "English About study" : st.mode;
+    const one = modes.length === 1;
+    const shared = device => modes.some(key => key !== st.mode && route.modes[key][device] === pair[device]);
+    const appearance = one ? "recorded appearance" : st.mode;
+    const desktopMode = p.id === "lit" && st.mode === "ar" ? "English About study" : shared("desktop") ? "shared study across selections" : appearance;
     const mobileMode = p.id === "lit" && route.label.includes("Remembrance") ? "related mobile study (not a matching card capture)" :
-      p.id === "lit" && route.label.includes("Care Courtyard") ? "mobile courtyard study (shared across themes)" : st.mode;
+      shared("mobile") ? "shared mobile study across selections" : appearance;
     const captureLabel = st.viewport === "desktop" ? desktopMode : st.viewport === "mobile" ? mobileMode : `${desktopMode} desktop / ${mobileMode} mobile`;
 
     let frameHtml = "";
@@ -873,11 +880,7 @@ Ahmed Hamdoun`,
         </div>`;
     }
 
-    const modeButtons = [
-      hasLight ? `<button class="seg-btn ${st.mode === "light" ? "is-active" : ""}" type="button" data-proj-mode="light">Light</button>` : "",
-      hasDark ? `<button class="seg-btn ${st.mode === "dark" ? "is-active" : ""}" type="button" data-proj-mode="dark">Dark</button>` : "",
-      hasAr ? `<button class="seg-btn ${st.mode === "ar" ? "is-active" : ""}" type="button" data-proj-mode="ar" lang="ar" dir="rtl">العربية</button>` : ""
-    ].join("");
+    const modeButtons = modes.map(key => `<button class="seg-btn ${st.mode === key ? "is-active" : ""}" type="button" data-proj-mode="${key}"${key === "ar" ? ' lang="ar" dir="rtl"' : ""}>${one ? "Recorded appearance" : key === "ar" ? "العربية" : key === "light" ? "Light" : "Dark"}</button>`).join("");
 
     const routeButtons = p.routes.map((r, i) =>
       `<button class="route-btn ${i === st.routeIdx ? "is-active" : ""}" type="button" data-proj-route="${i}">${r.label}</button>`
@@ -1139,7 +1142,14 @@ Ahmed Hamdoun`,
     if (currentTrack !== "all") url.searchParams.set("track", currentTrack);
     const share = url.protocol === "https:" && !["localhost", "127.0.0.1"].includes(url.hostname)
       ? url.href : "[verified public portfolio URL]";
-    return OUTREACH_TEMPLATES[tab] + "\n\nPortfolio: " + share;
+    const examples = {
+      all: "My work spans the original bilingual Musayyir website, a co-founded Next.js storefront, and Python citation QA.",
+      design: "I built the initial Musayyir bilingual site and brand mark, and diagnosed a mobile logo regression. Production evolved with Hamza Abdul-Tawwaab.",
+      ecom: "As co-founder of The Wonder Bazzar, I implemented the Next.js storefront and commerce-provider abstraction alongside two partners.",
+      ops: "For ScholarComp, I audited 320 claim-bearing rows and wrote a Python citation verifier for the platform built by Hamza Abdul-Tawwaab."
+    };
+    const message = tab === "email" ? OUTREACH_TEMPLATES.email.replace("[Replace this line with a specific example from the relevant case study and explain how it relates to the job.]", examples[currentTrack] + " [Connect this to the job.]") : OUTREACH_TEMPLATES[tab];
+    return message + "\n\nPortfolio: " + share;
   }
   function renderPitch(tab) {
     activePitch = tab;
