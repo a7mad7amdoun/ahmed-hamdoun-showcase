@@ -63,3 +63,7 @@ The homepage role selector updates the recruiter brief URL. Open `recruiter-brie
 ## Evidence annotations
 
 The project gallery and interview walkthrough now identify the relationship between paired artifacts, with attached image captions and a concise design decision. Related studies and theme variants are not chronological handoffs. Camp ISMAH remains a concept; the packing and tuition flow were checked in its prototype scripts. Wonder Bazzar uses a local catalogue and eligible Etsy links, not implemented native checkout. TetouTalk offline and teacher workflows were checked against its project documentation. Keep private evidence and archive locations out of public pages.
+
+## Offline synchronization model
+
+The TetouTalk case links to a fifth decision lab that demonstrates offline practice, a queued delta, lost server acknowledgement and retry deduplication using synthetic in-memory state. No credentials, real storage, live API or production data are used. The model is based on the inspected IndexedDB/outbox synchronization design and documentation; it is not a production integration test. All six browser widths exercise the loss, retry, subsequent change and reset.
