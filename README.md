@@ -51,3 +51,7 @@ The project address is https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/ . 
 Run python3 scripts/prepare-pages.py --check from a full checkout. To stage public files, use python3 scripts/prepare-pages.py --output /tmp/showcase-review with a fresh output directory. Serve the staged files on port 4173 and run node scripts/smoke-test.cjs with Playwright and Chromium installed. The workflow runs these checks on pull requests.
 
 Keep local archives and job-search notes private. The staging script excludes them, but files already tracked in a public repository remain publicly accessible. Check the published site separately after merging.
+
+## Interview walkthrough
+
+Select a project in [What I contributed](./index.html#process) and choose **Present my work**. Use the arrow keys or Back and Next to move through seven stories. Escape returns to the gallery.
