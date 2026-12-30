@@ -87,22 +87,18 @@
     all: {
       badge: "Full portfolio · 8 project domains",
       title: 'I build websites in <span class="accent-word">English and Arabic.</span>',
-      lead: "I’m Ahmed Hamdoun, an associate developer in Morocco. I designed the Musayyir mark and built its first bilingual site. I also build Next.js storefronts and write Python tools to check citations."
     },
     design: {
-      badge: "Lens: Product & Design Engineering",
+      badge: "Frontend · Bilingual interfaces",
       title: 'Responsive <span class="accent-word">frontend &amp; design systems</span> for multilingual products.',
-      lead: "I build and review bilingual EN/AR interfaces, responsive layouts and light/dark design tokens. See my brand and UI contributions to Musayyir, A Room to Pray and Life Is Temporary."
     },
     ecom: {
-      badge: "Lens: Brand, Next.js & E-Commerce",
+      badge: "E-commerce · Next.js",
       title: 'Thoughtful <span class="accent-word">e-commerce frontend</span> &amp; brand systems.',
-      lead: "Explore The Wonder Bazzar, a co-founded Next.js storefront with an Etsy checkout handoff and Shopify-ready provider architecture, plus my WordPress Astra redesign work."
     },
     ops: {
-      badge: "Lens: QA, Data Verification & Bilingual Ops",
+      badge: "Quality assurance · Python",
       title: 'Reliable <span class="accent-word">product QA</span> &amp; multilingual operations.',
-      lead: "I verify data and UI behavior, document reproducible defects, and communicate across languages. Evidence includes the ScholarComp 320-row citation audit, Python verifier and 14 months of Spanish/Arabic support."
     }
   };
 
@@ -784,7 +780,23 @@ Ahmed Hamdoun`,
     const info = TRACK_COPY[currentTrack];
     $("#hero-track-badge").textContent = info.badge;
     $("#hero-title").innerHTML = info.title;
-    $("#hero-lead").textContent = info.lead;
+    const [lead, action, target, chapter] = {
+      all: ["I designed the Musayyir wordmark and built its first bilingual site. When the logo shrank on mobile, I traced the sizing bug. I also write Python tools to check citations.", "Compare my work ↓", "#process", 1],
+      design: ["I paired an Arabic shadda with the Latin y in Musayyir’s mark. Try shrinking the wordmark to 112 pixels and see how the two scripts read together.", "Resize the wordmark ↓", "#lab2-heading", 2],
+      ecom: ["I co-founded The Wonder Bazzar with two partners. Explore the Next.js storefront and see where customers move from browsing products to checking out on Etsy.", "Explore the storefront ↓", "#proj-wonder", 6],
+      ops: ["I audited 320 rows for ScholarComp. My Python verifier catches quotes assembled from unrelated passages. Try the examples to see why a match can fail.", "Test a quotation ↓", "#lab3-heading", 7]
+    }[currentTrack];
+    $("#hero-lead").textContent = lead;
+    const primary = $(".hero-cta-row .primary-btn");
+    primary.textContent = action;
+    primary.href = target;
+    const slides = $("#role-deck") || document.createElement("a");
+    slides.id = "role-deck";
+    slides.className = "hero-brief-link";
+    slides.href = "./pitch-deck.html#slide-" + chapter;
+    slides.textContent = currentTrack === "all" ? "View slide deck ↗" : "Open related slides ↗";
+    if (!slides.isConnected) $(".hero-cta-row").append(slides);
+    for (const heading of document.querySelectorAll(".lab-title")) heading.style.scrollMarginTop = "8rem";
 
     $$("[data-track-btn], [data-hiring-track]").forEach(btn => {
       const selected = (btn.dataset.trackBtn || btn.dataset.hiringTrack) === currentTrack;

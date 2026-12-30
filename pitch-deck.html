@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ahmed Hamdoun — Executive Design &amp; Engineering Showcase Deck</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314171c'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23be4a26'/%3E%3Ctext x='30' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23f6f2ea'%3EAH%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,24 +79,43 @@
     .metric-box { padding: 14px 16px; border-radius: 12px; background: #ede7da; border: 1px solid rgba(20,23,28,0.12); }
     .metric-val { font-family: "Cormorant Garamond", serif; font-size: 32px; font-weight: 700; line-height: 1.05; }
     .metric-lbl { font-size: 13px; color: #434a54; margin-top: 4px; }
+  
+    .slide a{color:inherit;text-underline-offset:4px}
+    @media print{.deck-nav{display:none}}
+    @media screen{
+      .deck-nav{position:sticky;top:0;z-index:5;background:#101827;color:white;display:flex;align-items:center;gap:6px;overflow:auto;padding:8px 3vw}
+      .deck-nav a{color:inherit;text-decoration:none;white-space:nowrap;padding:13px;border-radius:10px}
+      .deck-nav a:is(:hover,:focus-visible){background:#d6ecff;color:#101827}
+      .slide{width:min(100%,1440px);height:auto;min-height:80vh;margin:auto;scroll-margin-top:76px;overflow-wrap:anywhere}
+      .slide *{min-width:0;max-width:100%}
+      .slide.is-dark .accent,.slide.is-dark .kicker{color:#ff9977}
+    }
+    @media screen and (max-width:1050px){
+      .slide{padding:clamp(16px,4vw,40px);gap:22px;overflow:visible}
+      .slide .grid-2,.slide .grid-shots,.slide .metric-strip,.slide [style*="grid-template-columns"]{grid-template-columns:1fr!important;gap:18px}
+      .slide-top,.slide-foot,.duo-row{flex-wrap:wrap;gap:14px}
+      .slide h1,.slide h2{font-size:clamp(32px,7vw,56px)}
+      .slide p{font-size:17px!important}
+    }
   </style>
 </head>
 <body>
+<nav class="deck-nav" aria-label="Presentation chapters"><a href="./index.html">← Portfolio</a><a href="#slide-1">Intro</a><a href="#slide-2">Musayyir</a><a href="#slide-3">Prayer</a><a href="#slide-4">Care</a><a href="#slide-5">Learning</a><a href="#slide-6">Store</a><a href="#slide-7">QA</a><a href="#slide-8">Contact</a><a href="./recruiter-brief.html">Résumé</a></nav>
 
   <!-- Slide 1: Cover -->
-  <section class="slide">
+  <section class="slide" id="slide-1">
     <div class="slide-top">
       <span class="kicker">AHMED HAMDOUN · PORTFOLIO DOSSIER</span>
       <span>Tetouan / Tangier, Morocco (UTC+1) · Slide 01 / 08</span>
     </div>
     <div class="grid-2">
       <div>
-        <h1>Product Design <span class="accent">Engineer</span> &amp; Bilingual Systems Architect.</h1>
+        <h1>I build interfaces in <span class="accent">English and Arabic.</span></h1>
         <p style="margin-top:18px;font-size:20px;">
-          Turning rough founders' ideas into shipped, calm digital systems—across Light &amp; Dark themes, Arabic RTL / English / French / Spanish, Next.js storefronts, and Python citation verification.
+          I designed Musayyir’s mark, built its first bilingual website and traced a mobile sizing bug. For ScholarComp, I wrote Python checks to catch unsupported quotations.
         </p>
         <div class="metric-strip" style="grid-template-columns:repeat(2,1fr);margin-top:26px;">
-          <div class="metric-box"><div class="metric-val">8 Domains</div><div class="metric-lbl">Live products, SPAs &amp; stores verified on Desktop + Mobile</div></div>
+          <div class="metric-box"><div class="metric-val">8 Domains</div><div class="metric-lbl">Products, learning tools and design studies</div></div>
           <div class="metric-box"><div class="metric-val">320 Rows</div><div class="metric-lbl">DMV citations audited + Python quote verifier authored</div></div>
         </div>
       </div>
@@ -116,13 +136,13 @@
   </section>
 
   <!-- Slide 2: Musayyir -->
-  <section class="slide is-dark">
+  <section class="slide is-dark" id="slide-2">
     <div class="slide-top">
       <span class="kicker">01 · MUSAYYIR.COM (US NONPROFITS &amp; MASAJID)</span>
       <span>Brand Ownership · EN / AR RTL · Light &amp; Dark · Slide 02 / 08</span>
     </div>
     <div>
-      <h2>Approved Mark, Bilingual <span class="accent">RTL Parity</span> &amp; Nonprofit Storytelling.</h2>
+      <h2>Musayyir • A bilingual mark at mobile scale</h2>
       <ul class="bullets">
         <li>Owns the <strong>y + terracotta shadda</strong> logo mark (#BE4A26 / #D26240) stress-tested from 3,280px down to 112px mobile pills; credited on musayyir.com/about.</li>
         <li>Built the initial bilingual EN/AR light/dark site, protected mobile mark sizing against regressions, and shaped Al-Maun &amp; Friday Groceries workflows.</li>
@@ -140,13 +160,13 @@
   </section>
 
   <!-- Slide 3: A Room to Pray -->
-  <section class="slide">
+  <section class="slide" id="slide-3">
     <div class="slide-top">
       <span class="kicker">02 · AROOMTOPRAY.COM (SPATIAL DIRECTORY ARCHITECTURE)</span>
       <span>Conceived Concept · Daylight vs Night Sanctuary · Slide 03 / 08</span>
     </div>
     <div>
-      <h2>"The room was my idea": Search Integrated Into <span class="accent">Sacred Architecture</span>.</h2>
+      <h2>A Room to Pray • Search built into the wall</h2>
       <p style="margin-top:8px;">Placed search directly on the sunlit wall facing terminal views (Supanut Arunoprayote, CC BY 4.0); dual Daylight (#f7f5f0) &amp; Night Sanctuary (#0c1523) themes scaled across 77 universities &amp; 32 hospitals in EN/FR/AR/ES.</p>
       <div class="grid-shots">
         <div class="shot-card tall"><img src="./assets/verified-captures/room-home-desktop-light.jpg" alt="Room Daylight" /><div class="shot-cap">Daylight Wall Search (aroomtopray.com)</div></div>
@@ -161,13 +181,13 @@
   </section>
 
   <!-- Slide 4: Life Is Temporary -->
-  <section class="slide is-dark">
+  <section class="slide is-dark" id="slide-4">
     <div class="slide-top">
       <span class="kicker">03 · LIFEISTEMPORARY.COM + CODEX CARE &amp; REMEMBRANCE</span>
       <span>Emotional Triage · Light/Dark/AR · US State Guides · Slide 04 / 08</span>
     </div>
     <div>
-      <h2>Quiet Etching Paper &amp; Sepia <span class="accent">Triage</span> Under Bereavement.</h2>
+      <h2>Life Is Temporary • Three paths through grief</h2>
       <p style="margin-top:8px;">Staged Hamza Abdul-Tawwaab's oak emblem above three clear pathways, directed the Nov 12 Care &amp; Support courtyard (Light/Dark/Mobile), 4 Remembrance card identities, and California/50-state licensing continuity.</p>
       <div class="grid-shots">
         <div class="shot-card tall"><img src="./assets/verified-captures/lit-home-desktop-light.jpg" alt="Life Is Temporary Light" /><div class="shot-cap">Archival Paper Light · Three-Path Triage</div></div>
@@ -182,13 +202,13 @@
   </section>
 
   <!-- Slide 5: Inheriting Islam House of Apps -->
-  <section class="slide">
+  <section class="slide" id="slide-5">
     <div class="slide-top">
       <span class="kicker">04 · INHERITINGISLAM.COM · INHERITINGQURAN.COM · FIRSTADHAN.COM</span>
       <span>Lamplight &amp; Indigo Night · Open Nav · Slide 05 / 08</span>
     </div>
     <div>
-      <h2>Unified Four-App Sanctuary: <span class="accent">Lamplight Forest</span> &amp; Dawn Arch.</h2>
+      <h2>Learning and newborn care • Two visual systems</h2>
       <p style="margin-top:8px;">Designed early Cormorant Garamond visual architecture, scroll-driven parchment depth, open 3-column Qur'an navigation, Podcast conversation room settings, and First Adhān's 7th-day calculator + Indigo Night sky.</p>
       <div class="grid-shots">
         <div class="shot-card tall"><img src="./assets/verified-captures/ii-home-desktop-dark.jpg" alt="Inheriting Islam Lamplight" /><div class="shot-cap">inheritingislam.com · Lamplight Nocturne</div></div>
@@ -203,13 +223,13 @@
   </section>
 
   <!-- Slide 6: Owned Ventures - Wonder Bazzar & TetouTalk -->
-  <section class="slide is-dark">
+  <section class="slide is-dark" id="slide-6">
     <div class="slide-top">
       <span class="kicker">05 &amp; 06 · THE WONDER BAZZAR &amp; TETOUTALK</span>
       <span>Co-Founded E-Commerce &amp; Solo-Built SPA · Slide 06 / 08</span>
     </div>
     <div>
-      <h2>Next.js 16 <span class="accent">Storefront</span> &amp; Local-First Darija Learning App.</h2>
+      <h2>Shopping online and learning Darija offline</h2>
       <div class="grid-shots">
         <div class="shot-card tall"><img src="./assets/verified-captures/wonder-home-desktop-light.jpg" alt="Wonder Bazzar Home" /><div class="shot-cap">Wonder Bazzar · Next.js 16 + Tailwind v4</div></div>
         <div class="shot-card tall"><img src="./assets/verified-captures/wonder-product-desktop-light.jpg" alt="Wonder Bazzar SKU" /><div class="shot-cap">10 SKUs · $21.99 Etsy Integration · 12 Early Sales</div></div>
@@ -227,13 +247,13 @@
   </section>
 
   <!-- Slide 7: ScholarComp QA + Camp ISMAH -->
-  <section class="slide">
+  <section class="slide" id="slide-7">
     <div class="slide-top">
       <span class="kicker">07 &amp; 08 · SCHOLARCOMP QA AUDIT &amp; CAMP ISMAH REDESIGN</span>
       <span>Python Verifier · 320 DMV Rows · WordPress Astra · Slide 07 / 08</span>
     </div>
     <div>
-      <h2>Deterministic <span class="accent">Verification</span> &amp; 11-Page Camp Astra Redesign.</h2>
+      <h2>Checking citations and redesigning a camp website</h2>
       <div class="grid-shots">
         <div class="shot-card tall"><img src="./assets/verified-captures/scholarcomp-cat-desktop-dark.jpg" alt="ScholarComp Catalog" /><div class="shot-cap">ScholarComp · 1,311 Catalog Audit (Hamza Build)</div></div>
         <div class="shot-card tall"><img src="./assets/verified-captures/camp-ismah-desktop-light.jpg" alt="Camp ISMAH Light" /><div class="shot-cap">Camp ISMAH Astra · Botanical Daylight Redesign</div></div>
@@ -251,19 +271,19 @@
   </section>
 
   <!-- Slide 8: Operations & Contact -->
-  <section class="slide is-dark">
+  <section class="slide is-dark" id="slide-8">
     <div class="slide-top">
       <span class="kicker">COLLABORATION · MULTILINGUAL OPS · ENGAGEMENT</span>
       <span>ES / AR / EN · UTC+1 Remote Readiness · Slide 08 / 08</span>
     </div>
     <div class="grid-2">
       <div>
-        <h2>Ready for <span class="accent">High-Trust</span> Remote Teams.</h2>
+        <h2>Let’s discuss your frontend or QA role</h2>
         <ul class="bullets" style="margin-top:20px;">
           <li><strong>Design Engineering:</strong> Dual-theme tokens (Light/Dark), bilingual RTL/LTR typography, Next.js 16 / Astro / Tailwind v4, responsive Mobile QA.</li>
-          <li><strong>QA &amp; Data Integrity:</strong> Deterministic Python verification scripts, citation audits, strict zero-hallucination documentation.</li>
-          <li><strong>Trilingual Operations:</strong> Native Arabic, Working Spanish (<code style="font-family:\'JetBrains Mono\',monospace;font-size:0.88em;">HMN Call Center Tangier</code> billing &amp; support), English (<code style="font-family:\'JetBrains Mono\',monospace;font-size:0.88em;">IELTS Speaking 7.0 B2+</code>).</li>
-          <li><strong>Schedule:</strong> Full overlap with UK/EU hours + 09:00–13:30 US East morning synchronous availability.</li>
+          <li><strong>QA &amp; Data Integrity:</strong> Deterministic Python verification scripts, citation audits, documented source checks.</li>
+          <li><strong>Languages</strong> · Native Arabic, English IELTS Speaking 7.0 (~B2+), French ~B1 and Spanish ~A2+. I supported callers in Spanish and Arabic for 14 months at HMN in Tangier.</li>
+          <li><strong>Location</strong> · Tetouan / Tangier, Morocco (UTC+1). Contact me to discuss overlap with your team.</li>
         </ul>
       </div>
       <div style="background:#161e2b;border:1px solid rgba(243,239,230,0.16);border-radius:18px;padding:34px;display:grid;gap:18px;">
@@ -271,9 +291,9 @@
         <div style="font-size:20px;font-weight:700;">Ahmed Hamdoun</div>
         <div style="font-size:16px;color:#c5cbd4;">Tetouan / Tangier, Morocco (UTC+1)</div>
         <div style="border-top:1px solid rgba(243,239,230,0.12);padding-top:14px;font-family:'JetBrains Mono',monospace;font-size:14px;display:grid;gap:8px;color:#e06b46;">
-          <div>Email: aissatiahmed2@gmail.com</div>
-          <div>Phone: +212 625 787 219</div>
-          <div>LinkedIn: linkedin.com/in/ahmed-hamdoun-28835a249</div>
+          <div><a href="mailto:aissatiahmed2@gmail.com">aissatiahmed2@gmail.com</a></div>
+          <a href="./recruiter-brief.html">Open printable recruiter brief ↗</a>
+          <div><a href="https://www.linkedin.com/in/ahmed-hamdoun-28835a249">LinkedIn ↗</a></div>
           <div>GitHub: github.com/a7mad7amdoun</div>
           <div>Store: a7mad7amdoun.github.io/the-wonder-bazzar/</div>
           <div>SPA: a7mad7amdoun.github.io/darija-tetouan/</div>
