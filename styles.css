@@ -1731,3 +1731,24 @@ body > :is(main, footer) { position: relative; }
 #story input{display:block;width:100%;accent-color:var(--accent);margin:0 0 1rem}
 html.is-brief-mode :is(.decision-list,.tag-cloud,.proof-ledger){display:none}
 @media(max-width:650px){.story-copy{grid-template-columns:1fr;gap:0}.story-copy p{margin:.4rem 0 1rem}.story-pair:not(.overlay-pair){grid-template-columns:1fr;gap:.6rem}.story-pair:not(.overlay-pair) button:after{content:attr(aria-label);display:block;font-size:.78rem;padding:.45rem;color:#0f172a}.story-pair:not(.overlay-pair)+.story-labels{display:none}#story>a{display:inline-block;margin-top:.6rem}}
+
+/* Interview presentation */
+body:has(.portfolio-deck[open]){overflow:hidden}
+.portfolio-deck{overscroll-behavior:contain;box-shadow:var(--shadow-lg);text-align:start;overflow-wrap:anywhere}
+.portfolio-deck::backdrop{background:rgb(4 9 19 / .82)}
+.portfolio-deck>div{position:sticky;top:0;background:var(--bg);z-index:2;padding-block:6px}
+.portfolio-deck button{min-height:44px}
+.portfolio-deck button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.portfolio-deck progress{width:100%;height:6px;display:block;margin-block:10px;accent-color:var(--ink)}
+.portfolio-deck .byline,.portfolio-deck figcaption b,.portfolio-deck .credit b{display:block;color:var(--ink);margin-block:.5rem .25rem;font-size:.96rem}
+.portfolio-deck figure{min-width:0;margin:0}
+.portfolio-deck .inspect{display:block;width:100%;padding:0;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface-2);cursor:zoom-in;position:relative;scroll-margin-block-start:72px}
+.portfolio-deck .inspect::after{content:"+";position:absolute;inset-inline-end:8px;bottom:8px;color:var(--bg);background:var(--ink);border-radius:50%;width:30px;line-height:30px;font-size:21px}
+.portfolio-deck .inspect[aria-expanded=true]{cursor:zoom-out}
+.portfolio-deck .inspect[aria-expanded=true]::after{content:"−"}
+.portfolio-deck figure:has([aria-expanded=true]){grid-column:1/-1}
+.portfolio-deck .inspect[aria-expanded=true] img{height:auto!important}
+.portfolio-deck figcaption,.portfolio-deck .credit{line-height:1.55;color:var(--ink-soft)}
+.portfolio-deck .credit{border-inline-start:3px solid var(--accent);padding-inline-start:1rem;margin-block-start:1.2rem}
+@media(max-width:480px){.portfolio-deck .lens-pill{padding:6px 9px;font-size:14px}.portfolio-deck .inspect img{height:auto!important}}
+@media(prefers-reduced-motion:no-preference){.portfolio-deck[open] figure{animation:plate-in .24s ease-out}@keyframes plate-in{from{opacity:.4;transform:translateY(5px)}}}
