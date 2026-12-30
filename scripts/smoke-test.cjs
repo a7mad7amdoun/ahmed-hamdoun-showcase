@@ -46,15 +46,17 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
       await page.locator("#hero-mobile-zoom").click();
       await page.keyboard.press("Escape");
       const start = page.getByRole("button", {name:/Present my work/});
+      await page.locator("#cases button").filter({hasText:"TetouTalk"}).click();
       await start.click();
+      assert.equal(await page.locator("#walk-title").innerText(),"TetouTalk");
       const dialog = page.locator("dialog[open]");
       const titles = new Set();
-      for (let i=0;i<7;i++) {
+      for (let i=0;i<9;i++) {
         titles.add(await dialog.locator("h2").innerText());
         assert(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
         await page.keyboard.press("ArrowRight");
       }
-      assert.equal(titles.size,7);
+      assert.equal(titles.size,9);
       await page.keyboard.press("Escape");
       assert.equal(await dialog.count(),0);
       // Representative full state matrix at the target desktop/mobile widths.
@@ -131,6 +133,11 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
         assert.equal(await page.locator("#role-deck").getAttribute("href"), "./pitch-deck.html#slide-"+chapter);
         assert.equal(await page.locator(await page.locator(".hero-cta-row .primary-btn").getAttribute("href")).count(), 1);
       }
+      assert.equal(await page.locator(".case-role").count(),8);
+      await page.locator(".case-notes summary").first().click();
+      assert(await page.locator(".case-notes[open] .decision-list").first().isVisible());
+      await page.goto(new URL("?case=firstadhan#process",base).href);
+      assert.equal(await page.locator("#story h3").innerText(),"First Adhān");
       await page.locator("#role-deck").click();
       await page.waitForURL("**/pitch-deck.html#slide-1");
       assert.equal(await page.locator("section.slide").count(),8);
