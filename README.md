@@ -67,3 +67,7 @@ Ahmed Hamdoun · Tetouan/Tangier, Morocco (UTC+1). Moroccan Baccalaureate (13.84
 The landing page now leads with a role-oriented introduction, three selected cases, a shared hiring lens and a direct recruiter contact path. Each case shows specific contribution and scope. Outreach templates remain accessible in a collapsed section rather than competing with recruiter contact.
  
 The print-friendly `recruiter-brief.html` is included in the public release allowlist. Its education, language and project attribution follow the same evidence boundaries. It is a compact brief, not a replacement for a date-complete CV. Review and print-test it before sending. Workbenches suppress duplicate appearance selections when they use identical captures, avoiding a false light/dark comparison.
+
+### Latest automated verification
+
+GitHub Actions release check #1 passed on Dec 30, 2026: staged 116 public files, passed browser smoke checks at 1440, 1280, 1024, 768, 390 and 320px, including the project controls, role lenses, modal keyboard behavior and labs. See [workflow run 1](https://github.com/a7mad7amdoun/ahmed-hamdoun-showcase/actions/runs/52650974860). This validates the staged build, not a deployed URL, a manual visual inspection or the printed layout of the full PDF/brief.
