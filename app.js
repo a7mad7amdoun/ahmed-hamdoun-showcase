@@ -743,10 +743,47 @@ Ahmed Hamdoun`,
   });
 
   /* ---------- 3. Hero Interactive Stage ---------- */
+  // Public captures only. Keep the visible panel and its credit together.
+  const studio = {
+    musayyir: ["Musayyir", "I paired the Latin y with an Arabic shadda. Compare the mark in the desktop header and mobile navigation.", "#d88558"],
+    room: ["A Room to Pray", "I proposed placing search on the wall of the prayer room. Hamza Abdul-Tawwaab worked on the maps and Astro implementation.", "#70adbf"],
+    lit: ["Life Is Temporary", "I organized the homepage around three needs. Hamza Abdul-Tawwaab created the engraved oak above them.", "#9caa75"],
+    firstadhan: ["First Adhān", "I explored daylight and indigo for the newborn guide. Hamza Abdul-Tawwaab refined the production interface.", "#9386d9"],
+    wonder: ["The Wonder Bazzar", "I built the storefront with two partners. Compare how the product grid uses the available space on desktop and mobile.", "#e2a96d"],
+    scholarcomp: ["ScholarComp", "Hamza Abdul-Tawwaab built the catalog. I audited citations and wrote a Python verifier to flag quotations stitched from separate passages.", "#62bba8"]
+  };
+  const studioKeys = Object.keys(studio);
+  for (const key of ["wonder","scholarcomp"]) {
+    const project = PROJECTS.find(p => p.id === key);
+    const route = project.routes.find(r => key === "wonder" ? r.url.endsWith("the-wonder-bazzar/") : r.url.endsWith("/catalog"));
+    const modes = {};
+    for (const mode of key === "wonder" ? ["light"] : ["light","dark"]) {
+      modes[mode] = { ...route.modes[mode], note: key === "wonder" ? "Storefront · original appearance" : "Competition catalog · " + mode };
+    }
+    HERO_STAGES[key] = { url: studio[key][0], modes, supportsAr:false };
+  }
+  function stepStudio(delta) {
+    const i = studioKeys.indexOf(heroState.proj);
+    heroState.proj = studioKeys[(i + delta + studioKeys.length) % studioKeys.length];
+    syncHeroStage();
+  }
+  $("#studio-prev").onclick = () => stepStudio(-1);
+  $("#studio-next").onclick = () => stepStudio(1);
+  $("#hero-mobile-zoom").onclick = () => {
+    const img = $("#hero-mobile-img");
+    openLightbox(img.src, img.alt);
+  };
+  $(".studio-tools").prepend($("#hero-zoom-btn"));
   const heroState = { proj: "musayyir", mode: "light" };
   function syncHeroStage() {
     const cfg = HERO_STAGES[heroState.proj];
     if (!cfg) return;
+    const [title,decision,tint] = studio[heroState.proj];
+    $("#studio-count").textContent = "0"+(studioKeys.indexOf(heroState.proj)+1)+" / 06";
+    $("#studio-title").textContent = title;
+    $("#studio-decision").textContent = decision;
+    $("#studio-case").href = "#proj-" + (heroState.proj === "firstadhan" ? "inheriting" : heroState.proj);
+    $(".hero-stage").style.setProperty("--tint", tint);
     const arBtn = $("#hero-ar-btn");
     if (arBtn) {
       arBtn.disabled = !cfg.supportsAr;
@@ -754,6 +791,8 @@ Ahmed Hamdoun`,
     }
     if (heroState.mode === "ar" && !cfg.supportsAr) heroState.mode = "light";
 
+    $('[data-hero-mode="dark"]').disabled = !cfg.modes.dark;
+    if (!cfg.modes[heroState.mode]) heroState.mode = "light";
     const modeObj = cfg.modes[heroState.mode] || cfg.modes.light;
     $("#hero-desktop-img").src = modeObj.desktop;
     $("#hero-mobile-img").src = modeObj.mobile;
@@ -762,6 +801,9 @@ Ahmed Hamdoun`,
     $("#hero-mobile-img").alt = `${cfg.url} mobile ${heroState.mode === "ar" ? "Arabic RTL" : heroState.mode} capture`;
     $("#hero-url").textContent = `${cfg.url} · ${mixed ? "EN desktop / AR mobile" : heroState.mode.toUpperCase()} (1440px + 390px)`;
     $("#hero-stage-note").textContent = modeObj.note;
+    for (const b of $$("[data-hero-proj], [data-hero-mode]")) {
+      b.setAttribute("aria-pressed", String(b.dataset.heroProj === heroState.proj || b.dataset.heroMode === heroState.mode));
+    }
 
     $$("[data-hero-proj]").forEach(b => b.classList.toggle("is-active", b.dataset.heroProj === heroState.proj));
     $$("[data-hero-mode]").forEach(b => b.classList.toggle("is-active", b.dataset.heroMode === heroState.mode));
@@ -803,6 +845,8 @@ Ahmed Hamdoun`,
       btn.classList.toggle("is-active", selected);
       btn.setAttribute("aria-pressed", String(selected));
     });
+    heroState.proj = ({ecom:"wonder",ops:"scholarcomp"})[currentTrack] || "musayyir";
+    syncHeroStage();
     showStory(currentTrack === "ops" ? 5 : 0);
     const featured = $(".featured-grid");
     const order = ["design", "ecom", "ops"];

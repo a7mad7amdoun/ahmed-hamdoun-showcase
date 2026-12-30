@@ -38,6 +38,13 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
         await page.keyboard.press("Escape");
         assert.equal(await page.locator("#menu-btn").getAttribute("aria-expanded"), "false");
       }
+      await page.locator("#studio-prev").click();
+      assert.equal(await page.locator("#studio-title").innerText(),"ScholarComp");
+      await page.locator("#studio-next").click();
+      assert.equal(await page.locator("#studio-title").innerText(),"Musayyir");
+      assert.equal(await page.locator("[data-hero-proj]").count(),6);
+      await page.locator("#hero-mobile-zoom").click();
+      await page.keyboard.press("Escape");
       const start = page.getByRole("button", {name:/Present my work/});
       await start.click();
       const dialog = page.locator("dialog[open]");
@@ -64,6 +71,7 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
         await page.keyboard.press("Escape");
         for (const project of await page.locator("[data-hero-proj]").all()) {
           await project.click();
+          assert.equal(await page.locator(await page.locator("#studio-case").getAttribute("href")).count(), 1);
           for (const mode of await page.locator("[data-hero-mode]:enabled").all()) {
             await mode.click();
             for (const img of await page.locator(".stage-dual-canvas img").all()) {
