@@ -19,6 +19,7 @@ jobs:
       - name: Validate and stage public files only
         run: |
           node --check app.js
+          node --check landing.js
           python3 scripts/prepare-pages.py --output "$RUNNER_TEMP/showcase-pages"
       - name: Install browser testing dependency
         run: |
@@ -30,4 +31,5 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ > /dev/null
+          node scripts/landing-test.cjs
           node scripts/smoke-test.cjs

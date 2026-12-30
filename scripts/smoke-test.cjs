@@ -13,7 +13,7 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
       page.on("response", response => {
         if (response.url().startsWith(new URL(base).origin) && response.status() >= 400) errors.push(response.status() + " " + response.url());
       });
-      await page.goto(base);
+      await page.goto(new URL("work.html",base).href);
       await page.locator("#projects-mount .project-card").last().waitFor();
       assert.equal(await page.locator(".project-card").count(), 8);
       for (const theme of ["light", "dark"]) {
@@ -210,7 +210,7 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
       assert.equal(await page.locator(".case-role").count(),8);
       await page.locator(".case-notes summary").first().click();
       assert(await page.locator(".case-notes[open] .decision-list").first().isVisible());
-      await page.goto(new URL("?case=firstadhan#process",base).href);
+      await page.goto(new URL("work.html?case=firstadhan#process",base).href);
       assert.equal(await page.locator("#story h3").innerText(),"First Adhān");
       await page.locator("#copy-story").click();
       await page.waitForFunction(()=>document.querySelector("#story-copy-status").textContent.length>0);

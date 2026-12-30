@@ -74,3 +74,9 @@ The Wonder Bazzar case and recruiter brief link to a sixth decision lab: synthet
 
 ### Recruiter-first entry
 The homepage starts with three contribution proof links and a concise selection before the full visual gallery. Links open the matching comparison while preserving the chosen hiring lens; deep links work after reloading or opening in a new tab. The contact email subject and one-page brief follow the selected role, and Copy portfolio link shares a clean role-specific landing URL. The copy fallback is selectable when clipboard permission is unavailable. These are navigation improvements, not measured hiring outcomes.
+
+## Homepage redesign — round 7
+
+The new homepage uses a light editorial design with a curated identity preview, nine project cards, role filters, a short profile and direct contact. The full interactive workbench remains in work.html with its existing themes, RTL captures, labs and credits. Older case and gallery links redirect from the homepage. Recruiter briefs link directly to the workbench.
+
+The public homepage uses existing assets. No new artwork or employment metrics were generated. The role filter updates the URL and supports browser history. The release workflow runs scripts/landing-test.cjs and scripts/smoke-test.cjs at six widths. Run both against the staged site after installing Playwright and Chromium.
