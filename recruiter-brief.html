@@ -22,10 +22,24 @@
     .resume-columns { display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; }
     .resume-note { color:#475569; font-size:.83rem!important; border-top:1px solid #dce3eb; padding-top:.5rem; margin-top:.8rem!important; }
     @media(max-width:560px) { .resume-sheet { margin:.8rem; } .resume-columns { grid-template-columns:1fr; gap:0; } }
+    .resume-nav a:focus-visible,.resume-nav button:focus-visible,.resume-track button:focus-visible{outline:2px solid #0369a1;outline-offset:3px}
+    .resume-track{max-width:850px;margin:1rem auto 0;padding:0 1rem;display:flex;align-items:center;flex-wrap:wrap;gap:.4rem}
+    .resume-track span{font-size:.78rem;color:#475569;font-weight:600;margin-inline-end:.25rem}
+    .resume-track button{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;min-height:42px;padding:.45rem .8rem;font:inherit;font-size:.82rem;cursor:pointer}
+    .resume-track button[aria-pressed=true]{background:#0f172a;color:#fff;border-color:#0f172a}
+    #resume-featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.85rem 0 0}
+    #resume-featured a{display:block;background:#f1f5f9;border:1px solid #dce3eb;border-radius:8px;padding:.55rem;color:#0f172a;text-decoration:none;font-size:.82rem;min-width:0}
+    #resume-featured a:hover{text-decoration:underline}
+    #resume-featured img{display:block;width:100%;height:68px;object-fit:contain;margin-bottom:.4rem;background:#f8fafc;border-radius:4px}
+    #resume-featured strong,#resume-featured small{display:block}
+    #resume-featured small{color:#475569;line-height:1.3;margin-top:.2rem}
+    .resume-context{font-weight:650;color:#334155}
+    .resume-sheet .resume-credit{font-size:.82rem;color:#475569}
+    @media(max-width:560px){#resume-featured{grid-template-columns:1fr}#resume-featured a{display:grid;grid-template-columns:74px 1fr;gap:.1rem .65rem;align-items:center}#resume-featured img{grid-row:span 2;height:50px;margin:0}.resume-track button{min-height:44px}}
     @page { size:A4; margin:13mm; }
     @media print {
       html,body { background:#fff; }
-      .resume-nav { display:none; }
+      .resume-nav,.resume-track,#resume-featured { display:none; }
       .resume-sheet { margin:0; max-width:none; padding:0; border:0; border-radius:0; box-shadow:none; }
       .resume-sheet h1 { font-size:24pt; }
       .resume-sheet p { font-size:10pt; line-height:1.35; margin-bottom:5pt; }
@@ -39,40 +53,49 @@
 </head>
 <body>
   <nav class="resume-nav" aria-label="Recruiter brief actions">
-    <a href="./index.html">← Interactive portfolio</a>
+    <a id="return-portfolio" href="./index.html">← Interactive portfolio</a>
+    <a id="brief-slides" href="./pitch-deck.html">Presentation ↗</a>
     <button type="button" id="print-brief">Print / Save as PDF</button>
   </nav>
+  <div class="resume-track" role="group" aria-label="Choose a role for this brief">
+    <span>Focus résumé</span>
+    <button type="button" data-brief-track="all" aria-pressed="true">All work</button>
+    <button type="button" data-brief-track="design" aria-pressed="false">Frontend &amp; UI</button>
+    <button type="button" data-brief-track="ecom" aria-pressed="false">E-commerce</button>
+    <button type="button" data-brief-track="ops" aria-pressed="false">QA &amp; operations</button>
+  </div>
   <main class="resume-sheet">
     <header>
       <h1>Ahmed Hamdoun</h1>
-      <p class="role">Associate Developer · Bilingual UI Design · Product QA</p>
+      <p id="resume-role" class="role">Associate Developer · Bilingual UI Design · Product QA</p>
       <div class="contact">
         <span>Tetouan / Tangier, Morocco · UTC+1</span>
         <a href="mailto:aissatiahmed2@gmail.com">aissatiahmed2@gmail.com</a>
         <a href="https://www.linkedin.com/in/ahmed-hamdoun-28835a249">LinkedIn</a>
         <a href="https://github.com/a7mad7amdoun">GitHub</a>
       </div>
-      <p>Practical design and web production experience across responsive EN/AR interfaces, design systems, Next.js commerce, content operations and Python citation verification. Comfortable collaborating with engineering leads and reviewing real product constraints.</p>
+      <p id="resume-lead">Practical design and web production experience across responsive EN/AR interfaces, design systems, Next.js commerce, content operations and Python citation verification. Comfortable collaborating with engineering leads and reviewing real product constraints.</p>
+    <div id="resume-featured" aria-label="Recommended project samples"></div>
     </header>
-    <section aria-labelledby="work-title">
+    <section id="resume-experience" aria-labelledby="work-title">
       <h2 id="work-title">Relevant work &amp; experience</h2>
-      <article>
+      <article data-work="musayyir">
         <h3>Musayyir · Content Admin &amp; Associate Developer</h3>
-        <p>Created the approved brand mark, built the initial bilingual light/dark site and diagnosed responsive logo regressions. Shared ongoing production with Hamza Abdul-Tawwaab. <a href="./index.html?track=design#proj-musayyir">Case study</a></p>
+        <p>Created the approved brand mark, built the initial bilingual light/dark site and diagnosed responsive logo regressions. Shared ongoing production with Hamza Abdul-Tawwaab. <a href="./index.html?case=musayyir#process">Case study</a></p>
       </article>
-      <article>
+      <article data-work="wonder">
         <h3>The Wonder Bazzar · Co-founder &amp; Frontend Developer</h3>
-        <p>Worked alongside two partners on a Next.js/TypeScript storefront with Tailwind tokens, a commerce-provider abstraction and Etsy handoff. <a href="./index.html?track=ecom#proj-wonder">Case study</a></p>
+        <p>Worked alongside two partners on a Next.js/TypeScript storefront with Tailwind tokens, a commerce-provider abstraction and Etsy handoff. <a href="./index.html?case=wonder#process">Case study</a></p>
       </article>
-      <article>
+      <article data-work="scholarcomp">
         <h3>ScholarComp · QA &amp; Python Verification Tooling</h3>
-        <p>Authored a citation verifier and date-evidence policy; audited 320 claim-bearing rows, conducted 305 quote checks and resolved 40 link/copy defects. Production catalog built by Hamza Abdul-Tawwaab. <a href="./index.html?track=ops#proj-scholarcomp">Case study</a></p>
+        <p>Authored a citation verifier and date-evidence policy; audited 320 claim-bearing rows, conducted 305 quote checks and resolved 40 link/copy defects. Production catalog built by Hamza Abdul-Tawwaab. <a href="./index.html?case=scholarcomp#process">Case study</a></p>
       </article>
-      <article>
+      <article data-work="tetoutalk">
         <h3>TetouTalk · Solo Product &amp; Curriculum Developer</h3>
-        <p>Built an offline-first Darija learning app with IndexedDB, Supabase RLS, spaced repetition, and learner/teacher modes. <a href="./index.html#proj-tetoutalk">Case study</a></p>
+        <p>Built an offline-first Darija learning app with IndexedDB, Supabase RLS, spaced repetition, and learner/teacher modes. <a href="./index.html?case=tetoutalk#process">Case study</a></p>
       </article>
-      <article>
+      <article data-work="hmn">
         <h3>HMN Call Center, Tangier · Customer Support</h3>
         <p>14 months of live Spanish and Arabic support, including billing and Tier-1 customer troubleshooting.</p>
       </article>
@@ -91,8 +114,47 @@
         <p>Associate frontend or web-production roles, bilingual design implementation, QA/data operations, e-commerce and multilingual customer support.</p>
       </section>
     </div>
-    <p class="resume-note">Portfolio evidence distinguishes Ahmed’s work from collaborators’ contributions and identifies concepts and prototypes separately from live product work. <a href="./index.html#works">Explore all projects</a>.</p>
+    <p class="resume-note">Other design studies and prototypes: <a href="./index.html?case=room#process">A Room to Pray</a>, <a href="./index.html?case=lit#process">Life Is Temporary</a>, <a href="./index.html?case=inheriting#process">Inheriting Islam</a>, <a href="./index.html?case=firstadhan#process">First Adhān</a> and <a href="./index.html?case=camp#process">Camp ISMAH (concept)</a>. Shared production credits are included in each case.</p>
   </main>
-  <script>document.getElementById("print-brief").addEventListener("click", () => window.print());</script>
+  <script>
+  (() => {
+    const $=id=>document.getElementById(id);
+    const tracks={
+      all:["Associate Developer · Bilingual UI Design · Product QA","I build and review multilingual interfaces, storefronts and verification workflows. See my brand work, commerce implementation and Python citation QA.",["musayyir","wonder","scholarcomp","tetoutalk","hmn"],1],
+      design:["Associate Frontend Developer · Bilingual UI Design","I created Musayyir’s mark and built its initial EN/AR website, then diagnosed a mobile sizing regression. I also built an offline Darija learning app.",["musayyir","tetoutalk","wonder","scholarcomp","hmn"],2],
+      ecom:["Frontend Developer · E-commerce & Product UI","I co-founded The Wonder Bazzar with two partners, built a Next.js storefront and handed checkout to Etsy. I also work on responsive multilingual web interfaces.",["wonder","musayyir","tetoutalk","scholarcomp","hmn"],6],
+      ops:["Product QA · Python Verification · Multilingual Operations","I audited 320 claim-bearing rows for ScholarComp and wrote a Python verifier. I also delivered fourteen months of live Spanish and Arabic customer support.",["scholarcomp","hmn","tetoutalk","musayyir","wonder"],7]
+    };
+    const samples={
+      musayyir:["Musayyir","Responsive brand & RTL","./assets/verified-captures/musayyir-home-desktop-light.jpg"],
+      wonder:["The Wonder Bazzar","Next.js storefront","./assets/verified-captures/wonder-home-desktop-light.jpg"],
+      scholarcomp:["ScholarComp","Citation integrity","./assets/verified-captures/scholarcomp-cat-desktop-dark.jpg"],
+      tetoutalk:["TetouTalk","Offline learner experience","./assets/verified-captures/tetoutalk-desktop-light.jpg"]
+    };
+    const items=Array.from(document.querySelectorAll("[data-work]"));
+    function apply(track,update=true){
+      if(!Object.hasOwn(tracks,track))track="all";
+      const [role,lead,order,slide]=tracks[track];
+      $("resume-role").textContent=role;$("resume-lead").textContent=lead;
+      for(const key of order)$("resume-experience").append(items.find(a=>a.dataset.work===key));
+      for(const b of document.querySelectorAll("[data-brief-track]"))b.setAttribute("aria-pressed",String(b.dataset.briefTrack===track));
+      const suffix=track==="all"?"":"?track="+track;
+      $("return-portfolio").href="./index.html"+suffix;
+      $("brief-slides").href="./pitch-deck.html#slide-"+slide;
+      $("resume-featured").replaceChildren(...order.filter(k=>samples[k]).slice(0,3).map(k=>{
+        const [name,desc,src]=samples[k],a=document.createElement("a");
+        a.href="./index.html?case="+k+"#process";
+        const img=document.createElement("img");img.src=src;img.alt="";
+        const strong=document.createElement("strong");strong.textContent=name;
+        const small=document.createElement("small");small.textContent=desc;
+        a.append(img,strong,small);return a;
+      }));
+      if(update){const url=new URL(location.href);if(track==="all")url.searchParams.delete("track");else url.searchParams.set("track",track);history.replaceState({}, "",url)}
+    }
+    document.querySelectorAll("[data-brief-track]").forEach(b=>b.addEventListener("click",()=>apply(b.dataset.briefTrack)));
+    apply(new URLSearchParams(location.search).get("track")||"all",false);
+    $("print-brief").addEventListener("click",()=>window.print());
+  })();
+  </script>
 </body>
 </html>

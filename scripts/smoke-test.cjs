@@ -133,6 +133,7 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
       for (const [track, chapter] of [["design",2],["ops",7],["ecom",6],["all",1]]) {
         await page.locator('[data-hiring-track="'+track+'"]').click();
         assert.equal(await page.locator("#role-deck").getAttribute("href"), "./pitch-deck.html#slide-"+chapter);
+        assert.equal(await page.locator("#role-brief").getAttribute("href"), "./recruiter-brief.html"+(track==="all"?"":"?track="+track));
         assert.equal(await page.locator(await page.locator(".hero-cta-row .primary-btn").getAttribute("href")).count(), 1);
       }
       assert.equal(await page.locator(".case-role").count(),8);
@@ -148,11 +149,27 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
       await page.locator("#role-deck").click();
       await page.waitForURL("**/pitch-deck.html#slide-1");
       assert.equal(await page.locator("section.slide").count(),8);
+      assert.equal(await page.locator("#print-deck").count(),1);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), "deck overflow "+width);
       await page.locator('.deck-nav a[href="#slide-8"]').click();
       await page.locator('.deck-nav a[href="./recruiter-brief.html"]').click();
       await page.waitForURL("**/recruiter-brief.html");
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), "brief overflow "+width);
+      for (const [track,first] of [["design","musayyir"],["ecom","wonder"],["ops","scholarcomp"],["all","musayyir"]]) {
+        await page.locator('[data-brief-track="'+track+'"]').click();
+        assert.equal(await page.locator("#resume-experience article").first().getAttribute("data-work"),first);
+        assert.equal(await page.locator("#resume-featured a").count(),3);
+        assert.equal(await page.locator("#resume-experience article").count(),5);
+        assert.equal(await page.locator('[data-brief-track="'+track+'"]').getAttribute("aria-pressed"),"true");
+        assert.equal(new URL(page.url()).searchParams.get("track"),track==="all"?null:track);
+      }
+      await page.goto(new URL("recruiter-brief.html?track=ops",base).href);
+      assert.equal(await page.locator("#resume-experience article").first().getAttribute("data-work"),"scholarcomp");
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"role brief overflow "+width);
+      if(width===1440){
+        const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true});
+        assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1,"brief fits one A4 page");
+      }
       assert.deepEqual(errors, [], "runtime or same-origin request errors at " + width);
       await context.close();
       console.log("Passed viewport " + width);
