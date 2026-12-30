@@ -38,6 +38,18 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
         await page.keyboard.press("Escape");
         assert.equal(await page.locator("#menu-btn").getAttribute("aria-expanded"), "false");
       }
+      const start = page.getByRole("button", {name:/Present my work/});
+      await start.click();
+      const dialog = page.locator("dialog[open]");
+      const titles = new Set();
+      for (let i=0;i<7;i++) {
+        titles.add(await dialog.locator("h2").innerText());
+        assert(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+        await page.keyboard.press("ArrowRight");
+      }
+      assert.equal(titles.size,7);
+      await page.keyboard.press("Escape");
+      assert.equal(await dialog.count(),0);
       // Representative full state matrix at the target desktop/mobile widths.
       if ([1440, 390].includes(width)) {
         for (const choice of await page.locator("#cases button").all()) {
