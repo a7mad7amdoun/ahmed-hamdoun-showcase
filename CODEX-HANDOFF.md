@@ -70,3 +70,7 @@ The working repository is public; keep internal research and job-search document
 The homepage now emphasizes frontend/design, e-commerce, and QA/operations case studies, with a concise role-first introduction, role filters near the hero and a direct contact panel. The top filter and workbench filter stay synchronized. `recruiter-brief.html` is a print-friendly overview, not a complete chronological CV. Duplicate appearance selections are consolidated without altering capture files; shared device studies stay accurately labeled. Outreach templates are available on demand in the contact section and now adapt to the hiring lens.
 
 The source and review branch are editable through GitHub. Mac localhost is not accessible to this environment. The expected GitHub Pages project URL returned HTTP 404 on Dec 30, 2026. Browser QA and PDF verification still require a complete local or deployable environment.
+
+### Verified release-check result
+
+GitHub Actions workflow run 1 passed public-file staging (116 files, including basic PDF integrity) and actual Chromium smoke tests at 1440, 1280, 1024, 768, 390 and 320px: https://github.com/a7mad7amdoun/ahmed-hamdoun-showcase/actions/runs/52650974860. Manual visual/print inspection and published Pages verification remain open.
