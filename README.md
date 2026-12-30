@@ -12,7 +12,7 @@ Built from scratch to inspect Ahmed Hamdoun's work across **8 project domains, s
 ## Key Files
 - `index.html`, `styles.css`, `app.js` — Main multi-device, multi-theme interactive portfolio showcase
 - `MASTER-SHOWCASE-PROMPT.md` — Definitive research & specification document mapping every project, collaborator credit, dark/light/mobile capture, and career positioning strategy
-- `pitch-deck.html` & `Ahmed-Hamdoun-Futuristic-Showcase.pdf` — Synchronized 8-slide landscape dossier
+- `pitch-deck.html` & `Ahmed-Hamdoun-Futuristic-Showcase.pdf` — Current 8-slide HTML and earlier landscape PDF dossier
 - `assets/verified-captures/` — Verified Desktop (`1440×900`) + Mobile (`390×844`) × Light + Dark (+ Arabic RTL) captures
 - `assets/codex-proof/` — High-resolution design direction plates from Codex & workspace histories
 
@@ -46,7 +46,7 @@ The smoke test covers 1440, 1280, 1024, 768, 390 and 320px widths, theme persist
 
 ## Contribution gallery and release
 
-The project address is https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/ . Open #process for the seven illustrated comparisons, including Camp ISMAH’s existing site and Ahmed’s prototype. The other pairs show related project evidence. No handoff dates are inferred. Use the recruiter brief for a printable summary and the role filters for applications.
+The project address is https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/ . Open #process for the nine project stories, including Camp ISMAH’s existing site and Ahmed’s prototype. The other pairs show related project evidence. No handoff dates are inferred. Use the recruiter brief for a printable summary and the role filters for applications.
 
 Run python3 scripts/prepare-pages.py --check from a full checkout. To stage public files, use python3 scripts/prepare-pages.py --output /tmp/showcase-review with a fresh output directory. Serve the staged files on port 4173 and run node scripts/smoke-test.cjs with Playwright and Chromium installed. The workflow runs these checks on pull requests.
 
@@ -54,4 +54,8 @@ Keep local archives and job-search notes private. The staging script excludes th
 
 ## Interview walkthrough
 
-Select a project in [What I contributed](./index.html#process) and choose **Present my work**. Use the arrow keys or Back and Next to move through seven stories. Escape returns to the gallery.
+Select a project in [What I contributed](./index.html#process) and choose **Present my work**. Use the arrow keys or Back and Next to move through nine stories. Escape returns to the gallery.
+
+## Role-specific recruiter brief
+
+The homepage role selector updates the recruiter brief URL. Open `recruiter-brief.html?track=design`, `?track=ecom` or `?track=ops` to prioritize relevant evidence without removing the rest of the experience. The brief supports printing and saving as PDF. The current HTML slide deck includes a print control; the existing exported PDF is an earlier edition. Do not represent either export as source evidence. Browser regression tests cover the role links, brief controls and one-page A4 print output.
