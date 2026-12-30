@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE ? {executablePath:process.env.CHROMIUM_EXECUTABLE} : {});
   try {
     for (const width of [1440, 1280, 1024, 768, 390, 320]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
@@ -38,6 +38,32 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
         await page.keyboard.press("Escape");
         assert.equal(await page.locator("#menu-btn").getAttribute("aria-expanded"), "false");
       }
+      // Recruiter entry: proof links open the matching gallery without losing the hiring lens.
+      assert.ok(await page.evaluate(()=>document.querySelector("#selected-work").compareDocumentPosition(document.querySelector("#process")) & Node.DOCUMENT_POSITION_FOLLOWING));
+      assert.equal(await page.locator(".hero-proof a").count(),3);
+      await page.locator("[data-hiring-track='ops']").click();
+      assert.equal(await page.locator("#contact-brief").getAttribute("href"),"./recruiter-brief.html?track=ops");
+      assert.match(await page.locator("#contact-email").getAttribute("href"),/QA%20and%20operations/);
+      await page.locator(".hero-proof [data-proof-case='scholarcomp']").click();
+      assert.equal(await page.locator("#story h3").innerText(),"ScholarComp");
+      assert.equal(new URL(page.url()).searchParams.get("track"),"ops");
+      assert.equal(new URL(page.url()).searchParams.get("case"),"scholarcomp");
+      assert.equal(await page.locator("#process-heading").evaluate(e=>document.activeElement===e),true);
+      await page.reload();
+      assert.equal(await page.locator("#story h3").innerText(),"ScholarComp");
+      await page.locator("#copy-portfolio").click();
+      await page.waitForFunction(()=>document.querySelector("#portfolio-copy-status").textContent.length>0);
+      if(await page.locator("#portfolio-copy-fallback").isVisible()){
+        const share=new URL(await page.locator("#portfolio-copy-url").inputValue());
+        assert.equal(share.searchParams.get("track"),"ops");
+        assert.equal(share.searchParams.get("case"),null);
+        assert.equal(share.hash,"#top");
+      }
+      await page.locator("[data-hiring-track='all']").click();
+      assert.equal(new URL(page.url()).searchParams.get("case"),null);
+      await page.locator(".featured-case[data-proof-case='wonder']").click();
+      assert.equal(await page.locator("#story h3").innerText(),"The Wonder Bazzar");
+      await page.locator("[data-hiring-track='all']").click();
       const counts = async () => Promise.all(["local","pending","remote"].map(k=>page.locator("#sync-"+k).innerText()));
       assert.deepEqual(await counts(),["0","0","0"]);
       await page.locator("#sync-practice").click();

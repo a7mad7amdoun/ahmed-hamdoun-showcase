@@ -49,3 +49,6 @@ The TetouTalk case links to a fifth decision lab that demonstrates offline pract
 ## Commerce decision model
 
 The Wonder Bazzar case and recruiter brief link to a sixth decision lab: synthetic apparel variants, size upcharges, local availability, Etsy routing, local cart and native checkout stub. The model does not contact Etsy, Shopify, Stripe or place orders. Its illustrative price and stock are not live data. All six viewport tests exercise pricing, unavailable variant, route selection and reset.
+
+## Recruiter-first entry
+The top-level introduction identifies practical frontend, bilingual design and QA capabilities. Three proof links and featured cards take readers to the attributed visual comparison, ahead of the detailed workbenches. The selected hiring lens follows those links, the email subject and printable brief; Copy portfolio link excludes the current case and tracking parameters. Test link focus, role persistence, reload, clipboard fallback and the existing six-width suite. Attribution and existing production evidence remain unchanged.

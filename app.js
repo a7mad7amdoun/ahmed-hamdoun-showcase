@@ -85,20 +85,20 @@
 
   const TRACK_COPY = {
     all: {
-      badge: "Full portfolio · 8 project domains",
-      title: 'I build websites in <span class="accent-word">English and Arabic.</span>',
+      badge: "Associate developer · Product QA",
+      title: 'I turn design decisions into <span class="accent-word">working interfaces.</span>',
     },
     design: {
       badge: "Frontend · Bilingual interfaces",
-      title: 'Responsive <span class="accent-word">frontend &amp; design systems</span> for multilingual products.',
+      title: 'Bilingual <span class="accent-word">frontend &amp; design systems.</span>',
     },
     ecom: {
       badge: "E-commerce · Next.js",
-      title: 'Thoughtful <span class="accent-word">e-commerce frontend</span> &amp; brand systems.',
+      title: 'Storefronts built for <span class="accent-word">product discovery.</span>',
     },
     ops: {
       badge: "Quality assurance · Python",
-      title: 'Reliable <span class="accent-word">product QA</span> &amp; multilingual operations.',
+      title: 'Evidence-led <span class="accent-word">product QA.</span>',
     }
   };
 
@@ -824,10 +824,10 @@ Ahmed Hamdoun`,
     $("#hero-track-badge").textContent = info.badge;
     $("#hero-title").innerHTML = info.title;
     const [lead, action, target, chapter] = {
-      all: ["I designed the Musayyir wordmark and built its first bilingual site. When the logo shrank on mobile, I traced the sizing bug. I also write Python tools to check citations.", "Compare my work ↓", "#process", 1],
-      design: ["I paired an Arabic shadda with the Latin y in Musayyir’s mark. Try shrinking the wordmark to 112 pixels and see how the two scripts read together.", "Resize the wordmark ↓", "#lab2-heading", 2],
-      ecom: ["I co-founded The Wonder Bazzar with two partners. Explore the Next.js storefront and see where customers move from browsing products to checking out on Etsy.", "Explore the storefront ↓", "#proj-wonder", 6],
-      ops: ["I audited 320 rows for ScholarComp. My Python verifier catches quotes assembled from unrelated passages. Try the examples to see why a match can fail.", "Test a quotation ↓", "#lab3-heading", 7]
+      all: ["I build English/Arabic interfaces, Next.js storefronts and Python verification tools. Based in Tetouan / Tangier, Morocco.", "See my contributions ↓", "#selected-work", 1],
+      design: ["I created Musayyir’s bilingual mark and first English/Arabic website, then traced a mobile logo sizing regression.", "See frontend evidence ↓", "#selected-work", 2],
+      ecom: ["I co-founded The Wonder Bazzar with two partners and built its Next.js storefront, with Etsy handling checkout.", "See storefront evidence ↓", "#selected-work", 6],
+      ops: ["I audited 320 claim-bearing rows for ScholarComp and wrote a Python verifier for quotations. I also have 14 months of live multilingual support experience.", "See QA evidence ↓", "#selected-work", 7]
     }[currentTrack];
     $("#hero-lead").textContent = lead;
     const primary = $(".hero-cta-row .primary-btn");
@@ -840,6 +840,16 @@ Ahmed Hamdoun`,
     slides.textContent = currentTrack === "all" ? "View slide deck ↗" : "Open related slides ↗";
     if (!slides.isConnected) $(".hero-cta-row").append(slides);
     $("#role-brief").href = "./recruiter-brief.html" + (currentTrack === "all" ? "" : "?track=" + currentTrack);
+    $("#contact-brief").href = $("#role-brief").getAttribute("href");
+    const role = {all:"Portfolio role",design:"Frontend and bilingual design",ecom:"E-commerce frontend",ops:"QA and operations"}[currentTrack];
+    $("#contact-email").href = "mailto:aissatiahmed2@gmail.com?subject="+encodeURIComponent(role+" inquiry");
+    $("#contact-context").textContent = currentTrack === "all" ? "Open to local and remote associate frontend, web production and product QA roles. Share the role or problem your team needs help solving." : "Interested in "+role.toLowerCase()+"? Share the role, scope or problem your team needs help solving.";
+    for(const link of $$("[data-proof-case]")){
+      const q=new URLSearchParams();
+      if(currentTrack!=="all") q.set("track",currentTrack);
+      q.set("case",link.dataset.proofCase);
+      link.href="?"+q.toString()+"#process";
+    }
     for (const heading of document.querySelectorAll(".lab-title")) heading.style.scrollMarginTop = "8rem";
 
     $$("[data-track-btn], [data-hiring-track]").forEach(btn => {
@@ -875,6 +885,7 @@ Ahmed Hamdoun`,
 
     if (pushUrl) {
       const url = new URL(window.location.href);
+      url.searchParams.delete("case");
       if (currentTrack === "all") url.searchParams.delete("track");
       else url.searchParams.set("track", currentTrack);
       window.history.replaceState({}, "", url.toString());
@@ -1627,6 +1638,33 @@ Ahmed Hamdoun`,
       syncHeroStage();
     }
   }
+  for(const link of $$("[data-proof-case]")) link.addEventListener("click",event=>{
+    if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const i=stories.findIndex((_,n)=>caseKey(n)===link.dataset.proofCase);
+    if(i<0) return;
+    event.preventDefault();
+    showStory(i);
+    history.replaceState(null,"",link.href);
+    $("#process-heading").setAttribute("tabindex","-1");
+    $("#process-heading").focus({preventScroll:true});
+    $("#process").scrollIntoView({behavior:reduceMotion.matches?"instant":"smooth"});
+  });
+  $("#copy-portfolio").onclick=async()=>{
+    const url=new URL(location.href);
+    url.search="";url.hash="top";
+    if(currentTrack!=="all") url.searchParams.set("track",currentTrack);
+    try{
+      await navigator.clipboard.writeText(url.href);
+      $("#portfolio-copy-status").textContent="Portfolio link copied.";
+      $("#portfolio-copy-fallback").hidden=true;
+    }catch{
+      $("#portfolio-copy-fallback").hidden=false;
+      $("#portfolio-copy-url").value=url.href;
+      $("#portfolio-copy-url").focus();
+      $("#portfolio-copy-url").select();
+      $("#portfolio-copy-status").textContent="Portfolio link ready to copy.";
+    }
+  };
   enhanceControls();
   initReveals();
   requestAnimationFrame(updateHeader);
