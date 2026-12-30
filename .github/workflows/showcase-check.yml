@@ -1,0 +1,33 @@
+name: Showcase release checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Validate and stage public files only
+        run: |
+          node --check app.js
+          python3 scripts/prepare-pages.py --output "$RUNNER_TEMP/showcase-pages"
+      - name: Install browser testing dependency
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Run browser smoke test against staged portfolio
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$RUNNER_TEMP/showcase-pages" > "$RUNNER_TEMP/showcase-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ > /dev/null
+          node scripts/smoke-test.cjs

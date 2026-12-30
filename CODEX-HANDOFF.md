@@ -1,6 +1,5 @@
 # Codex Handoff — Ahmed Hamdoun Interactive Showcase
 
-> **Live public site:** `https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/`  
 > **GitHub repository:** `https://github.com/a7mad7amdoun/ahmed-hamdoun-showcase`  
 > **Live local preview:** `http://127.0.0.1:4173/`  
 > **Project folder:** `/Users/ilyas/Documents/ATNIGRAVITY-GEMINI/ahmed-hamdoun-showcase/`  
@@ -23,26 +22,11 @@ python3 -m http.server 4173
 # Open http://127.0.0.1:4173/
 ```
 
-## Copy-Paste Prompt for Codex
-```text
-Open and inspect my interactive portfolio showcase at /Users/ilyas/Documents/ATNIGRAVITY-GEMINI/ahmed-hamdoun-showcase/ (live locally at http://127.0.0.1:4173/).
 
-Key files to read first:
-- index.html, styles.css, app.js (the modern showcase with floating glass pill header, Cyber-Midnight / Daylight themes, noise/grid overlays, dual-device 1440x390 frames, and Arabic RTL)
-- CODEX-HANDOFF.md
-- MASTER-SHOWCASE-PROMPT.md
-- REALISTIC-ELIGIBILITY-AND-90DAY-PLAN.md
-- pitch-deck.html / Ahmed-Hamdoun-Futuristic-Showcase.pdf
+## Contribution gallery and release
 
-Context & strict guardrails:
-- Name: Ahmed Hamdoun, Tetouan/Tangier, Morocco (UTC+1)
-- Education: Moroccan Baccalaureate (13.84/20), no completed university degree — do NOT invent or imply a degree.
-- Languages: Arabic Native, English IELTS Speaking 7.0 (~B2+), French ~B1, Spanish ~A2+ (14 months live Spanish/Arabic support at HMN Call Center Tangier).
-- Attribution: Credit Hamza Abdul-Tawwaab transparently on shared production projects (Musayyir, A Room to Pray, Life Is Temporary, Inheriting Islam, First Adhan, ScholarComp).
-- Never invent metrics or fake links; keep all verified asset paths intact.
+The project address is https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/ . Open #process for the seven illustrated comparisons, including Camp ISMAH’s existing site and Ahmed’s prototype. The other pairs show related project evidence. No handoff dates are inferred. Use the recruiter brief for a printable summary and the role filters for applications.
 
-What I want you to do next:
-1. Review the current modern overhaul visually and structurally (including mobile responsiveness, fixed floating header spacing, contrast in both light and dark modes, and all interactive states).
-2. Complete any remaining polish, modern motion/reveal interactions (note `.reveal` exists in styles.css), or deployment prep to publish this publicly (e.g. GitHub Pages under https://a7mad7amdoun.github.io/).
-3. Sync any requested updates into the 90-day job search / outreach kit and README.
-```
+Run python3 scripts/prepare-pages.py --check from a full checkout. To stage public files, use python3 scripts/prepare-pages.py --output /tmp/showcase-review with a fresh output directory. Serve the staged files on port 4173 and run node scripts/smoke-test.cjs with Playwright and Chromium installed. The workflow runs these checks on pull requests.
+
+Keep local archives and job-search notes private. The staging script excludes them, but files already tracked in a public repository remain publicly accessible. Check the published site separately after merging.
