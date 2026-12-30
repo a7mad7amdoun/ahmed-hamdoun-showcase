@@ -773,6 +773,7 @@ Ahmed Hamdoun`,
     const img = $("#hero-mobile-img");
     openLightbox(img.src, img.alt);
   };
+  $("#studio-case").addEventListener("click",()=>showStory(stories.findIndex((_,i)=>caseKey(i)===heroState.proj)));
   $(".studio-tools").prepend($("#hero-zoom-btn"));
   const heroState = { proj: "musayyir", mode: "light" };
   function syncHeroStage() {
@@ -782,7 +783,7 @@ Ahmed Hamdoun`,
     $("#studio-count").textContent = "0"+(studioKeys.indexOf(heroState.proj)+1)+" / 06";
     $("#studio-title").textContent = title;
     $("#studio-decision").textContent = decision;
-    $("#studio-case").href = "#proj-" + (heroState.proj === "firstadhan" ? "inheriting" : heroState.proj);
+    $("#studio-case").href = "#process";
     $(".hero-stage").style.setProperty("--tint", tint);
     const arBtn = $("#hero-ar-btn");
     if (arBtn) {
@@ -847,7 +848,7 @@ Ahmed Hamdoun`,
     });
     heroState.proj = ({ecom:"wonder",ops:"scholarcomp"})[currentTrack] || "musayyir";
     syncHeroStage();
-    showStory(currentTrack === "ops" ? 5 : 0);
+    showStory(stories.findIndex((_,i)=>caseKey(i)===heroState.proj));
     const featured = $(".featured-grid");
     const order = ["design", "ecom", "ops"];
     const cases = $$(".featured-case", featured);
@@ -973,6 +974,7 @@ Ahmed Hamdoun`,
     mount.innerHTML = PROJECTS.map((p, idx) => {
       projStates[p.id] = { routeIdx: p.defaultRoute, viewport: p.defaultViewport, mode: p.defaultMode };
       const rev = idx % 2 === 1 ? "is-reverse" : "";
+      const story = stories.find(item=>item[1]===p.id);
       const bulletsHtml = p.bullets.map(b => `<li${b.includes("deep-detail") ? ' class="deep-detail"' : ""}>${b}</li>`).join("");
       const tagsHtml = p.tags.map(t => `<span class="tech-tag">${t}</span>`).join("");
       const linksHtml = p.links.map(l => `<a class="ext-link" href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("");
@@ -987,12 +989,14 @@ Ahmed Hamdoun`,
               <span class="proj-index">${p.num}</span>
               <span class="scope-pill ${p.scopeClass}">${p.scopeLabel}</span>
             </div>
-            <h3 class="proj-title">${p.title}</h3>
-            <p class="proj-summary">${p.summary}</p>
-            <div class="proj-attribution">${p.attribution}</div>
+            <h3 class="proj-title">${story[0]}${p.id==="inheriting"?" &amp; First Adhān":""}</h3>
+            <strong class="case-role">${story[8]}</strong>
+            <p class="proj-summary">${story[6]}</p>
+            <div class="proj-attribution">${story[7]}</div>
+            <details class="case-notes"><summary>Design and technical details</summary>
             <ul class="decision-list">${bulletsHtml}</ul>
             <div class="tag-cloud">${tagsHtml}</div>
-            <div class="proj-links">${linksHtml}</div>
+            </details><div class="proj-links">${linksHtml}</div>
           </div>
         </article>`;
     }).join("");
@@ -1338,14 +1342,17 @@ Ahmed Hamdoun`,
   }
 
   // Pair related artifacts without inferring authorship or chronology from filenames.
+  // Name, project, paired assets, captions, contribution, context, role, credit label.
   const stories = [
-    ["Musayyir","musayyir","./assets/featured/lockup-en.webp","./assets/verified-captures/musayyir-home-desktop-light.jpg","Approved wordmark","Homepage in use","I paired the Latin y with an Arabic shadda and built the first English and Arabic site. When the mark shrank on mobile, I traced the regression.","Hamza Abdul-Tawwaab and I continued the production work together. Compare the standalone mark with its position in the navigation."],
-    ["A Room to Pray","room","./assets/featured/warm.webp","./assets/verified-captures/room-home-desktop-light.jpg","Warm wall study","Daylight search","I proposed putting search on the prayer room wall. The room gives travelers a familiar place to start looking for nearby facilities.","Hamza Abdul-Tawwaab worked on the Astro implementation, maps and multilingual indexing. The airport photograph is by Supanut Arunoprayote (CC BY 4.0)."],
-    ["Life Is Temporary","lit","./assets/codex-proof/care-light.png","./assets/verified-captures/lit-home-desktop-light.jpg","Care courtyard study","Three paths on the homepage","I directed the care courtyard and arranged three starting points for visitors facing a death, carrying grief or helping someone else.","Hamza Abdul-Tawwaab created the engraved oak. These are two related surfaces with different purposes."],
-    ["Inheriting Islam","inheriting","./assets/codex-proof/quran-navigation-editorial.png","./assets/verified-captures/iq-home-desktop-dark.jpg","Navigation study","Qur’an learning interface","I designed the early visual system and explored how an open menu could make lessons and teacher information easier to find.","Hamza Abdul-Tawwaab refined the production interfaces across Inheriting Islam and First Adhān."],
-    ["First Adhān","inheriting","./assets/verified-captures/firstadhan-home-desktop-light.jpg","./assets/verified-captures/firstadhan-home-desktop-dark.jpg","Dawn theme","Indigo theme","I worked on the visual direction for the newborn guide, including the transition between warm daylight and indigo night.","Hamza Abdul-Tawwaab contributed production refinements. Both images show the same project in different themes."],
-    ["ScholarComp","scholarcomp","./assets/verified-captures/scholarcomp-home-desktop-light.jpg","./assets/verified-captures/scholarcomp-cat-desktop-dark.jpg","Editorial homepage","Competition catalog","I wrote the Python verifier to reject quotes stitched together from unrelated text blocks. I audited 320 rows and fixed 40 link or copy issues.","Hamza Abdul-Tawwaab built the catalog. These screens show the product I tested. Try the citation examples in the QA lab."],
-    ["Camp ISMAH","camp","./assets/verified-captures/camp-ismah-live-baseline-desktop.jpg","./assets/verified-captures/camp-ismah-desktop-light.jpg","Existing website","My redesign prototype","I developed an 11-page Astra prototype with illustrated care cards, a tuition estimator and a printable packing list.","The redesign is a concept. Drag the comparison slider to inspect the change in layout and typography."]
+    ["Musayyir","musayyir","./assets/featured/lockup-en.webp","./assets/verified-captures/musayyir-home-desktop-light.jpg","Approved wordmark","Homepage in use","I paired a Latin y with an Arabic shadda and built the first English and Arabic site. When the mark shrank on mobile, I traced the sizing problem.","Hamza Abdul-Tawwaab and I continued the production work together. The header shows how the mark fits beside the navigation.","Brand design & frontend","Shared production"],
+    ["A Room to Pray","room","./assets/featured/warm.webp","./assets/verified-captures/room-home-desktop-light.jpg","Warm wall study","Daylight search","I put the search field on the prayer room wall so a traveler could start searching inside a familiar scene.","Hamza Abdul-Tawwaab worked on Astro, maps and multilingual indexing. The site covers airports, universities and hospitals. Airport photo by Supanut Arunoprayote (CC BY 4.0).","Concept & interaction design","Production engineering"],
+    ["Life Is Temporary","lit","./assets/codex-proof/care-light.png","./assets/verified-captures/lit-home-desktop-light.jpg","Care courtyard study","Three paths on the homepage","I organized the page around the visitor’s situation, whether someone died, they were grieving or they wanted to help. I also directed the care courtyard.","Hamza Abdul-Tawwaab drew the engraved oak. The homepage uses it above the choices. The live site also offers planning guides and a directory.","Art direction & navigation","Illustration & product"],
+    ["Inheriting Islam","inheriting","./assets/codex-proof/quran-navigation-editorial.png","./assets/verified-captures/iq-home-desktop-dark.jpg","Navigation study","Qur’an learning interface","I designed the early visual system and explored how an open Qur’an menu could keep lessons and teacher information within reach.","Hamza Abdul-Tawwaab refined the production interfaces. Compare my navigation study with the learning screen, each serving a different task.","Visual design & prototyping","Production refinement"],
+    ["First Adhān","inheriting","./assets/verified-captures/firstadhan-home-desktop-light.jpg","./assets/verified-captures/firstadhan-home-desktop-dark.jpg","Dawn theme","Indigo theme","I explored how the newborn guide could move from warm daylight to indigo at night while keeping its reading hierarchy familiar.","Hamza Abdul-Tawwaab helped refine the production interface. The guide groups advice by moments such as the first hours and seventh day. Both images are theme variants.","Theme design","Production refinement"],
+    ["ScholarComp","scholarcomp","./assets/verified-captures/scholarcomp-home-desktop-light.jpg","./assets/verified-captures/scholarcomp-cat-desktop-dark.jpg","Editorial homepage","Competition catalog","I wrote a Python verifier that rejects quotations stitched from unrelated passages. I audited 320 rows, checked 305 quotations and corrected 40 link or copy issues.","Hamza Abdul-Tawwaab built the catalog. The screens show what I audited. The interactive quote test demonstrates my verification rule.","QA & Python development","Catalog engineering"],
+    ["The Wonder Bazzar","wonder","./assets/verified-captures/wonder-shop-desktop-light.jpg","./assets/verified-captures/wonder-product-desktop-light.jpg","Browse the collection","Inspect a product","I co-founded the label and built the Next.js storefront with two partners. I kept product browsing on our site and handed checkout to Etsy.","Three of us worked on the brand and store. These are two steps in the shopping flow. Etsy handles the transaction.","Co-founder & frontend developer","Team of three"],
+    ["TetouTalk","tetoutalk","./assets/verified-captures/tetoutalk-desktop-light.jpg","./assets/verified-captures/tetoutalk-mobile-light.jpg","Desktop lesson view","Mobile lesson view","I wrote the Tetouani Darija curriculum and built the study app. I used IndexedDB so learners can keep practicing offline.","I designed the lessons, review schedule and teacher tools. The two screens show how the same product fits different devices.","Solo developer & curriculum author","Independent build"],
+    ["Camp ISMAH","camp","./assets/verified-captures/camp-ismah-live-baseline-desktop.jpg","./assets/verified-captures/camp-ismah-desktop-light.jpg","Existing website","My redesign prototype","I developed an 11-page Astra prototype with illustrated care cards, a tuition estimator and a printable packing list.","The redesign is a concept. Drag the comparison slider to inspect the change in layout and typography.","UX design & prototyping","Concept only"]
   ];
   const annotations = [
   [
@@ -1379,23 +1386,38 @@ Ahmed Hamdoun`,
     "Hamza built the catalog. I checked whether each quotation came from one continuous passage."
   ],
   [
+    "Product discovery",
+    "Scan the collection for a print.",
+    "Follow one item to the Etsy handoff."
+  ],
+  [
+    "Offline learning",
+    "Look at how the lesson groups vocabulary.",
+    "Compare the reading width on a phone."
+  ],
+  [
     "Concept redesign",
     "Use the existing homepage as the reference.",
     "Compare the illustrated cards and the order of information for families."
   ]
 ];
+  const caseKey = i => stories[i][0] === "First Adhān" ? "firstadhan" : stories[i][1];
+  let selectedStory = 0;
   function showStory(i) {
-    const [name,id,left,right,a,b,mine,credit] = stories[i];
+    selectedStory = i;
+    const [name,id,left,right,a,b,mine,credit,role,context] = stories[i];
     $$("#cases button").forEach((el,n) => {
       el.classList.toggle("is-active",i===n);
       el.setAttribute("aria-pressed",String(i===n));
     });
     const slider = id === "camp";
-    $("#story").innerHTML = `<div class="story-copy"><div><h3>${name}</h3><p>${mine}</p></div><p>${credit}</p></div>
+    $("#story").innerHTML = `<div class="story-copy"><div><small>Ahmed Hamdoun · ${role}</small><h3>${name}</h3><p>${mine}</p></div><p><small>${context}</small>${credit}</p></div>
       <div class="story-pair ${slider ? 'overlay-pair' : ''}">${[left,right].map((src,n)=>`<button type="button" aria-label="Enlarge ${[a,b][n]}" class="story-image"><img src="${src}" alt="${[a,b][n]}" loading="lazy"></button>`).join("")}</div>
       <div class="story-labels"><span>${a}</span><span>${b}</span></div>
       ${slider ? '<input type="range" min="0" max="100" value="50" aria-label="Show more of the redesign">' : ''}
-      <a class="hero-brief-link" href="#proj-${id}">Explore ${name} in the workbench ↓</a>`;
+      <div class="story-actions"><a class="hero-brief-link" href="#proj-${id}">Explore ${name} ↓</a>
+      ${id==="scholarcomp" || id==="musayyir" ? `<a class="hero-brief-link" href="#lab${id==="musayyir"?2:3}-heading">${id==="musayyir"?"Resize the mark":"Test a quotation"} ↓</a>`:""}
+      <a class="pill-btn" href="?case=${caseKey(i)}#process">Project permalink ↗</a></div>`;
     $$("#story button").forEach((el,n)=>el.onclick=()=>openLightbox([left,right][n],name+" · "+[a,b][n]));
     if(slider) $("#story input").oninput=e=>$(".story-pair").style.setProperty("--portion",e.target.value+"%");
   }
@@ -1418,16 +1440,16 @@ Ahmed Hamdoun`,
   let slide = 0;
   function present(index) {
     slide = (index + stories.length) % stories.length;
-    const [name,id,left,right,a,b,mine,credit] = stories[slide];
+    const [name,id,left,right,a,b,mine,credit,role,context] = stories[slide];
     const [topic,...notes] = annotations[slide];
     deck.querySelector("article").innerHTML = `
       <p style="margin:1em 0 .4em"><strong>${topic}</strong> · ${slide+1} / ${stories.length}
         <progress aria-label="Project" max="${stories.length}" value="${slide+1}"></progress></p>
-      <h2 id="walk-title" style="font-size:clamp(24px,4vw,44px)">${name}</h2><b class="byline">My contribution · Ahmed Hamdoun</b>
+      <h2 id="walk-title" style="font-size:clamp(24px,4vw,44px)">${name}</h2><b class="byline">Ahmed Hamdoun · ${role}</b>
       <p style="font-size:1.12rem;line-height:1.55;margin-block:10px 18px">${mine}</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px">
       ${[left,right].map((src,n)=>`<figure><button class="inspect" aria-expanded="false" aria-label="Inspect ${[a,b][n]}"><img src="${src}" alt="${[a,b][n]}" style="width:100%;height:30dvh;object-fit:contain;display:block;background:var(--bg-subtle);border-radius:12px"></button><figcaption><b>${[a,b][n]}</b> ${notes[n]}</figcaption></figure>`).join("")}</div>
-      <p class="credit"><b>${id==="camp"?"Project status":"Shared production"}</b> ${id==="camp"?"This is a prototype. The slider in the gallery compares it with the existing site.":credit}</p>`;
+      <p class="credit"><b>${context}</b> ${id==="camp"?"This is a prototype. The slider in the gallery compares it with the existing site.":credit}</p>`;
     deck.querySelectorAll(".inspect").forEach(button => {
       button.onclick = () => {
         const expand = button.getAttribute("aria-expanded") !== "true";
@@ -1437,6 +1459,7 @@ Ahmed Hamdoun`,
       };
     });
     deck.scrollTop = 0;
+    deck.querySelector("[data-next]").textContent = slide===stories.length-1?"Start again ↻":"Next →";
   }
   deck.querySelector("[data-close]").onclick = () => deck.close();
   deck.querySelector("[data-prev]").onclick = () => present(slide-1);
@@ -1452,7 +1475,7 @@ Ahmed Hamdoun`,
   launch.textContent="Present my work ↗";
   launch.setAttribute("aria-haspopup","dialog");
   launch.onclick = () => {
-    present(Array.from($("#cases button")).findIndex(el => el.getAttribute("aria-pressed")==="true"));
+    present(selectedStory);
     deck.showModal();
   };
   $("#cases").before(launch);
@@ -1467,6 +1490,15 @@ Ahmed Hamdoun`,
 
   const initialTrack = new URLSearchParams(window.location.search).get("track") || "all";
   applyTrack(initialTrack, false);
+  const requestedCase = new URLSearchParams(location.search).get("case");
+  const requestedIndex = stories.findIndex((_,i)=>caseKey(i)===requestedCase);
+  if (requestedIndex>=0) {
+    showStory(requestedIndex);
+    if (studioKeys.includes(requestedCase)) {
+      heroState.proj = requestedCase;
+      syncHeroStage();
+    }
+  }
   enhanceControls();
   initReveals();
   requestAnimationFrame(updateHeader);
