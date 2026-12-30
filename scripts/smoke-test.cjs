@@ -118,6 +118,19 @@ const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
         await page.locator(".faq-trigger").last().click();
         assert.equal(await page.locator(".faq-trigger").last().getAttribute("aria-expanded"), "true");
       }
+      for (const [track, chapter] of [["design",2],["ops",7],["ecom",6],["all",1]]) {
+        await page.locator('[data-hiring-track="'+track+'"]').click();
+        assert.equal(await page.locator("#role-deck").getAttribute("href"), "./pitch-deck.html#slide-"+chapter);
+        assert.equal(await page.locator(await page.locator(".hero-cta-row .primary-btn").getAttribute("href")).count(), 1);
+      }
+      await page.locator("#role-deck").click();
+      await page.waitForURL("**/pitch-deck.html#slide-1");
+      assert.equal(await page.locator("section.slide").count(),8);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), "deck overflow "+width);
+      await page.locator('.deck-nav a[href="#slide-8"]').click();
+      await page.locator('.deck-nav a[href="./recruiter-brief.html"]').click();
+      await page.waitForURL("**/recruiter-brief.html");
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), "brief overflow "+width);
       assert.deepEqual(errors, [], "runtime or same-origin request errors at " + width);
       await context.close();
       console.log("Passed viewport " + width);
