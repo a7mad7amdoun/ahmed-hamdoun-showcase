@@ -45,3 +45,22 @@ What I want you to do next:
 2. Complete any remaining polish, modern motion/reveal interactions (note `.reveal` exists in styles.css), or deployment prep to publish this publicly (e.g. GitHub Pages under https://a7mad7amdoun.github.io/).
 3. Sync any requested updates into the 90-day job search / outreach kit and README.
 ```
+
+
+## Codex release-polish handoff — Dec 30, 2026
+
+Implemented in the review branch:
+- Measured fixed-header clearance and responsive breakpoint; scroll compacting, drawer outside-click/Escape dismissal, no hidden drawer on desktop.
+- One-time, progressive reveals that never hide content, respect reduced motion, and avoid keyboard focus animation.
+- Higher-contrast light/dark tokens, theme persistence, keyboard focus, state ARIA and FAQ associations; selected project mode is reconciled whenever a route changes.
+- Lightbox and command palette keyboard controls/focus restoration, pointer-enabled comparison, truthful labels for mixed desktop/mobile study captures, and track-filter ordering that follows DOM order.
+- Outreach templates link to the current hosted HTTPS portfolio with its selected track; localhost remains a placeholder.
+- All referenced capture paths preserved. No new project metrics, external evidence links, or degrees. Language and education wording on the main page now matches the supplied constraints.
+
+### Validation status
+
+Source checks: JavaScript syntax, static HTML unique IDs/anchor/ARIA references, and all literal referenced image paths resolved from retrieved GitHub files. Representative semantic color pairs calculated above 4.5:1; this is not a full contrast audit. The PDF filename was confirmed in the GitHub commit inventory but the connector could not retrieve its bytes; the original PDF and HTML deck have not been changed. The workspace Chromium executable was missing, so browser screenshots, the interactive smoke test, full contrast/overflow, and final Pages verification remain outstanding.
+
+Read README's release steps. Run `python3 scripts/prepare-pages.py --check` in a complete checkout, then stage with `--output` and run `node scripts/smoke-test.cjs` against the served build. The expected GitHub Pages project address is `https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/` but never send that link until you verify that it serves the correct build.
+
+The working repository is public; keep internal research and job-search documents out of the public Pages artifact and review their repository exposure. Check the deck's contact details, language wording, collaborator credit, and evidence permission before publishing.
