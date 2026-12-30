@@ -5,7 +5,7 @@
 > **Last updated:** Dec 30, 2026
 
 ## Key Files
-- `index.html` — Main interactive portfolio showcase (8 workbenches, 5 decision labs, UTC+1 overlap, FAQ, outreach studio, `⌘K` command palette, fullscreen lightbox).
+- `index.html` — Main interactive portfolio showcase (8 workbenches, 6 decision labs, UTC+1 overlap, FAQ, outreach studio, `⌘K` command palette, fullscreen lightbox).
 - `styles.css` — Modern Cyber-Midnight / Daylight dual-theme design system (`Space Grotesk`, `Inter`, `JetBrains Mono`, `Noto Naskh Arabic`), floating glass pill header, SVG grain noise overlay, coordinate grid background, electric cyan/violet gradient accents.
 - `app.js` — Interactive workbench engine, hero dual-device preview (`1440×900` desktop / `390×844` mobile / Light / Dark / Arabic RTL), hiring lens filter (`?track=all|design|ecom|ops`), lab simulators, and copyable outreach templates.
 - `pitch-deck.html` & `Ahmed-Hamdoun-Futuristic-Showcase.pdf` — Current eight-slide HTML pitch deck and earlier PDF export.
@@ -45,3 +45,7 @@ The project gallery and interview walkthrough now identify the relationship betw
 ## Offline synchronization model
 
 The TetouTalk case links to a fifth decision lab that demonstrates offline practice, a queued delta, lost server acknowledgement and retry deduplication using synthetic in-memory state. No credentials, real storage, live API or production data are used. The model is based on the inspected IndexedDB/outbox synchronization design and documentation; it is not a production integration test. All six browser widths exercise the loss, retry, subsequent change and reset.
+
+## Commerce decision model
+
+The Wonder Bazzar case and recruiter brief link to a sixth decision lab: synthetic apparel variants, size upcharges, local availability, Etsy routing, local cart and native checkout stub. The model does not contact Etsy, Shopify, Stripe or place orders. Its illustrative price and stock are not live data. All six viewport tests exercise pricing, unavailable variant, route selection and reset.
