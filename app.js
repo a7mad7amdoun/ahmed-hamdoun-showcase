@@ -1417,13 +1417,35 @@ Ahmed Hamdoun`,
       ${slider ? '<input type="range" min="0" max="100" value="50" aria-label="Show more of the redesign">' : ''}
       <div class="story-actions"><a class="hero-brief-link" href="#proj-${id}">Explore ${name} ↓</a>
       ${id==="scholarcomp" || id==="musayyir" ? `<a class="hero-brief-link" href="#lab${id==="musayyir"?2:3}-heading">${id==="musayyir"?"Resize the mark":"Test a quotation"} ↓</a>`:""}
-      <a class="pill-btn" href="?case=${caseKey(i)}#process">Project permalink ↗</a></div>`;
-    $$("#story button").forEach((el,n)=>el.onclick=()=>openLightbox([left,right][n],name+" · "+[a,b][n]));
+      <a class="pill-btn" href="?case=${caseKey(i)}#process">Project permalink ↗</a>
+        <button type="button" class="pill-btn" id="copy-story">Copy project summary</button>
+      </div>
+      <p id="story-copy-status" class="sr-only" role="status"></p>
+      <div id="story-share-fallback" hidden><label for="story-share-text">Select and copy this summary</label><textarea id="story-share-text" rows="6" readonly></textarea></div>`;
+    $("#copy-story").onclick=async()=>{
+      const url=new URL(location.href);
+      url.search="";url.searchParams.set("case",caseKey(i));url.hash="process";
+      const value=[name+" — "+role,"Ahmed Hamdoun",mine,credit,url.href].join("\n\n");
+      try{
+        await navigator.clipboard.writeText(value);
+        $("#story-copy-status").textContent="Project summary copied";
+        showToast("Project summary copied");
+      }catch(e){
+        $("#story-share-fallback").hidden=false;
+        $("#story-share-text").value=value;
+        $("#story-share-text").focus();
+        $("#story-share-text").select();
+        $("#story-copy-status").textContent="Summary ready to copy";
+      }
+    };
+    $("#story .story-image").forEach((el,n)=>el.onclick=()=>openLightbox([left,right][n],name+" · "+[a,b][n]));
     if(slider) $("#story input").oninput=e=>$(".story-pair").style.setProperty("--portion",e.target.value+"%");
   }
-  stories.forEach(([name],i)=>{
+  stories.forEach(([name,id,left,right,a,b,mine,credit,role,context],i)=>{
     const button=document.createElement("button");
-    button.className="lens-pill"; button.type="button"; button.textContent=name;
+    button.className="case-choice"; button.type="button";
+    button.innerHTML=`<img src="${left}" alt="" loading="lazy" decoding="async"><span class="case-choice-text"><strong>${name}</strong><small>${role}</small></span>`;
+    button.setAttribute("aria-label",name+" — "+role);
     button.onclick=()=>showStory(i); $("#cases").append(button);
   });
   showStory(0);
