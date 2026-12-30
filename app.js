@@ -1438,7 +1438,7 @@ Ahmed Hamdoun`,
         $("#story-copy-status").textContent="Summary ready to copy";
       }
     };
-    $("#story .story-image").forEach((el,n)=>el.onclick=()=>openLightbox([left,right][n],name+" · "+[a,b][n]));
+    $$("#story .story-image").forEach((el,n)=>el.onclick=()=>openLightbox([left,right][n],name+" · "+[a,b][n]));
     if(slider) $("#story input").oninput=e=>$(".story-pair").style.setProperty("--portion",e.target.value+"%");
   }
   stories.forEach(([name,id,left,right,a,b,mine,credit,role,context],i)=>{
