@@ -64,3 +64,9 @@ Source checks: JavaScript syntax, static HTML unique IDs/anchor/ARIA references,
 Read README's release steps. Run `python3 scripts/prepare-pages.py --check` in a complete checkout, then stage with `--output` and run `node scripts/smoke-test.cjs` against the served build. The expected GitHub Pages project address is `https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/` but never send that link until you verify that it serves the correct build.
 
 The working repository is public; keep internal research and job-search documents out of the public Pages artifact and review their repository exposure. Check the deck's contact details, language wording, collaborator credit, and evidence permission before publishing.
+
+## Hiring-first second pass
+
+The homepage now emphasizes frontend/design, e-commerce, and QA/operations case studies, with a concise role-first introduction, role filters near the hero and a direct contact panel. The top filter and workbench filter stay synchronized. `recruiter-brief.html` is a print-friendly overview, not a complete chronological CV. Duplicate appearance selections are consolidated without altering capture files; shared device studies stay accurately labeled. Outreach templates are available on demand in the contact section and now adapt to the hiring lens.
+
+The source and review branch are editable through GitHub. Mac localhost is not accessible to this environment. The expected GitHub Pages project URL returned HTTP 404 on Dec 30, 2026. Browser QA and PDF verification still require a complete local or deployable environment.
