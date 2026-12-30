@@ -61,3 +61,9 @@ https://a7mad7amdoun.github.io/ahmed-hamdoun-showcase/
 ## Profile integrity
 
 Ahmed Hamdoun · Tetouan/Tangier, Morocco (UTC+1). Moroccan Baccalaureate (13.84/20), no completed university degree. Arabic native; IELTS Speaking 7.0 (~B2+); French ~B1; Spanish ~A2+, with 14 months of live Spanish/Arabic support at HMN Call Center Tangier. Shared project production and collaborator contributions are credited to Hamza Abdul-Tawwaab; no new metrics or external project links were introduced in the polish pass.
+
+## Hiring-first landing experience
+
+The landing page now leads with a role-oriented introduction, three selected cases, a shared hiring lens and a direct recruiter contact path. Each case shows specific contribution and scope. Outreach templates remain accessible in a collapsed section rather than competing with recruiter contact.
+ 
+The print-friendly `recruiter-brief.html` is included in the public release allowlist. Its education, language and project attribution follow the same evidence boundaries. It is a compact brief, not a replacement for a date-complete CV. Review and print-test it before sending. Workbenches suppress duplicate appearance selections when they use identical captures, avoiding a false light/dark comparison.
