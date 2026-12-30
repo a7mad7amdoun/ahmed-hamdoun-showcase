@@ -1,0 +1,104 @@
+// Run against a locally served or deployed copy using Playwright + Chromium.
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const base = process.env.SHOWCASE_URL || "http://127.0.0.1:4173/";
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    for (const width of [1440, 1280, 1024, 768, 390, 320]) {
+      const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      page.on("response", response => {
+        if (response.url().startsWith(new URL(base).origin) && response.status() >= 400) errors.push(response.status() + " " + response.url());
+      });
+      await page.goto(base);
+      await page.locator("#projects-mount .project-card").last().waitFor();
+      assert.equal(await page.locator(".project-card").count(), 8);
+      for (const theme of ["light", "dark"]) {
+        if (await page.locator("html").getAttribute("data-site-theme") !== theme) await page.locator("#site-theme-toggle").click();
+        assert.equal(await page.locator("html").getAttribute("data-site-theme"), theme);
+        const geometry = await page.evaluate(() => {
+          const header = document.querySelector(".site-header").getBoundingClientRect();
+          const controls = [...document.querySelectorAll(".header-inner a, .header-inner button")].filter(el => el.getClientRects().length);
+          return { pageWidth: document.documentElement.scrollWidth, headerFits: controls.every(el => {
+            const r = el.getBoundingClientRect();
+            return r.left >= header.left - 1 && r.right <= header.right + 1;
+          }) };
+        });
+        assert.ok(geometry.pageWidth <= width, "horizontal overflow at " + width);
+        assert.ok(geometry.headerFits, "header overflow at " + width);
+      }
+      await page.reload();
+      assert.equal(await page.locator("html").getAttribute("data-site-theme"), "dark");
+      if (width < 1200) {
+        await page.locator("#menu-btn").click();
+        assert.equal(await page.locator("#menu-btn").getAttribute("aria-expanded"), "true");
+        await page.keyboard.press("Escape");
+        assert.equal(await page.locator("#menu-btn").getAttribute("aria-expanded"), "false");
+      }
+      // Representative full state matrix at the target desktop/mobile widths.
+      if ([1440, 390].includes(width)) {
+        for (const project of await page.locator("[data-hero-proj]").all()) {
+          await project.click();
+          for (const mode of await page.locator("[data-hero-mode]:enabled").all()) {
+            await mode.click();
+            for (const img of await page.locator(".stage-dual-canvas img").all()) {
+              await img.evaluate(el => el.decode());
+            }
+          }
+        }
+        await page.locator("[data-hiring-track='ops']").click();
+        assert.equal(await page.locator(".featured-case").first().getAttribute("data-featured-track"), "ops");
+        assert.equal(await page.locator("[data-hiring-track='ops']").getAttribute("aria-pressed"), "true");
+        assert.equal(await page.locator("[data-track-btn='ops']").getAttribute("aria-pressed"), "true");
+        await page.locator("[data-track-btn='ops']").click();
+        assert.equal(new URL(page.url()).searchParams.get("track"), "ops");
+        assert.equal(await page.locator("[data-track-btn='ops']").getAttribute("aria-pressed"), "true");
+        await page.locator("[data-track-btn='all']").click();
+        for (const card of await page.locator(".project-card").all()) {
+          const routes = await card.locator("[data-proj-route]").count();
+          for (let r = 0; r < Math.max(1, routes); r++) {
+            if (routes) await card.locator("[data-proj-route]").nth(r).click();
+            for (let m = 0; m < await card.locator("[data-proj-mode]").count(); m++) {
+              await card.locator("[data-proj-mode]").nth(m).click();
+              for (const vp of ["both", "desktop", "mobile"]) {
+                await card.locator("[data-proj-vp='" + vp + "']").click();
+                assert.equal(await card.locator("[data-proj-vp='" + vp + "']").getAttribute("aria-pressed"), "true");
+                for (const img of await card.locator("img").all()) await img.evaluate(el => { el.loading = "eager"; return el.decode(); });
+              }
+            }
+          }
+        }
+        const zoom = page.locator(".project-card [data-zoom-src]:not(button)").first();
+        await zoom.focus();
+        await page.keyboard.press("Enter");
+        assert.ok(await page.locator("#lightbox-modal").isVisible());
+        await page.keyboard.press("Escape");
+        assert.ok(await zoom.evaluate(el => el === document.activeElement));
+        await page.keyboard.press("Control+k");
+        await page.locator("#cmd-input").fill("ScholarComp");
+        await page.keyboard.press("ArrowDown");
+        await page.keyboard.press("Escape");
+        assert.ok(!(await page.locator("#cmd-modal").isVisible()));
+        await page.locator("#outreach-tools summary").click();
+        for (const selector of ["[data-room-preset]", "[data-mark-mode]", "[data-swatch]", "[data-qa-case]", "[data-lit-plate]", "[data-pitch-tab]"]) {
+          for (const btn of await page.locator(selector).all()) {
+            await btn.click();
+            assert.equal(await btn.getAttribute("aria-pressed"), "true");
+          }
+        }
+        for (const input of await page.locator("input[type=range]").all()) {
+          await input.focus(); await page.keyboard.press("ArrowRight");
+        }
+        assert.equal(await page.locator("#contact .contact-card a[href^='mailto:']").count(), 1);
+        await page.locator(".faq-trigger").last().click();
+        assert.equal(await page.locator(".faq-trigger").last().getAttribute("aria-expanded"), "true");
+      }
+      assert.deepEqual(errors, [], "runtime or same-origin request errors at " + width);
+      await context.close();
+      console.log("Passed viewport " + width);
+    }
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
