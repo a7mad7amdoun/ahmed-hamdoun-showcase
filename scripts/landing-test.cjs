@@ -10,7 +10,16 @@ const base=process.env.SHOWCASE_URL||"http://127.0.0.1:4173/";
    page.on("pageerror",e=>errors.push(e.message));
    page.on("response",r=>{if(r.url().startsWith(new URL(base).origin)&&r.status()>=400)errors.push(r.url())});
    await page.goto(base);
-   assert.equal(await page.locator("h1").innerText(),"Bilingual interfaces,\nbuilt to work.");
+   assert.match(await page.locator("h1").textContent(),/Humanest Ghost/);
+   await page.locator("#opening").click();
+   assert.equal(await page.locator("#object-title").innerText(),"A Room to Pray");
+   for(let i=0;i<9;i++){
+     for(const img of await page.locator("#object img").all())await img.evaluate(e=>e.decode());
+     assert(await page.locator("#exhibit").evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+     await page.locator("#next").click();
+   }
+   await page.keyboard.press("Escape");
+   assert.equal(await page.locator("dialog[open]").count(),0);
    assert.equal(await page.locator(".project:visible").count(),9);
    for(const img of await page.locator("img").all()) await img.evaluate(el=>{el.loading="eager";return el.decode()});
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"overflow "+width);
@@ -18,7 +27,7 @@ const base=process.env.SHOWCASE_URL||"http://127.0.0.1:4173/";
    assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");
    await page.locator("#language-control").click();
    assert.equal(await page.locator("html").getAttribute("dir"),"rtl");
-   assert.equal(await page.locator(".identity small").innerText(),"معرض الأعمال");
+   assert.equal(await page.locator(".identity small").innerText(),"Humanest Ghost");
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"RTL overflow "+width);
    await page.reload();
    assert.equal(await page.locator("html").getAttribute("lang"),"ar");

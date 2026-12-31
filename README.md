@@ -80,3 +80,6 @@ The homepage starts with three contribution proof links and a concise selection 
 The new homepage uses a light editorial design with a curated identity preview, nine project cards, role filters, a short profile and direct contact. The full interactive workbench remains in work.html with its existing themes, RTL captures, labs and credits. Older case and gallery links redirect from the homepage. Recruiter briefs link directly to the workbench.
 
 The public homepage uses existing assets. No new artwork or employment metrics were generated. The role filter updates the URL and supports browser history. The release workflow runs scripts/landing-test.cjs and scripts/smoke-test.cjs at six widths. Run both against the staged site after installing Playwright and Chromium.
+
+## Humanest Ghost
+The homepage museum opens with Ahmed’s prayer-room search concept. Select a card to inspect paired artifacts, contribution and collaborator credits. Arrow keys move between exhibits and Escape returns to the collection. Each full case links to the original workbench. Update the museum collection in landing.js alongside the stories in app.js. The pairs illustrate design decisions, with chronology limited to documented evidence. Keep unpublished drafts and private inventories outside the public repository.

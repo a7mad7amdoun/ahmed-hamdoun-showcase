@@ -111,7 +111,7 @@
       scopeClass: "is-live",
       tracks: ["design", "ops"],
       summary: "Designed the approved y + terracotta shadda mark, built the first bilingual light/dark website (<code>musayyir.com</code>), protected responsive header mark scale from mobile regressions, and shaped nonprofit campaign storytelling.",
-      attribution: "<strong>Attribution:</strong> Brand mark &amp; v1/bilingual UI foundation owned by Ahmed (credited on <code>musayyir.com/about</code>). Ongoing platform &amp; client engineering scaled jointly with <strong>Hamza Abdul-Tawwaab</strong>.",
+      attribution: "<strong>Attribution:</strong> Brand mark &amp; v1/bilingual UI foundation owned by Ahmed. Ongoing platform &amp; client engineering scaled jointly with <strong>Hamza Abdul-Tawwaab</strong>.",
       bullets: [
         "<strong>Approved Mark Ownership (<code>3,280px → 112px</code>):</strong> Paired Latin <code>y</code> with a double-prong terracotta Arabic <em>shadda</em> (<code>#BE4A26</code> paper / <code>#D26240</code> charcoal), maintaining legibility across EN LTR &amp; مسيّر RTL lockups.",
         "<strong>Mobile Logo Regression Fix:</strong> Isolated a production regression shrinking the mark on narrow screens while preserving Hamza's spacing upgrades.",
