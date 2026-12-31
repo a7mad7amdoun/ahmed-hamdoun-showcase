@@ -56,3 +56,6 @@ The top-level introduction identifies practical frontend, bilingual design and Q
 ## Homepage redesign — round 7
 
 index.html is the new editorial entry. landing.css and landing.js provide its independent styling and role filters. work.html preserves the previous interactive portfolio and supports case deep links. Recruiter briefs now link directly to the workbench. The original asset paths and six labs remain intact. scripts/landing-test.cjs checks the new entry at six widths alongside the existing workbench suite. The public site is light by design, with the original dark mode and RTL previews available in the workbench.
+
+## Humanest Ghost
+The homepage museum opens with Ahmed’s prayer-room search concept. Select a card to inspect paired artifacts, contribution and collaborator credits. Arrow keys move between exhibits and Escape returns to the collection. Each full case links to the original workbench. Update the museum collection in landing.js alongside the stories in app.js. The pairs illustrate design decisions, with chronology limited to documented evidence. Keep unpublished drafts and private inventories outside the public repository.
